@@ -1,1 +1,29 @@
 # app-idea-lab
+
+Proyecto de varias semanas, hecho en público: encontrar con investigación de mercado una idea de app que cubra una necesidad real y actual, construirla y publicarla aquí.
+
+**Estado actual:** ver [ESTADO.md](ESTADO.md).
+
+## Fases
+
+0. Arranque
+1. Investigación de mercado (mínimo 5 sesiones, un ángulo distinto cada una)
+2. Validación y decisión
+3. Especificación y diseño
+4. Construcción
+5. Publicación
+6. Mejora continua
+
+## Estructura
+
+| Ruta | Qué hay |
+|---|---|
+| [ESTADO.md](ESTADO.md) | Fase actual, siguiente paso y pendientes |
+| [DECISIONES.md](DECISIONES.md) | Decisiones tomadas y su motivo |
+| [investigacion/](investigacion/) | Informes de investigación e [ideas puntuadas](investigacion/candidatas.md) |
+| [devlog/](devlog/) | Diario público del desarrollo |
+| [resumenes/](resumenes/) | Resumen de cada sesión en lenguaje sencillo |
+
+## Devlog
+
+- 2026-12-03 — [Arranque: las reglas antes que las ideas](devlog/2026-12-03-arranque.md)
