@@ -26,5 +26,6 @@ Proyecto de varias semanas, hecho en público: encontrar con investigación de m
 
 ## Devlog
 
+- 2026-12-03 — [Reseñas de una estrella: el enfado no es lo mismo que un hueco](devlog/2026-12-03-resenas.md)
 - 2026-12-03 — [Primera ronda en foros: seis dolores y ningún ganador](devlog/2026-12-03-foros.md)
 - 2026-12-03 — [Arranque: las reglas antes que las ideas](devlog/2026-12-03-arranque.md)
