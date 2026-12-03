@@ -24,5 +24,10 @@ Cada criterio va de 1 a 5. Máximo 30; umbral para elegir: 22. Las notas son est
 | Despensa y caducidades | 2 | 4 | 3 | 3 | 3 | 2 | 17 | [reseñas](2026-12-03-resenas.md) |
 | Registro del bebé entre cuidadores | 3 | 5 | 3 | 2 | 2 | 2 | 17 | [reseñas](2026-12-03-resenas.md) |
 | Control de suscripciones | 3 | 2 | 4 | 1 | 5 | 2 | 17 | [reseñas](2026-12-03-resenas.md) |
+| Alquiler: derechos y plazos | 4 | 1 | 4 | 3 | 3 | 2 | 17 | [cambios](2026-12-03-cambios.md) |
+| Empleo del hogar: carpeta de cumplimiento | 3 | 2 | 3 | 3 | 4 | 2 | 17 | [cambios](2026-12-03-cambios.md) |
+| Zonas de bajas emisiones | 3 | 2 | 3 | 3 | 2 | 2 | 15 | [cambios](2026-12-03-cambios.md) |
+| Ventas de segunda mano (DAC7) | 2 | 2 | 3 | 2 | 5 | 1 | 15 | [cambios](2026-12-03-cambios.md) |
+| Modelo 210 para no residentes | 3 | 1 | 2 | 2 | 3 | 3 | 14 | [cambios](2026-12-03-cambios.md) |
 
 Cambio del 2026-12-03 (reseñas): "Menú familiar y compra" sube su hueco de 2 a 3 por el cierre de Mealime.
