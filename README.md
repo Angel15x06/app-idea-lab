@@ -26,6 +26,7 @@ Proyecto de varias semanas, hecho en público: encontrar con investigación de m
 
 ## Devlog
 
+- 2026-12-03 — [La primera idea que roza el listón: opositores](devlog/2026-12-03-nichos.md)
 - 2026-12-03 — [Una norma nueva no es una app](devlog/2026-12-03-cambios.md)
 - 2026-12-03 — [Reseñas de una estrella: el enfado no es lo mismo que un hueco](devlog/2026-12-03-resenas.md)
 - 2026-12-03 — [Primera ronda en foros: seis dolores y ningún ganador](devlog/2026-12-03-foros.md)
