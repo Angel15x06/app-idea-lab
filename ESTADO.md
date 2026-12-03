@@ -22,4 +22,4 @@ Fase 1, ángulo 3: **cambios recientes que crean necesidades nuevas** (normativa
 - [ ] 5. Quinto ángulo, a elegir según lo que salga en los cuatro anteriores
 
 ## Necesito de ti
-- (Opcional) Autorizar el plugin **Context7** desde `/mcp` en `claude` (terminal). Aparece como pendiente de autenticación; hará falta para consultar documentación en las fases 3 y 4.
+- Nada por ahora.
