@@ -18,3 +18,11 @@
 ## 2026-12-03 — La verificación de desarrolladores de Android no es un obstáculo
 **Decisión:** Android no se penaliza en las puntuaciones por la verificación de desarrolladores.
 **Motivo:** Ángel es estudiante y usará la cuenta gratuita de distribución limitada. Sustituye, en este punto, el juicio de [la investigación de reseñas](investigacion/2026-12-03-resenas.md) que la contaba a favor de la PWA.
+
+## 2026-12-03 — Opositores baja a 20/30 y ninguna idea llega al umbral
+**Decisión:** opositores pasa de 22 a 20 (hueco 1, monetización 2). Recordatorio de medicación personal sube a 21 y queda como mejor candidata. Ninguna llega a 22.
+**Motivo:** en Google Play hay al menos siete planificadores para opositores en español, la mayoría actualizados en 2026, con planes gratis y uno de pago único ([informe](investigacion/2026-12-03-googleplay.md)). El hueco "Android + español + pago único" no existía.
+
+## 2026-12-03 — Se cumplen las 5 sesiones, pero la Fase 1 sigue
+**Decisión:** no pasar a la Fase 2. La próxima ejecución abre un sexto ángulo: **herramientas para profesionales autónomos y micronegocios** (peluquerías, fisioterapeutas, entrenadores personales, academias pequeñas, reformas).
+**Motivo:** la regla dice que sin una idea de 22/30 se vuelve a la Fase 1 con ángulos nuevos; hacer una Fase 2 con tres ideas de 19–21 sería forzarla. Elijo ese ángulo porque las cinco sesiones han mirado apps de consumo, donde hay muchas alternativas gratis y la monetización saca 2 casi siempre. Un profesional paga si la herramienta le ahorra tiempo o dinero, y es un público que no hemos mirado.

@@ -13,12 +13,12 @@ Cada criterio va de 1 a 5. Máximo 30; umbral para elegir: 22. Las notas son est
 
 | Idea | Intensidad | Frecuencia | Público | Hueco | Viabilidad | Monetización | Total | Fuente |
 |---|---|---|---|---|---|---|---|---|
-| Opositores: planificador de temario y repasos (provisional) | 4 | 5 | 4 | 2 | 4 | 3 | 22 | [nichos](2026-12-03-nichos.md) |
-| Fútbol base: rotación justa de minutos | 3 | 4 | 3 | 3 | 5 | 2 | 20 | [nichos](2026-12-03-nichos.md) |
+| Recordatorio de medicación personal, fiable y sin muro de pago | 5 | 5 | 4 | 2 | 3 | 2 | 21 | [reseñas](2026-12-03-resenas.md), [Google Play](2026-12-03-googleplay.md) |
+| Opositores: planificador de temario y repasos | 4 | 5 | 4 | 1 | 4 | 2 | 20 | [nichos](2026-12-03-nichos.md), [Google Play](2026-12-03-googleplay.md) |
 | Rutina visual infantil (TDAH) | 3 | 5 | 3 | 2 | 4 | 3 | 20 | [nichos](2026-12-03-nichos.md) |
-| Medicación compartida de un familiar | 4 | 5 | 3 | 3 | 3 | 2 | 20 | [foros](2026-12-03-foros.md) |
-| Menú familiar y compra | 3 | 4 | 4 | 3 | 4 | 2 | 20 | [foros](2026-12-03-foros.md), [reseñas](2026-12-03-resenas.md) |
-| Recordatorio de medicación personal, sin muro de pago | 4 | 5 | 4 | 2 | 3 | 2 | 20 | [reseñas](2026-12-03-resenas.md) |
+| Medicación compartida de un familiar | 4 | 5 | 3 | 2 | 3 | 2 | 19 | [foros](2026-12-03-foros.md), [Google Play](2026-12-03-googleplay.md) |
+| Menú familiar y compra | 3 | 4 | 4 | 2 | 4 | 2 | 19 | [foros](2026-12-03-foros.md), [reseñas](2026-12-03-resenas.md), [Google Play](2026-12-03-googleplay.md) |
+| Fútbol base: rotación justa de minutos | 3 | 4 | 3 | 1 | 5 | 2 | 18 | [nichos](2026-12-03-nichos.md), [Google Play](2026-12-03-googleplay.md) |
 | Registro de gimnasio sin suscripción | 2 | 4 | 4 | 1 | 5 | 2 | 18 | [foros](2026-12-03-foros.md) |
 | Turnos y horas trabajadas | 3 | 4 | 3 | 2 | 4 | 2 | 18 | [foros](2026-12-03-foros.md) |
 | Bloqueador de pantalla | 3 | 5 | 4 | 2 | 2 | 2 | 18 | [foros](2026-12-03-foros.md) |
@@ -38,3 +38,5 @@ Cada criterio va de 1 a 5. Máximo 30; umbral para elegir: 22. Las notas son est
 | Modelo 210 para no residentes | 3 | 1 | 2 | 2 | 3 | 3 | 14 | [cambios](2026-12-03-cambios.md) |
 
 Cambio del 2026-12-03 (reseñas): "Menú familiar y compra" sube su hueco de 2 a 3 por el cierre de Mealime.
+
+Cambios del 2026-12-03 ([Google Play](2026-12-03-googleplay.md)): opositores 22 → 20 (hueco 1, monetización 2), fútbol base 20 → 18 (hueco 1, SubTime), medicación compartida 20 → 19 (hueco 2, FamilyMeds), menú 20 → 19 (hueco 2, CestaChef), recordatorio personal 20 → 21 (intensidad 5: dosis perdidas en reseñas de 2026). Ninguna idea llega a 22.
