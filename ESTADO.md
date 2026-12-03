@@ -14,7 +14,8 @@
 ## Siguiente ejecución
 Fase 1, ángulo 5 (último): **Google Play en español**. Leer fichas y reseñas de 1–2 estrellas de los competidores de las mejores ideas (opositores, fútbol base, medicación, menú). Hoy no se pudieron leer y es lo que falta para confirmar el hueco "Android + español + pago único" que se repite.
 - Guardar en `investigacion/AAAA-MM-DD-googleplay.md`.
-- Si Google Play bloquea la lectura, usar AppBrain, AndroidRank o snippets de búsqueda.
+- El plugin Playwright ya está instalado: usarlo para leer las fichas y reseñas de Google Play cuando la lectura normal de webs falle.
+- Si Google Play bloquea la lectura también con Playwright, usar AppBrain, AndroidRank o snippets de búsqueda.
 
 ## Ángulos pendientes de la Fase 1
 - [x] 1. Foros y comunidades
