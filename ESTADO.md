@@ -1,18 +1,19 @@
 # Estado
 
-**Fase actual:** 0 (Arranque) completada. Siguiente: Fase 1, sesión 1 de 5.
+**Fase actual:** 1 (Investigación), 1 de 5 sesiones hechas.
 **Última ejecución:** 2026-12-03
 
 ## Hecho
 - Estructura del repositorio: README, ESTADO, DECISIONES, investigacion/, devlog/, resumenes/.
+- [Investigación 1, foros](investigacion/2026-12-03-foros.md): 6 ideas puntuadas; la mejor, 20/30. Ninguna llega a 22.
 
 ## Siguiente ejecución
-Fase 1, ángulo 1: **quejas y peticiones repetidas en foros y comunidades** (Reddit, Hacker News, foros especializados).
-- Guardar en `investigacion/AAAA-MM-DD-foros.md`.
-- Añadir las ideas puntuadas a `investigacion/candidatas.md`.
+Fase 1, ángulo 2: **reseñas de 1–2 estrellas de apps existentes** (qué falla y qué piden). Empezar por las categorías de `investigacion/candidatas.md`, sin limitarse a ellas.
+- Guardar en `investigacion/AAAA-MM-DD-resenas.md`.
+- En el ángulo 3, comprobar la verificación de desarrollador de Android para APK ([guía](https://developer.android.com/developer-verification/guides)).
 
 ## Ángulos pendientes de la Fase 1
-- [ ] 1. Foros y comunidades
+- [x] 1. Foros y comunidades
 - [ ] 2. Reseñas de 1–2 estrellas de apps existentes
 - [ ] 3. Cambios recientes (normativa, tecnología, hábitos, economía)
 - [ ] 4. Nichos desatendidos y lanzamientos recientes
