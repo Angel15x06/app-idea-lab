@@ -51,6 +51,10 @@
 **Decisión:** si tras la candidata 3 (bonos) ninguna idea llega a 22/30, se vuelve a la Fase 1 y se analizan de nuevo apps **y también webs** (no solo Google Play) con ángulos nuevos.
 **Motivo:** lo pidió Ángel en el chat el 2026-12-04.
 
+## 2026-12-04 — Fin de la Fase 2: ninguna candidata llega a 22; se vuelve a la Fase 1
+**Decisión:** se descartan las tres candidatas: medicación (20), agenda sin comisiones (20) y bonos de sesiones (18, por EZbook, Klas y suites web con bonos). Vuelta a la Fase 1 con ángulos nuevos, mirando apps y webs ([informe y tabla de descartes](investigacion/2026-12-04-fase2-bonos.md)).
+**Motivo:** es la regla del proyecto y la instrucción de Ángel. En las tres falla el mismo criterio, el hueco: ya hay una opción pequeña, gratis o freemium, en español. La candidata 3 se analizó en una cuarta ejecución del día porque Ángel lo pidió en el chat ("Primero candidata 3").
+
 ## 2026-12-04 — Navegador integrado en vez de Playwright
 **Decisión:** leer Google Play y el INE con el navegador integrado de la app.
 **Motivo:** Playwright devolvió "Browser is already in use" (otra sesión lo tenía abierto). Con el integrado además se pudo consultar la API del INE sin el error de certificado de WebFetch.
