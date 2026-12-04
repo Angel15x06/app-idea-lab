@@ -14,7 +14,7 @@ Cada criterio va de 1 a 5. Máximo 30; umbral para elegir: 22. Las notas son est
 | Idea | Intensidad | Frecuencia | Público | Hueco | Viabilidad | Monetización | Total | Fuente |
 |---|---|---|---|---|---|---|---|---|
 | Recordatorio de medicación personal, fiable y sin muro de pago | 5 | 5 | 4 | 1 | 3 | 2 | 20 | [reseñas](2026-12-03-resenas.md), [Google Play](2026-12-03-googleplay.md), [Fase 2](2026-12-04-fase2-medicacion.md) |
-| Agenda de autónomo sin comisiones, recordatorio por WhatsApp | 4 | 5 | 3 | 2 | 4 | 3 | 21 | [autónomos](2026-12-04-autonomos.md) |
+| Agenda de autónomo sin comisiones, recordatorio por WhatsApp | 4 | 5 | 4 | 1 | 4 | 2 | 20 | [autónomos](2026-12-04-autonomos.md), [Fase 2](2026-12-04-fase2-agenda.md) |
 | Bonos de sesiones (entrenadores, fisios) | 3 | 4 | 3 | 2 | 5 | 3 | 20 | [autónomos](2026-12-04-autonomos.md) |
 | Presupuestos y partes para oficios | 3 | 4 | 4 | 1 | 4 | 3 | 19 | [autónomos](2026-12-04-autonomos.md) |
 | Opositores: planificador de temario y repasos | 4 | 5 | 4 | 1 | 4 | 2 | 20 | [nichos](2026-12-03-nichos.md), [Google Play](2026-12-03-googleplay.md) |
@@ -47,3 +47,5 @@ Cambios del 2026-12-03 ([Google Play](2026-12-03-googleplay.md)): opositores 22 
 Cambios del 2026-12-04 ([autónomos](2026-12-04-autonomos.md)): tres ideas nuevas (agenda sin comisiones 21, bonos de sesiones 20, presupuestos para oficios 19); clases particulares 19 → 18 (hueco 1, app Klas). Ninguna idea llega a 22.
 
 Cambio del 2026-12-04 ([Fase 2, medicación](2026-12-04-fase2-medicacion.md)): recordatorio de medicación personal 21 → 20 (hueco 1: MedTimer gratis y sin anuncios, Pillo con alarma insistente, Medsbell). La mejor candidata pasa a ser la agenda sin comisiones (21).
+
+Cambio del 2026-12-04 ([Fase 2, agenda](2026-12-04-fase2-agenda.md)): agenda sin comisiones 21 → 20 (público 4 por el INE; hueco 1 y monetización 2: SetTime gratis con WhatsApp manual y señal, AvisaCitas gratis con WhatsApp automático). Tres ideas empatan en 20; ninguna llega a 22.

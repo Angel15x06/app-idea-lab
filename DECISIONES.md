@@ -43,6 +43,14 @@
 **Decisión:** con las tres candidatas definidas, propongo en "Necesito de ti" de ESTADO tres preguntas por candidata para que Ángel las haga a personas del público objetivo.
 **Motivo:** lo pide la regla de la Fase 2. Son preguntas sobre lo que hacen hoy, no sobre si usarían una app, porque la gente suele decir que sí a todo lo hipotético.
 
+## 2026-12-04 — Agenda sin comisiones baja a 20/30
+**Decisión:** público de 3 a 4, hueco de 2 a 1, monetización de 3 a 2; total 20.
+**Motivo:** el INE confirma un público grande (~165 mil empresas sin asalariados en los grupos 960 y 869, como techo), pero SetTime ya da gratis agenda ilimitada sin comisiones, recordatorio por WhatsApp con un toque y señal contra ausencias, y AvisaCitas da gratis el envío automático por WhatsApp Web ([informe](investigacion/2026-12-04-fase2-agenda.md)). Lo único que no cubren (automático desde el móvil sin ordenador) exige la API de pago de Meta y un servidor.
+
+## 2026-12-04 — Navegador integrado en vez de Playwright
+**Decisión:** leer Google Play y el INE con el navegador integrado de la app.
+**Motivo:** Playwright devolvió "Browser is already in use" (otra sesión lo tenía abierto). Con el integrado además se pudo consultar la API del INE sin el error de certificado de WebFetch.
+
 ## 2026-12-04 — Subagente parado
 **Decisión:** paré el subagente de búsqueda web porque se quedó esperando permisos que nadie podía aprobar. La sesión se basa solo en lo que leí yo (Google Play y páginas oficiales de precios).
 **Motivo:** una ejecución automática no debe quedarse bloqueada; las fuentes leídas directamente bastan para puntuar, y los foros quedan como tarea de la Fase 2.
