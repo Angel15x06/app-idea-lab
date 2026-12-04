@@ -1,21 +1,23 @@
 # Estado
 
 **Fase actual:** 1 — Investigación de mercado (segunda ronda, tras una Fase 2 sin ganadora).
-**Última ejecución:** 2026-12-04 (cuarta del día)
+**Última ejecución:** 2026-12-04 (quinta del día)
 
 ## Hecho
 - Estructura del repositorio: README, ESTADO, DECISIONES, investigacion/, devlog/, resumenes/.
 - Fase 1, seis sesiones: [foros](investigacion/2026-12-03-foros.md), [reseñas](investigacion/2026-12-03-resenas.md), [cambios recientes](investigacion/2026-12-03-cambios.md), [nichos](investigacion/2026-12-03-nichos.md), [Google Play](investigacion/2026-12-03-googleplay.md), [autónomos](investigacion/2026-12-04-autonomos.md). Puntuaciones en [candidatas](investigacion/candidatas.md).
+- Fase 1, segunda ronda, sesión 7: [datos públicos españoles y webs](investigacion/2026-12-04-datos-publicos.md). Mejor idea: retrasos de tren (19). Ninguna llega a 22.
 - Fase 2 terminada **sin ganadora** (ninguna llega a 22):
   - [Recordatorio de medicación](investigacion/2026-12-04-fase2-medicacion.md): 20 (MedTimer, Pillo, Medsbell gratis).
   - [Agenda sin comisiones](investigacion/2026-12-04-fase2-agenda.md): 20 (SetTime y AvisaCitas gratis).
   - [Bonos de sesiones](investigacion/2026-12-04-fase2-bonos.md): 18 (EZbook, Klas, suites web con bonos).
 
 ## Siguiente ejecución
-**Fase 1, sesión 7 — ángulo nuevo, analizando apps y webs** (instrucción de Ángel, 2026-12-04).
-- Ángulo propuesto: **herramientas web de pago con quejas recientes** (Trustpilot, foros, Hacker News, Indie Hackers) en España, más problemas que necesitan **datos públicos españoles** (datos abiertos de ministerios, ayuntamientos, BOE) que nadie ha integrado bien. Motivo en [el informe de bonos](investigacion/2026-12-04-fase2-bonos.md), sección 5.
-- Regla nueva para esta ronda: comprobar competidores en Google Play **y** en web en la misma sesión, antes de dar a una idea un hueco de 3 o más.
-- Herramientas: WebSearch y WebFetch permitidos. Si Playwright da "Browser is already in use", usar el navegador integrado (mcp__Claude_Browser): lee Google Play y el INE (API `servicios.ine.es/wstempus/js/ES/DATOS_TABLA/<tabla>`). No dar Bash a subagentes.
+**Fase 1, sesión 8 — comunidades de vecinos autogestionadas y asociaciones pequeñas** (cuotas, derramas, actas, votaciones, avisos a vecinos o socios). Motivo: colectivos que pueden pagar entre todos, y la rúbrica penaliza las herramientas gratuitas para consumidores ([informe de la sesión 7](investigacion/2026-12-04-datos-publicos.md), sección final).
+- Comprobar competidores en Google Play **y** en web en la misma sesión antes de dar hueco 3 o más.
+- Buscar una fuente independiente del tamaño del público (INE, Catastro, registros de asociaciones).
+- Si una idea pasa de 20, revisar también "retrasos de tren" (19) como posible candidata de Fase 2.
+- Herramientas: WebSearch y el agente web-fetch funcionan. Para ine.es y Google Play usar el navegador integrado (mcp__Claude_Browser); la API del INE se lee con `fetch` desde una página de ine.es. No dar Bash a subagentes.
 
 ## Necesito de ti
 1. **Preguntas para personas reales** (opcional; siguen siendo útiles aunque las tres ideas se hayan descartado, porque podrían reabrir una). Apunta las respuestas en DECISIONES.md con la fecha:

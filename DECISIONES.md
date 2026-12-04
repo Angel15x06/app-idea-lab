@@ -62,3 +62,15 @@
 ## 2026-12-04 — Subagente parado
 **Decisión:** paré el subagente de búsqueda web porque se quedó esperando permisos que nadie podía aprobar. La sesión se basa solo en lo que leí yo (Google Play y páginas oficiales de precios).
 **Motivo:** una ejecución automática no debe quedarse bloqueada; las fuentes leídas directamente bastan para puntuar, y los foros quedan como tarea de la Fase 2.
+
+## 2026-12-04 — Fase 1, sesión 7: datos públicos; ninguna idea llega a 22
+**Decisión:** puntuar cinco ideas nuevas ([informe](investigacion/2026-12-04-datos-publicos.md)); la mejor es "retrasos de tren: cuánto te deben y cuándo reclamar" con 19. Se sigue en la Fase 1. Próximo ángulo: comunidades de vecinos autogestionadas y asociaciones pequeñas.
+**Motivo:** la de trenes tiene un hueco real (ninguna app ni web dedicada en España; normativa confusa en 2026 según OCU y Renfe), pero el uso es ocasional y no hay vía de ingreso clara. Subvenciones y licitaciones ya tienen alertas gratis, algunas oficiales. Propongo colectivos que pagan porque la rúbrica deja en 2 la monetización de casi cualquier herramienta gratuita para consumidores.
+
+## 2026-12-04 — Cita previa de extranjería: descartada sin puntuar
+**Decisión:** no considerar ninguna app que consiga o vigile citas automatizando la sede de cita previa.
+**Motivo:** es lo que persigue la Policía Nacional (redes con bots y reventa); aunque el problema es enorme, la solución sería ilegal o contraria a las condiciones de uso.
+
+## 2026-12-04 — Datos del INE por su API desde el navegador integrado
+**Decisión:** leer la tabla 20239 del INE con `fetch` a `servicios.ine.es/wstempus` dentro del navegador integrado.
+**Motivo:** WebFetch sigue fallando con el certificado de ine.es; el navegador integrado no.

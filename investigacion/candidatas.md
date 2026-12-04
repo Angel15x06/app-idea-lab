@@ -39,6 +39,11 @@ Cada criterio va de 1 a 5. Máximo 30; umbral para elegir: 22. Las notas son est
 | Clases particulares: bonos y deudas | 3 | 4 | 3 | 1 | 4 | 3 | 18 | [nichos](2026-12-03-nichos.md), [autónomos](2026-12-04-autonomos.md) |
 | Diario de práctica musical | 2 | 4 | 2 | 2 | 5 | 2 | 17 | [nichos](2026-12-03-nichos.md) |
 | Modelo 210 para no residentes | 3 | 1 | 2 | 2 | 3 | 3 | 14 | [cambios](2026-12-03-cambios.md) |
+| Retrasos de tren: cuánto te deben y cuándo reclamar | 3 | 3 | 4 | 3 | 4 | 2 | 19 | [datos públicos](2026-12-04-datos-publicos.md) |
+| Alertas de licitaciones para autónomos | 3 | 3 | 3 | 1 | 4 | 3 | 17 | [datos públicos](2026-12-04-datos-publicos.md) |
+| Alertas de subvenciones por perfil | 3 | 2 | 4 | 1 | 3 | 3 | 16 | [datos públicos](2026-12-04-datos-publicos.md) |
+| Buzones de notificaciones unificados (DEHú, DGT, SS) | 4 | 2 | 4 | 2 | 1 | 2 | 15 | [datos públicos](2026-12-04-datos-publicos.md) |
+| ¿Qué ayudas me corresponden? (familias) | 3 | 1 | 4 | 2 | 2 | 2 | 14 | [datos públicos](2026-12-04-datos-publicos.md) |
 
 Cambio del 2026-12-03 (reseñas): "Menú familiar y compra" sube su hueco de 2 a 3 por el cierre de Mealime.
 
@@ -51,3 +56,5 @@ Cambio del 2026-12-04 ([Fase 2, medicación](2026-12-04-fase2-medicacion.md)): r
 Cambio del 2026-12-04 ([Fase 2, agenda](2026-12-04-fase2-agenda.md)): agenda sin comisiones 21 → 20 (público 4 por el INE; hueco 1 y monetización 2: SetTime gratis con WhatsApp manual y señal, AvisaCitas gratis con WhatsApp automático). Tres ideas empatan en 20; ninguna llega a 22.
 
 Cambio del 2026-12-04 ([Fase 2, bonos](2026-12-04-fase2-bonos.md)): bonos de sesiones 20 → 18 (hueco 1 y monetización 2: EZbook en español hace la idea entera). Fin de la Fase 2 sin ninguna idea en 22: vuelta a la Fase 1.
+
+Cambios del 2026-12-04 ([datos públicos](2026-12-04-datos-publicos.md)): cinco ideas nuevas; la mejor, retrasos de tren (19), con hueco 3 comprobado en Google Play y en web. Cita previa de extranjería descartada sin puntuar por motivos legales. Ninguna idea llega a 22.
