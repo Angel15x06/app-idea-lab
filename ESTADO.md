@@ -14,11 +14,10 @@
 - Comprobar qué permite hoy WhatsApp Business (enlaces wa.me, mensajes automáticos, coste de la API) con documentación oficial.
 - Fuente independiente sobre número de autónomos en peluquería, estética y fisioterapia (INE, Seguridad Social, asociaciones de autónomos) y sobre el coste de las ausencias, si existe fuera de proveedores.
 - Repuntuar. Después: candidata 3 (bonos de sesiones) y decisión.
-- Para Google Play, usar Playwright. WebSearch funciona en la sesión principal; no lanzar subagentes que necesiten WebFetch o Bash.
+- Para Google Play, usar Playwright. WebSearch y WebFetch están permitidos (comprobado el 2026-12-04 con un subagente). Webs con error de certificado (como ine.es con WebFetch): leerlas con Playwright. No dar Bash a subagentes.
 
 ## Necesito de ti
 1. **Preguntas para personas reales** (opcional pero muy útil; apunta las respuestas en DECISIONES.md con la fecha):
    - *A alguien que tome medicación a diario:* ¿Cómo te acuerdas hoy de tomarla? ¿Cuándo se te olvidó la última vez y qué pasó? ¿Has probado alguna app y por qué la dejaste?
    - *A un autónomo que trabaje con citas (peluquería, estética, fisio):* ¿Cómo apuntas las citas y avisas al cliente? ¿Cuántas citas se te quedaron vacías el último mes? ¿Pagas algo hoy por la agenda o por comisiones, y cuánto?
    - *A un entrenador o fisio que venda bonos:* ¿Cómo llevas cuántas sesiones le quedan a cada cliente? ¿Te ha pasado discutir con un cliente por una sesión? ¿Cuánto tiempo a la semana te lleva cobrar y controlar los bonos?
-2. Opcional: si quieres que los subagentes puedan leer webs en las ejecuciones automáticas, permite WebFetch en la configuración del proyecto.
