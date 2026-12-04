@@ -14,6 +14,9 @@ Cada criterio va de 1 a 5. Máximo 30; umbral para elegir: 22. Las notas son est
 | Idea | Intensidad | Frecuencia | Público | Hueco | Viabilidad | Monetización | Total | Fuente |
 |---|---|---|---|---|---|---|---|---|
 | Recordatorio de medicación personal, fiable y sin muro de pago | 5 | 5 | 4 | 2 | 3 | 2 | 21 | [reseñas](2026-12-03-resenas.md), [Google Play](2026-12-03-googleplay.md) |
+| Agenda de autónomo sin comisiones, recordatorio por WhatsApp | 4 | 5 | 3 | 2 | 4 | 3 | 21 | [autónomos](2026-12-04-autonomos.md) |
+| Bonos de sesiones (entrenadores, fisios) | 3 | 4 | 3 | 2 | 5 | 3 | 20 | [autónomos](2026-12-04-autonomos.md) |
+| Presupuestos y partes para oficios | 3 | 4 | 4 | 1 | 4 | 3 | 19 | [autónomos](2026-12-04-autonomos.md) |
 | Opositores: planificador de temario y repasos | 4 | 5 | 4 | 1 | 4 | 2 | 20 | [nichos](2026-12-03-nichos.md), [Google Play](2026-12-03-googleplay.md) |
 | Rutina visual infantil (TDAH) | 3 | 5 | 3 | 2 | 4 | 3 | 20 | [nichos](2026-12-03-nichos.md) |
 | Medicación compartida de un familiar | 4 | 5 | 3 | 2 | 3 | 2 | 19 | [foros](2026-12-03-foros.md), [Google Play](2026-12-03-googleplay.md) |
@@ -33,10 +36,12 @@ Cada criterio va de 1 a 5. Máximo 30; umbral para elegir: 22. Las notas son est
 | Ventas de segunda mano (DAC7) | 2 | 2 | 3 | 2 | 5 | 1 | 15 | [cambios](2026-12-03-cambios.md) |
 | Plantas con avisos adaptativos | 2 | 4 | 4 | 2 | 5 | 2 | 19 | [nichos](2026-12-03-nichos.md) |
 | Masa madre y fermentación | 2 | 4 | 2 | 3 | 5 | 3 | 19 | [nichos](2026-12-03-nichos.md) |
-| Clases particulares: bonos y deudas | 3 | 4 | 3 | 2 | 4 | 3 | 19 | [nichos](2026-12-03-nichos.md) |
+| Clases particulares: bonos y deudas | 3 | 4 | 3 | 1 | 4 | 3 | 18 | [nichos](2026-12-03-nichos.md), [autónomos](2026-12-04-autonomos.md) |
 | Diario de práctica musical | 2 | 4 | 2 | 2 | 5 | 2 | 17 | [nichos](2026-12-03-nichos.md) |
 | Modelo 210 para no residentes | 3 | 1 | 2 | 2 | 3 | 3 | 14 | [cambios](2026-12-03-cambios.md) |
 
 Cambio del 2026-12-03 (reseñas): "Menú familiar y compra" sube su hueco de 2 a 3 por el cierre de Mealime.
 
 Cambios del 2026-12-03 ([Google Play](2026-12-03-googleplay.md)): opositores 22 → 20 (hueco 1, monetización 2), fútbol base 20 → 18 (hueco 1, SubTime), medicación compartida 20 → 19 (hueco 2, FamilyMeds), menú 20 → 19 (hueco 2, CestaChef), recordatorio personal 20 → 21 (intensidad 5: dosis perdidas en reseñas de 2026). Ninguna idea llega a 22.
+
+Cambios del 2026-12-04 ([autónomos](2026-12-04-autonomos.md)): tres ideas nuevas (agenda sin comisiones 21, bonos de sesiones 20, presupuestos para oficios 19); clases particulares 19 → 18 (hueco 1, app Klas). Ninguna idea llega a 22.

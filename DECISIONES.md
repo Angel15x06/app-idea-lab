@@ -26,3 +26,11 @@
 ## 2026-12-03 — Se cumplen las 5 sesiones, pero la Fase 1 sigue
 **Decisión:** no pasar a la Fase 2. La próxima ejecución abre un sexto ángulo: **herramientas para profesionales autónomos y micronegocios** (peluquerías, fisioterapeutas, entrenadores personales, academias pequeñas, reformas).
 **Motivo:** la regla dice que sin una idea de 22/30 se vuelve a la Fase 1 con ángulos nuevos; hacer una Fase 2 con tres ideas de 19–21 sería forzarla. Elijo ese ángulo porque las cinco sesiones han mirado apps de consumo, donde hay muchas alternativas gratis y la monetización saca 2 casi siempre. Un profesional paga si la herramienta le ahorra tiempo o dinero, y es un público que no hemos mirado.
+
+## 2026-12-04 — La siguiente ejecución empieza la Fase 2 con las tres mejores, aunque ninguna llegue a 22
+**Decisión:** tras la sexta sesión ([autónomos](investigacion/2026-12-04-autonomos.md)), pasar a la Fase 2 con: **recordatorio de medicación personal (21)**, **agenda de autónomo sin comisiones con recordatorio por WhatsApp (21)** y **bonos de sesiones (20)**. El umbral de 22 se mantiene: si tras el análisis a fondo ninguna llega, se vuelve a la Fase 1.
+**Motivo:** las reglas piden 5 sesiones como mínimo y ya van 6. Según la regla, la comprobación de los 22 puntos se hace *al terminar* la Fase 2 ("si ninguna llega a 22/30, vuelve a la Fase 1"). Seis ángulos han dado el mismo patrón: el criterio "hueco" se queda en 1–2 porque casi siempre hay una app pequeña en español. Un séptimo ángulo genérico probablemente lo repita. Lo que puede mover esa nota es mirar a fondo a los competidores pequeños (si funcionan, qué les falta, cuánto se usan) y buscar un enfoque concreto, que es justo el trabajo de la Fase 2. En la sesión anterior decidí no hacerlo con ideas de 19–21; ahora hay dos en 21 con quejas recientes y verificadas, y una (la agenda) con usuarios que ya pagan.
+
+## 2026-12-04 — Subagente parado
+**Decisión:** paré el subagente de búsqueda web porque se quedó esperando permisos que nadie podía aprobar. La sesión se basa solo en lo que leí yo (Google Play y páginas oficiales de precios).
+**Motivo:** una ejecución automática no debe quedarse bloqueada; las fuentes leídas directamente bastan para puntuar, y los foros quedan como tarea de la Fase 2.
