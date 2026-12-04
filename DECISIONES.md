@@ -90,3 +90,11 @@
 ## 2026-12-04 — Tamaño de comunidades autogestionadas: dato de baja confianza
 **Decisión:** no usar el "20 % sin administrador (~220.000)" para decidir; público puntuado con 3.
 **Motivo:** la cifra procede del Colegio de Administradores de Fincas de Madrid (parte interesada) y no pude abrir el PDF (más de 10 MB); no hay estadística pública de comunidades autogestionadas.
+
+## 2026-12-04 — Fase 1, sesión 10: obligaciones de micronegocios; ninguna idea llega a 22
+**Decisión:** puntuar cuatro ideas nuevas ([informe](investigacion/2026-12-04-obligaciones-micronegocios.md)); la mejor, APPCC digital, saca 20. El registro de jornada digital no se puntúa porque no está aprobado (dictamen 188/2026 del Consejo de Estado en contra; solo hay borradores en fuentes oficiales). La Ley 1/2025 de desperdicio alimentario se descarta sin puntuar (las microempresas quedan fuera de sus obligaciones principales). Se sigue en la Fase 1.
+**Motivo:** el hallazgo más fuerte, el IVA del 10 % en pisos turísticos desde el 1-12-2026 (comprobado en el BOE, RDL 29/2026), ya tiene Keyio, FactuStay y Partee, más la app gratis de facturación de la AEAT; además, emitir facturas exige cumplir VERI*FACTU, mucho para un MVP de una persona. APPCC tiene al menos nueve apps en español y Mi APPCC, gratis, hace la idea entera.
+
+## 2026-12-04 — Próximo ángulo (sesión 11): profesionales por cuenta ajena del sector público
+**Decisión:** investigar herramientas de trabajo de docentes y sanitarios de la pública (evaluación por competencias de la LOMLOE, guardias, turnos), que usan cada día y a menudo pagan de su bolsillo.
+**Motivo:** diez sesiones con consumidores, autónomos, colectivos y micronegocios acaban en hueco 1. Es un público que no se ha mirado, con normas que cambian (LOMLOE) y uso diario. Criterio propio; si también da hueco 1, conviene replantear el método (por ejemplo, pedir a Ángel entrevistas antes de buscar más).

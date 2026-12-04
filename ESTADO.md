@@ -1,7 +1,7 @@
 # Estado
 
 **Fase actual:** 1 — Investigación de mercado (segunda ronda, tras una Fase 2 sin ganadora).
-**Última ejecución:** 2026-12-04 (séptima del día)
+**Última ejecución:** 2026-12-04 (octava del día)
 
 ## Hecho
 - Estructura del repositorio: README, ESTADO, DECISIONES, investigacion/, devlog/, resumenes/.
@@ -9,17 +9,18 @@
 - Fase 1, segunda ronda, sesión 7: [datos públicos españoles y webs](investigacion/2026-12-04-datos-publicos.md). Mejor idea: retrasos de tren (19). Ninguna llega a 22.
 - Fase 1, segunda ronda, sesión 8: [comunidades de vecinos y asociaciones](investigacion/2026-12-04-comunidades-asociaciones.md). Mejor idea: 17 (todas con hueco 1: Fynkus, Comunix, Fincasoft, Kananas, Ábaco).
 - Fase 1, segunda ronda, sesión 9: [apps que funcionan fuera](investigacion/2026-12-04-apps-extranjeras.md). Mejor idea: coparentalidad (19). Ya existen en español Trazas (alertas por alérgeno), LuzFija.es (tarifa con Datadis) y tiketi (garantías).
+- Fase 1, segunda ronda, sesión 10: [obligaciones de micronegocios](investigacion/2026-12-04-obligaciones-micronegocios.md). Mejor idea: APPCC digital (20, hueco 1). IVA turístico (vigente desde 1-12-2026) saca 19: ya hay Keyio, FactuStay, Partee y la app de la AEAT. Registro de jornada digital no aprobado.
 - Fase 2 terminada **sin ganadora** (ninguna llega a 22):
   - [Recordatorio de medicación](investigacion/2026-12-04-fase2-medicacion.md): 20 (MedTimer, Pillo, Medsbell gratis).
   - [Agenda sin comisiones](investigacion/2026-12-04-fase2-agenda.md): 20 (SetTime y AvisaCitas gratis).
   - [Bonos de sesiones](investigacion/2026-12-04-fase2-bonos.md): 18 (EZbook, Klas, suites web con bonos).
 
 ## Siguiente ejecución
-**Fase 1, sesión 10 — obligaciones nuevas para pequeños empleadores.** Motivo: en la [sesión 9](investigacion/2026-12-04-apps-extranjeras.md) las categorías conocidas fuera ya tenían copia española; una obligación legal da uso frecuente y disposición a pagar.
-- Primero, confirmar en el BOE si el registro de jornada digital está aprobado, a quién afecta y desde cuándo. Si no lo está, no puntuar sobre un borrador: buscar otras obligaciones vigentes de 2026–2027 para micropymes (con fuente oficial).
+**Fase 1, sesión 11 — herramientas de trabajo de docentes y sanitarios de la pública.** Motivo: en la [sesión 10](investigacion/2026-12-04-obligaciones-micronegocios.md) las obligaciones nuevas ya tenían competidores en días; este público no se ha mirado, usa herramientas a diario y suele pagarlas de su bolsillo.
+- Empezar por evaluación por competencias de la LOMLOE (cuaderno del profesor: iDoceo, Additio y similares), guardias y turnos sanitarios.
 - Para cada candidata, buscar en Google Play España **y** en web una alternativa en español antes de dar hueco 3 o más.
-- Tamaño del público con fuente oficial (INE, DIRCE, Seguridad Social).
-- Si una idea pasa de 20, revisar también coparentalidad (19) y retrasos de tren (19) para la Fase 2.
+- Tamaño del público con fuente oficial (Ministerio de Educación, INE).
+- Si esta sesión también da hueco 1, proponer en DECISIONES.md un cambio de método (no solo de ángulo).
 - Herramientas: WebSearch y el agente web-fetch funcionan. Capterra, Google Play e ine.es se leen con el navegador integrado (mcp__Claude_Browser) y `javascript_tool` (web-fetch recibe 403 en Capterra). No dar Bash a subagentes.
 
 ## Necesito de ti

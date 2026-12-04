@@ -53,6 +53,10 @@ Cada criterio va de 1 a 5. Máximo 30; umbral para elegir: 22. Las notas son est
 | Alertas alimentarias por alérgeno | 3 | 3 | 3 | 1 | 5 | 1 | 16 | [apps extranjeras](2026-12-04-apps-extranjeras.md) |
 | Tickets y garantías | 2 | 2 | 4 | 1 | 4 | 2 | 15 | [apps extranjeras](2026-12-04-apps-extranjeras.md) |
 | Tarifa de luz con la curva de Datadis | 3 | 1 | 4 | 1 | 3 | 2 | 14 | [apps extranjeras](2026-12-04-apps-extranjeras.md) |
+| APPCC digital para bares pequeños | 3 | 5 | 4 | 1 | 4 | 3 | 20 | [obligaciones](2026-12-04-obligaciones-micronegocios.md) |
+| IVA de pisos turísticos para particulares (facturas y borrador del 303) | 4 | 3 | 3 | 2 | 3 | 4 | 19 | [obligaciones](2026-12-04-obligaciones-micronegocios.md) |
+| Registro de jornada vigente para micropymes | 3 | 5 | 4 | 1 | 4 | 2 | 19 | [obligaciones](2026-12-04-obligaciones-micronegocios.md) |
+| Parte de viajeros (SES.Hospedajes) para pequeños alojamientos | 4 | 4 | 3 | 1 | 2 | 3 | 17 | [obligaciones](2026-12-04-obligaciones-micronegocios.md) |
 
 Cambio del 2026-12-03 (reseñas): "Menú familiar y compra" sube su hueco de 2 a 3 por el cierre de Mealime.
 
@@ -71,3 +75,5 @@ Cambios del 2026-12-04 ([datos públicos](2026-12-04-datos-publicos.md)): cinco 
 Cambios del 2026-12-04 ([comunidades y asociaciones](2026-12-04-comunidades-asociaciones.md)): cuatro ideas nuevas, todas con hueco 1 (Fynkus, Comunix, Fincasoft, Kananas, Clupik, Ábaco); la mejor saca 17. Ninguna idea llega a 22.
 
 Cambios del 2026-12-04 ([apps extranjeras](2026-12-04-apps-extranjeras.md)): cinco ideas nuevas copiadas de categorías que funcionan fuera; la mejor, coparentalidad (19). Alertas por alérgeno (Trazas), tarifa con Datadis (LuzFija.es) y garantías (tiketi) ya existen en español. Ninguna idea llega a 22.
+
+Cambios del 2026-12-04 ([obligaciones de micronegocios](2026-12-04-obligaciones-micronegocios.md)): cuatro ideas nuevas; la mejor, APPCC digital (20, hueco 1 por Mi APPCC). El IVA del 10 % en pisos turísticos (vigente desde el 1-12-2026, comprobado en el BOE) saca 19: ya tiene Keyio, FactuStay, Partee y la app gratis de la AEAT. Registro de jornada digital sin puntuar (no aprobado). Ninguna idea llega a 22.

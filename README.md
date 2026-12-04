@@ -26,6 +26,7 @@ Proyecto de varias semanas, hecho en público: encontrar con investigación de m
 
 ## Devlog
 
+- 2026-12-04 — [Obligaciones nuevas: el IVA turístico tenía tres herramientas en tres días](devlog/2026-12-04-obligaciones.md)
 - 2026-12-04 — [Copiar lo que funciona fuera: alguien llegó antes](devlog/2026-12-04-apps-extranjeras.md)
 - 2026-12-04 — [Los colectivos sí pagan. Los pequeños ya tienen plan gratis](devlog/2026-12-04-comunidades.md)
 - 2026-12-04 — [Datos públicos: un hueco real que no da para vivir](devlog/2026-12-04-datos-publicos.md)
