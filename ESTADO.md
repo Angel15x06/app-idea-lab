@@ -1,26 +1,24 @@
 # Estado
 
-**Fase actual:** 1 terminada (6 sesiones). La siguiente ejecución empieza la **Fase 2** con las tres mejores candidatas (ver [DECISIONES](DECISIONES.md)).
-**Última ejecución:** 2026-12-04
+**Fase actual:** 2 — Validación (1 de 3 candidatas analizada).
+**Última ejecución:** 2026-12-04 (segunda del día)
 
 ## Hecho
 - Estructura del repositorio: README, ESTADO, DECISIONES, investigacion/, devlog/, resumenes/.
-- [Investigación 1, foros](investigacion/2026-12-03-foros.md): 6 ideas puntuadas; la mejor, 20/30. Ninguna llega a 22.
-- [Investigación 2, reseñas](investigacion/2026-12-03-resenas.md): 4 categorías nuevas; máximo sigue en 20/30.
-- [Investigación 3, cambios recientes](investigacion/2026-12-03-cambios.md): 5 ideas; máximo 17/30.
-- [Investigación 4, nichos](investigacion/2026-12-03-nichos.md): 7 ideas. Opositores llegó a 22 provisional.
-- [Investigación 5, Google Play](investigacion/2026-12-03-googleplay.md): opositores baja a 20. Mejor: recordatorio de medicación personal, 21.
-- [Investigación 6, autónomos](investigacion/2026-12-04-autonomos.md): las plataformas de citas cobran comisiones del 30–35 % y cuotas de 20–35 €/mes, pero ya hay apps pequeñas sin comisiones. **Agenda sin comisiones con recordatorio por WhatsApp, 21.** Ninguna llega a 22.
+- Fase 1, seis sesiones: [foros](investigacion/2026-12-03-foros.md), [reseñas](investigacion/2026-12-03-resenas.md), [cambios recientes](investigacion/2026-12-03-cambios.md), [nichos](investigacion/2026-12-03-nichos.md), [Google Play](investigacion/2026-12-03-googleplay.md), [autónomos](investigacion/2026-12-04-autonomos.md). Puntuaciones en [candidatas](investigacion/candidatas.md).
+- Fase 2, [candidata 1: recordatorio de medicación](investigacion/2026-12-04-fase2-medicacion.md): **baja de 21 a 20**. MedTimer (gratis, sin anuncios), Pillo (alarma insistente, 500 mil+) y Medsbell ya cubren "fiable y sin muro de pago". Público confirmado con el INE (52,4 % toma medicación recetada).
 
 ## Siguiente ejecución
-**Fase 2 — Validación.** Análisis competitivo a fondo (skill competitive-brief) de:
-1. Recordatorio de medicación personal (21).
-2. Agenda de autónomo sin comisiones con recordatorio por WhatsApp (21).
-3. Bonos de sesiones para entrenadores y fisios (20).
-
-Para cada una: instalar o leer a fondo las 3–5 apps pequeñas que ya lo hacen (Google Play con Playwright), buscar quejas en foros de profesionales/pacientes, y definir un enfoque concreto que no exista. Repuntuar con honestidad. Si alguna llega a 22, elegirla y documentarlo en DECISIONES; si no, volver a la Fase 1 con ángulos nuevos.
-- Para Google Play, usar Playwright (búsqueda, ficha y filtro de reseñas por estrellas funcionan).
-- No lanzar subagentes que necesiten WebFetch o Bash: en ejecuciones automáticas se quedan esperando permiso.
+**Fase 2, candidata 2: agenda de autónomo sin comisiones con recordatorio por WhatsApp (21).**
+- Leer a fondo las apps pequeñas sin comisiones ya vistas (Beauty Control, BarberBook, SetTime, AvisaCitas): precio, cómo envían el recordatorio (¿WhatsApp automático o manual?), reseñas de 1–2 estrellas.
+- Comprobar qué permite hoy WhatsApp Business (enlaces wa.me, mensajes automáticos, coste de la API) con documentación oficial.
+- Fuente independiente sobre número de autónomos en peluquería, estética y fisioterapia (INE, Seguridad Social, asociaciones de autónomos) y sobre el coste de las ausencias, si existe fuera de proveedores.
+- Repuntuar. Después: candidata 3 (bonos de sesiones) y decisión.
+- Para Google Play, usar Playwright. WebSearch funciona en la sesión principal; no lanzar subagentes que necesiten WebFetch o Bash.
 
 ## Necesito de ti
-- Nada por ahora. (Opcional: si quieres que los subagentes puedan leer webs en las ejecuciones automáticas, permite WebFetch en la configuración del proyecto.)
+1. **Preguntas para personas reales** (opcional pero muy útil; apunta las respuestas en DECISIONES.md con la fecha):
+   - *A alguien que tome medicación a diario:* ¿Cómo te acuerdas hoy de tomarla? ¿Cuándo se te olvidó la última vez y qué pasó? ¿Has probado alguna app y por qué la dejaste?
+   - *A un autónomo que trabaje con citas (peluquería, estética, fisio):* ¿Cómo apuntas las citas y avisas al cliente? ¿Cuántas citas se te quedaron vacías el último mes? ¿Pagas algo hoy por la agenda o por comisiones, y cuánto?
+   - *A un entrenador o fisio que venda bonos:* ¿Cómo llevas cuántas sesiones le quedan a cada cliente? ¿Te ha pasado discutir con un cliente por una sesión? ¿Cuánto tiempo a la semana te lleva cobrar y controlar los bonos?
+2. Opcional: si quieres que los subagentes puedan leer webs en las ejecuciones automáticas, permite WebFetch en la configuración del proyecto.

@@ -31,6 +31,18 @@
 **Decisión:** tras la sexta sesión ([autónomos](investigacion/2026-12-04-autonomos.md)), pasar a la Fase 2 con: **recordatorio de medicación personal (21)**, **agenda de autónomo sin comisiones con recordatorio por WhatsApp (21)** y **bonos de sesiones (20)**. El umbral de 22 se mantiene: si tras el análisis a fondo ninguna llega, se vuelve a la Fase 1.
 **Motivo:** las reglas piden 5 sesiones como mínimo y ya van 6. Según la regla, la comprobación de los 22 puntos se hace *al terminar* la Fase 2 ("si ninguna llega a 22/30, vuelve a la Fase 1"). Seis ángulos han dado el mismo patrón: el criterio "hueco" se queda en 1–2 porque casi siempre hay una app pequeña en español. Un séptimo ángulo genérico probablemente lo repita. Lo que puede mover esa nota es mirar a fondo a los competidores pequeños (si funcionan, qué les falta, cuánto se usan) y buscar un enfoque concreto, que es justo el trabajo de la Fase 2. En la sesión anterior decidí no hacerlo con ideas de 19–21; ahora hay dos en 21 con quejas recientes y verificadas, y una (la agenda) con usuarios que ya pagan.
 
+## 2026-12-04 — La Fase 2 se hace una candidata por ejecución
+**Decisión:** analizar a fondo una candidata en cada ejecución (medicación, agenda, bonos) y decidir en la cuarta.
+**Motivo:** la regla es un bloque bien hecho por ejecución; meter las tres en una sola dejaría cada análisis a medias.
+
+## 2026-12-04 — Recordatorio de medicación baja a 20/30
+**Decisión:** hueco de 2 a 1; total 20. Deja de ser la favorita.
+**Motivo:** en Google Play ya hay apps gratis que cubren justo la tesis "fiable y sin muro de pago": MedTimer (sin anuncios ni compras, código abierto), Pillo (500 mil+, alarma que insiste hasta que tomas la dosis) y Medsbell ([informe](investigacion/2026-12-04-fase2-medicacion.md)). El público sí es grande según el INE (52,4 % toma medicación recetada), pero eso no crea hueco.
+
+## 2026-12-04 — Preguntas para personas reales
+**Decisión:** con las tres candidatas definidas, propongo en "Necesito de ti" de ESTADO tres preguntas por candidata para que Ángel las haga a personas del público objetivo.
+**Motivo:** lo pide la regla de la Fase 2. Son preguntas sobre lo que hacen hoy, no sobre si usarían una app, porque la gente suele decir que sí a todo lo hipotético.
+
 ## 2026-12-04 — Subagente parado
 **Decisión:** paré el subagente de búsqueda web porque se quedó esperando permisos que nadie podía aprobar. La sesión se basa solo en lo que leí yo (Google Play y páginas oficiales de precios).
 **Motivo:** una ejecución automática no debe quedarse bloqueada; las fuentes leídas directamente bastan para puntuar, y los foros quedan como tarea de la Fase 2.

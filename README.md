@@ -26,6 +26,7 @@ Proyecto de varias semanas, hecho en público: encontrar con investigación de m
 
 ## Devlog
 
+- 2026-12-04 — [Fase 2, primera candidata: la idea que mejor sonaba ya existe gratis](devlog/2026-12-04-fase2-medicacion.md)
 - 2026-12-04 — [Los profesionales sí pagan. El problema es que ya hay quien les cobra menos](devlog/2026-12-04-autonomos.md)
 - 2026-12-03 — [La idea que rozaba el listón no sobrevivió a Google Play](devlog/2026-12-03-googleplay.md)
 - 2026-12-03 — [La primera idea que roza el listón: opositores](devlog/2026-12-03-nichos.md)
