@@ -48,6 +48,11 @@ Cada criterio va de 1 a 5. Máximo 30; umbral para elegir: 22. Las notas son est
 | Socios y cuotas de asociaciones pequeñas | 3 | 3 | 3 | 1 | 4 | 3 | 17 | [comunidades](2026-12-04-comunidades-asociaciones.md) |
 | AMPA: socios, cuotas y extraescolares | 3 | 3 | 3 | 1 | 4 | 3 | 17 | [comunidades](2026-12-04-comunidades-asociaciones.md) |
 | Avisos y votaciones entre vecinos | 2 | 2 | 4 | 1 | 5 | 2 | 16 | [comunidades](2026-12-04-comunidades-asociaciones.md) |
+| Coparentalidad: calendario, gastos y mensajes | 4 | 4 | 3 | 2 | 3 | 3 | 19 | [apps extranjeras](2026-12-04-apps-extranjeras.md) |
+| Inventario con fotos para recuperar la fianza | 4 | 1 | 4 | 3 | 4 | 2 | 18 | [apps extranjeras](2026-12-04-apps-extranjeras.md) |
+| Alertas alimentarias por alérgeno | 3 | 3 | 3 | 1 | 5 | 1 | 16 | [apps extranjeras](2026-12-04-apps-extranjeras.md) |
+| Tickets y garantías | 2 | 2 | 4 | 1 | 4 | 2 | 15 | [apps extranjeras](2026-12-04-apps-extranjeras.md) |
+| Tarifa de luz con la curva de Datadis | 3 | 1 | 4 | 1 | 3 | 2 | 14 | [apps extranjeras](2026-12-04-apps-extranjeras.md) |
 
 Cambio del 2026-12-03 (reseñas): "Menú familiar y compra" sube su hueco de 2 a 3 por el cierre de Mealime.
 
@@ -64,3 +69,5 @@ Cambio del 2026-12-04 ([Fase 2, bonos](2026-12-04-fase2-bonos.md)): bonos de ses
 Cambios del 2026-12-04 ([datos públicos](2026-12-04-datos-publicos.md)): cinco ideas nuevas; la mejor, retrasos de tren (19), con hueco 3 comprobado en Google Play y en web. Cita previa de extranjería descartada sin puntuar por motivos legales. Ninguna idea llega a 22.
 
 Cambios del 2026-12-04 ([comunidades y asociaciones](2026-12-04-comunidades-asociaciones.md)): cuatro ideas nuevas, todas con hueco 1 (Fynkus, Comunix, Fincasoft, Kananas, Clupik, Ábaco); la mejor saca 17. Ninguna idea llega a 22.
+
+Cambios del 2026-12-04 ([apps extranjeras](2026-12-04-apps-extranjeras.md)): cinco ideas nuevas copiadas de categorías que funcionan fuera; la mejor, coparentalidad (19). Alertas por alérgeno (Trazas), tarifa con Datadis (LuzFija.es) y garantías (tiketi) ya existen en español. Ninguna idea llega a 22.

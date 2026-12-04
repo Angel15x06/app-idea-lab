@@ -79,6 +79,14 @@
 **Decisión:** puntuar cuatro ideas nuevas ([informe](investigacion/2026-12-04-comunidades-asociaciones.md)); la mejor saca 17. Se sigue en la Fase 1. Próximo ángulo (sesión 9): herramientas populares en inglés sin equivalente en español o adaptado a normas españolas.
 **Motivo:** los colectivos sí pagan (precios publicados de 3 a 35 €/mes), pero ya hay opciones gratis o casi para comunidades autogestionadas (Fynkus con versión para propietarios, Comunix en beta gratuita que cita expresamente a comunidades sin administrador, Fincasoft gratis con menos de 50 componentes) y para asociaciones (Kananas, Clupik, Ábaco en AMPAs). Tras ocho sesiones partiendo de problemas españoles que ya están resueltos, cambio la dirección: partir de soluciones que funcionan fuera y comprobar si aquí faltan.
 
+## 2026-12-04 — Fase 1, sesión 9: apps que funcionan fuera; ninguna idea llega a 22
+**Decisión:** puntuar cinco ideas nuevas ([informe](investigacion/2026-12-04-apps-extranjeras.md)); la mejor es coparentalidad con 19. Se sigue en la Fase 1. Próximo ángulo (sesión 10): obligaciones nuevas para pequeños empleadores, empezando por el registro de jornada digital, previa comprobación en el BOE.
+**Motivo:** las categorías conocidas fuera ya tienen versión española: Trazas (alertas de la AESAN por alérgeno, actualizada el 2-12-2026), LuzFija.es (tarifa con la curva de Datadis, gratis y de código abierto), tiketi (garantías), y siete o más apps de coparentalidad más Parentâlis, gratuita y con subvención pública. El único hueco 3 (inventario del alquiler) se usa una vez cada pocos años. Elijo obligaciones para empleadores porque una obligación legal da frecuencia y disposición a pagar, que es lo que les falta a las ideas de consumo, y el registro de jornada no se ha mirado.
+
+## 2026-12-04 — Product Hunt e Indie Hackers solo como punto de partida
+**Decisión:** no puntuar productos de esas listas, sino usar categorías conocidas en EE. UU. y Reino Unido y comprobarlas en España.
+**Motivo:** las cifras de ingresos de Indie Hackers las declaran los propios autores y no las puedo verificar; lo destacado en Product Hunt en 2026 es sobre todo IA, que no encaja con un solo desarrollador en 3–4 semanas.
+
 ## 2026-12-04 — Tamaño de comunidades autogestionadas: dato de baja confianza
 **Decisión:** no usar el "20 % sin administrador (~220.000)" para decidir; público puntuado con 3.
 **Motivo:** la cifra procede del Colegio de Administradores de Fincas de Madrid (parte interesada) y no pude abrir el PDF (más de 10 MB); no hay estadística pública de comunidades autogestionadas.
