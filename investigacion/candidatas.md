@@ -44,6 +44,10 @@ Cada criterio va de 1 a 5. Máximo 30; umbral para elegir: 22. Las notas son est
 | Alertas de subvenciones por perfil | 3 | 2 | 4 | 1 | 3 | 3 | 16 | [datos públicos](2026-12-04-datos-publicos.md) |
 | Buzones de notificaciones unificados (DEHú, DGT, SS) | 4 | 2 | 4 | 2 | 1 | 2 | 15 | [datos públicos](2026-12-04-datos-publicos.md) |
 | ¿Qué ayudas me corresponden? (familias) | 3 | 1 | 4 | 2 | 2 | 2 | 14 | [datos públicos](2026-12-04-datos-publicos.md) |
+| Cuentas de comunidad autogestionada (cuotas, derramas, morosos) | 3 | 3 | 3 | 1 | 3 | 3 | 16 | [comunidades](2026-12-04-comunidades-asociaciones.md) |
+| Socios y cuotas de asociaciones pequeñas | 3 | 3 | 3 | 1 | 4 | 3 | 17 | [comunidades](2026-12-04-comunidades-asociaciones.md) |
+| AMPA: socios, cuotas y extraescolares | 3 | 3 | 3 | 1 | 4 | 3 | 17 | [comunidades](2026-12-04-comunidades-asociaciones.md) |
+| Avisos y votaciones entre vecinos | 2 | 2 | 4 | 1 | 5 | 2 | 16 | [comunidades](2026-12-04-comunidades-asociaciones.md) |
 
 Cambio del 2026-12-03 (reseñas): "Menú familiar y compra" sube su hueco de 2 a 3 por el cierre de Mealime.
 
@@ -58,3 +62,5 @@ Cambio del 2026-12-04 ([Fase 2, agenda](2026-12-04-fase2-agenda.md)): agenda sin
 Cambio del 2026-12-04 ([Fase 2, bonos](2026-12-04-fase2-bonos.md)): bonos de sesiones 20 → 18 (hueco 1 y monetización 2: EZbook en español hace la idea entera). Fin de la Fase 2 sin ninguna idea en 22: vuelta a la Fase 1.
 
 Cambios del 2026-12-04 ([datos públicos](2026-12-04-datos-publicos.md)): cinco ideas nuevas; la mejor, retrasos de tren (19), con hueco 3 comprobado en Google Play y en web. Cita previa de extranjería descartada sin puntuar por motivos legales. Ninguna idea llega a 22.
+
+Cambios del 2026-12-04 ([comunidades y asociaciones](2026-12-04-comunidades-asociaciones.md)): cuatro ideas nuevas, todas con hueco 1 (Fynkus, Comunix, Fincasoft, Kananas, Clupik, Ábaco); la mejor saca 17. Ninguna idea llega a 22.

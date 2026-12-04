@@ -1,23 +1,24 @@
 # Estado
 
 **Fase actual:** 1 — Investigación de mercado (segunda ronda, tras una Fase 2 sin ganadora).
-**Última ejecución:** 2026-12-04 (quinta del día)
+**Última ejecución:** 2026-12-04 (sexta del día)
 
 ## Hecho
 - Estructura del repositorio: README, ESTADO, DECISIONES, investigacion/, devlog/, resumenes/.
 - Fase 1, seis sesiones: [foros](investigacion/2026-12-03-foros.md), [reseñas](investigacion/2026-12-03-resenas.md), [cambios recientes](investigacion/2026-12-03-cambios.md), [nichos](investigacion/2026-12-03-nichos.md), [Google Play](investigacion/2026-12-03-googleplay.md), [autónomos](investigacion/2026-12-04-autonomos.md). Puntuaciones en [candidatas](investigacion/candidatas.md).
 - Fase 1, segunda ronda, sesión 7: [datos públicos españoles y webs](investigacion/2026-12-04-datos-publicos.md). Mejor idea: retrasos de tren (19). Ninguna llega a 22.
+- Fase 1, segunda ronda, sesión 8: [comunidades de vecinos y asociaciones](investigacion/2026-12-04-comunidades-asociaciones.md). Mejor idea: 17 (todas con hueco 1: Fynkus, Comunix, Fincasoft, Kananas, Ábaco).
 - Fase 2 terminada **sin ganadora** (ninguna llega a 22):
   - [Recordatorio de medicación](investigacion/2026-12-04-fase2-medicacion.md): 20 (MedTimer, Pillo, Medsbell gratis).
   - [Agenda sin comisiones](investigacion/2026-12-04-fase2-agenda.md): 20 (SetTime y AvisaCitas gratis).
   - [Bonos de sesiones](investigacion/2026-12-04-fase2-bonos.md): 18 (EZbook, Klas, suites web con bonos).
 
 ## Siguiente ejecución
-**Fase 1, sesión 8 — comunidades de vecinos autogestionadas y asociaciones pequeñas** (cuotas, derramas, actas, votaciones, avisos a vecinos o socios). Motivo: colectivos que pueden pagar entre todos, y la rúbrica penaliza las herramientas gratuitas para consumidores ([informe de la sesión 7](investigacion/2026-12-04-datos-publicos.md), sección final).
-- Comprobar competidores en Google Play **y** en web en la misma sesión antes de dar hueco 3 o más.
-- Buscar una fuente independiente del tamaño del público (INE, Catastro, registros de asociaciones).
+**Fase 1, sesión 9 — herramientas populares en inglés sin equivalente en español** (o sin adaptar a normas españolas). Motivo: en ocho sesiones, partir de problemas españoles lleva siempre a una app pequeña y gratis que ya existe ([sesión 8](investigacion/2026-12-04-comunidades-asociaciones.md), conclusiones). Se da la vuelta al método: partir de soluciones con tracción fuera (Product Hunt, Indie Hackers, listas de apps indie) y comprobar si aquí faltan.
+- Para cada candidata, buscar en Google Play España **y** en web una alternativa en español antes de dar hueco 3 o más.
+- Buscar una fuente independiente del tamaño del público español (INE u organismo público).
 - Si una idea pasa de 20, revisar también "retrasos de tren" (19) como posible candidata de Fase 2.
-- Herramientas: WebSearch y el agente web-fetch funcionan. Para ine.es y Google Play usar el navegador integrado (mcp__Claude_Browser); la API del INE se lee con `fetch` desde una página de ine.es. No dar Bash a subagentes.
+- Herramientas: WebSearch y el agente web-fetch funcionan. Capterra, Google Play e ine.es se leen con el navegador integrado (mcp__Claude_Browser) y `javascript_tool` (web-fetch recibe 403 en Capterra). No dar Bash a subagentes.
 
 ## Necesito de ti
 1. **Preguntas para personas reales** (opcional; siguen siendo útiles aunque las tres ideas se hayan descartado, porque podrían reabrir una). Apunta las respuestas en DECISIONES.md con la fecha:

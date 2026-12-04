@@ -74,3 +74,11 @@
 ## 2026-12-04 — Datos del INE por su API desde el navegador integrado
 **Decisión:** leer la tabla 20239 del INE con `fetch` a `servicios.ine.es/wstempus` dentro del navegador integrado.
 **Motivo:** WebFetch sigue fallando con el certificado de ine.es; el navegador integrado no.
+
+## 2026-12-04 — Fase 1, sesión 8: comunidades y asociaciones; ninguna idea llega a 22
+**Decisión:** puntuar cuatro ideas nuevas ([informe](investigacion/2026-12-04-comunidades-asociaciones.md)); la mejor saca 17. Se sigue en la Fase 1. Próximo ángulo (sesión 9): herramientas populares en inglés sin equivalente en español o adaptado a normas españolas.
+**Motivo:** los colectivos sí pagan (precios publicados de 3 a 35 €/mes), pero ya hay opciones gratis o casi para comunidades autogestionadas (Fynkus con versión para propietarios, Comunix en beta gratuita que cita expresamente a comunidades sin administrador, Fincasoft gratis con menos de 50 componentes) y para asociaciones (Kananas, Clupik, Ábaco en AMPAs). Tras ocho sesiones partiendo de problemas españoles que ya están resueltos, cambio la dirección: partir de soluciones que funcionan fuera y comprobar si aquí faltan.
+
+## 2026-12-04 — Tamaño de comunidades autogestionadas: dato de baja confianza
+**Decisión:** no usar el "20 % sin administrador (~220.000)" para decidir; público puntuado con 3.
+**Motivo:** la cifra procede del Colegio de Administradores de Fincas de Madrid (parte interesada) y no pude abrir el PDF (más de 10 MB); no hay estadística pública de comunidades autogestionadas.
