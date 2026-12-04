@@ -14,7 +14,7 @@
 **Fase 2, candidata 3: bonos de sesiones para entrenadores y fisios (20), y decisión final de la Fase 2.**
 - Competidores en Google Play en español (BonoCONTROL, Klas y otros): precio, qué hacen, reseñas de 1–2 estrellas.
 - Fuente independiente del público: INE DIRCE tabla 39372 (grupo 931 actividades deportivas, 869 sanitarias), con la API `servicios.ine.es/wstempus/js/ES/DATOS_TABLA/39372?nult=1` desde el navegador.
-- Repuntuar y **decidir**: si ninguna de las tres llega a 22, documentar descartes en DECISIONES y volver a la Fase 1 con un ángulo nuevo (pista del devlog de hoy: problemas donde una solución gratis no pueda existir fácilmente, o públicos con distribución ya resuelta).
+- Repuntuar y **decidir**: si ninguna de las tres llega a 22, documentar descartes en DECISIONES y volver a la Fase 1 con un ángulo nuevo, analizando otra vez apps **y webs** (instrucción de Ángel, 2026-12-04) (pista del devlog de hoy: problemas donde una solución gratis no pueda existir fácilmente, o públicos con distribución ya resuelta).
 - Herramientas: WebSearch y WebFetch permitidos. Si Playwright da "Browser is already in use", usar el navegador integrado (mcp__Claude_Browser): lee Google Play y el INE sin problema. No dar Bash a subagentes.
 
 ## Necesito de ti

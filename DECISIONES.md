@@ -47,6 +47,10 @@
 **Decisión:** público de 3 a 4, hueco de 2 a 1, monetización de 3 a 2; total 20.
 **Motivo:** el INE confirma un público grande (~165 mil empresas sin asalariados en los grupos 960 y 869, como techo), pero SetTime ya da gratis agenda ilimitada sin comisiones, recordatorio por WhatsApp con un toque y señal contra ausencias, y AvisaCitas da gratis el envío automático por WhatsApp Web ([informe](investigacion/2026-12-04-fase2-agenda.md)). Lo único que no cubren (automático desde el móvil sin ordenador) exige la API de pago de Meta y un servidor.
 
+## 2026-12-04 — Instrucción de Ángel: si ninguna llega a 22, más análisis de apps y webs
+**Decisión:** si tras la candidata 3 (bonos) ninguna idea llega a 22/30, se vuelve a la Fase 1 y se analizan de nuevo apps **y también webs** (no solo Google Play) con ángulos nuevos.
+**Motivo:** lo pidió Ángel en el chat el 2026-12-04.
+
 ## 2026-12-04 — Navegador integrado en vez de Playwright
 **Decisión:** leer Google Play y el INE con el navegador integrado de la app.
 **Motivo:** Playwright devolvió "Browser is already in use" (otra sesión lo tenía abierto). Con el integrado además se pudo consultar la API del INE sin el error de certificado de WebFetch.
