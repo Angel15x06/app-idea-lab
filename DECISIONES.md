@@ -192,3 +192,10 @@
 ## 2026-12-05 — Plazos por meses: fin de mes al último día
 - **Decisión:** `fechaLimite` con meses se queda en el último día del mes destino (31-01 + 1 mes → 28/29-02) y todo se calcula en UTC.
 - **Motivo:** nunca dar más plazo del real (JavaScript saltaría al 3 de marzo) y no perder un día con el cambio de hora. Es una lectura prudente propia; no verificada contra cada operador.
+
+## 2026-12-05 — Tarea 4: cómo se redacta el texto de reclamación
+- **Nombre de la norma según el ámbito de la regla** (`ue` → Reglamento (UE) 2021/782; `ley` → DA 31.ª de la Ley 9/2025; `operador` → «compromiso de puntualidad de <operador>»), más el enlace `fuente.url`. Motivo: `reglas.json` no tiene campo de nombre y añadirlo a las 11 reglas no aporta nada que el ámbito no diga ya.
+- **Importe con `toFixed(2)` y coma**, no `toLocaleString`: el resultado no depende del idioma ni de la versión de ICU del navegador o de Node.
+- **Fecha en DD-MM-AAAA** en el texto (formato habitual en España); internamente sigue en ISO.
+- **El párrafo del art. 19.10 va en condicional** («si el retraso se atribuye a… Adif»): sirve tanto para la primera reclamación como para responder a una denegación.
+- **No se menciona si el pago es en vale** (`soloVale`, Ouigo 30–60 min): se deja para la interfaz (Tarea 6), que ya muestra ese aviso junto al importe. Pendiente revisar si el texto debe pedirlo así.

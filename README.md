@@ -26,6 +26,7 @@ Proyecto de varias semanas, hecho en público: encontrar con investigación de m
 
 ## Devlog
 
+- 2026-12-05 — [Del número al argumento: el texto de reclamación](devlog/2026-12-05-texto-reclamacion.md)
 - 2026-12-05 — [El reloj de la reclamación: plazos sin trampas de calendario](devlog/2026-12-05-plazos.md)
 - 2026-12-05 — [La calculadora ya cuenta: 15 tests y tres trampas](devlog/2026-12-05-calculadora.md)
 - 2026-12-05 — [Primera línea de código: las reglas, antes que la calculadora](devlog/2026-12-05-tabla-reglas.md)
