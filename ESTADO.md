@@ -28,8 +28,8 @@
 - `bajoMinimo` usa `importe <= minimoPagoEur` (art. 19.8: «4 € o menos»).
 - Las reglas UE y Ley se aplican por `productos` (`"*"` = todos).
 - Hay que devolver `soloVale` (el vale de Ouigo). Ejecutar `npm test`, hacer commit y parar.
+- LSP operativo (typescript-lsp con TypeScript 5.9.3, probado el 2026-12-05): úsalo para navegar el código antes de leer archivos enteros.
 - Pendiente antes de la Tarea 6: confirmar la posible exclusión de Iryo para billetes comprados desde el 28-01-2026.
 
 ## Necesito de ti
-1. **El plugin `typescript-lsp` ya está instalado (2026-12-05), pero no arranca:** «Could not find a valid TypeScript installation». Tienes TypeScript 7.0.2 global, que es la versión nativa (en Go) y ya no trae `tsserver.js`, y `typescript-language-server` 6.1.0 lo necesita. Solución: `npm install -g typescript@5` y reiniciar Claude Code. Cuando funcione, lo quito de la lista.
-2. **Preguntas a alguien que viaje en AVE, larga o media distancia** (no en Cercanías, porque allí no compensa reclamar). Es opcional, pero ayudaría a afinar SPEC.md: ¿Cuándo fue la última vez que tu tren llegó tarde? ¿Reclamaste? Si no, ¿por qué? ¿Cuánto te devolvieron? Apunta las respuestas en DECISIONES.md con la fecha.
+1. **Preguntas a alguien que viaje en AVE, larga o media distancia** (no en Cercanías, porque allí no compensa reclamar). Es opcional, pero ayudaría a afinar SPEC.md: ¿Cuándo fue la última vez que tu tren llegó tarde? ¿Reclamaste? Si no, ¿por qué? ¿Cuánto te devolvieron? Apunta las respuestas en DECISIONES.md con la fecha.
