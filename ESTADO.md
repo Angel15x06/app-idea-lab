@@ -1,7 +1,7 @@
 # Estado
 
-**Fase actual:** 4. Construcción (Tareas 1 a 4 de 8 hechas). **Idea elegida: «¿Cuánto me debe el tren?»**, para calcular y seguir indemnizaciones por retrasos de tren (ver DECISIONES.md, 2026-12-05). Especificación en [SPEC.md](SPEC.md) y tareas en [PLAN.md](PLAN.md).
-**Última ejecución:** 2026-12-05
+**Fase actual:** 4. Construcción (Tareas 1 a 5 de 8 hechas). **Idea elegida: «¿Cuánto me debe el tren?»**, para calcular y seguir indemnizaciones por retrasos de tren (ver DECISIONES.md, 2026-12-05). Especificación en [SPEC.md](SPEC.md) y tareas en [PLAN.md](PLAN.md).
+**Última ejecución:** 2026-12-06
 
 ## Hecho
 - Estructura del repositorio: README, ESTADO, DECISIONES, investigacion/, devlog/, resumenes/.
@@ -29,11 +29,14 @@
 
 - **Fase 4, Tarea 4 hecha (2026-12-05):** `src/texto.js` (`textoReclamacion`: carta con importe `12,50 €`, minutos, norma con enlace, nº de tren opcional y párrafo del art. 19.10 si `causaAdif`) y `tests/texto.test.js`. `npm test`: 36/36 en verde.
 
+- **Fase 4, Tarea 5 hecha (2026-12-06):** `src/almacen.js` (`cargar`, `guardar`, `crear`, `cambiarEstado`, `borrar`; clave `cmdt.reclamaciones.v1`; JSON roto o que no es lista → `[]`; nada se muta) y `tests/almacen.test.js`. `npm test`: 42/42 en verde.
+
 ## Siguiente ejecución
-**Fase 4, Tarea 5 de PLAN.md:** `src/almacen.js` y `tests/almacen.test.js` con TDD (`cargar`, `guardar`, `crear`, `cambiarEstado`, `borrar`; clave `cmdt.reclamaciones.v1`; JSON roto → `[]`; no mutar la lista). Ejecutar `npm test`, hacer commit y parar.
-- En la Tarea 6, mostrar junto al importe el aviso de vale (`soloVale`), porque el texto de reclamación no lo menciona (DECISIONES, Tarea 4).
-- LSP operativo (typescript-lsp con TypeScript 5.9.3, probado el 2026-12-05): úsalo para navegar el código antes de leer archivos enteros.
-- Pendiente antes de la Tarea 6: confirmar la posible exclusión de Iryo para billetes comprados desde el 28-01-2026.
+**Fase 4, Tarea 6 de PLAN.md:** interfaz (`index.html`, `estilos.css`, `app.js`) con la skill Impeccable. Antes de empezar:
+- Confirmar la posible exclusión de Iryo para billetes comprados desde el 28-01-2026 (si no se puede leer la fuente oficial, mostrarlo como aviso).
+- Mostrar junto al importe el aviso de vale (`soloVale`), porque el texto de reclamación no lo menciona (DECISIONES, Tarea 4).
+- Mostrar el aviso de «interpretación» en las reglas con `verificada: false` (Iryo, Alvia, Media Distancia).
+- LSP operativo (typescript-lsp con TypeScript 5.9.3): úsalo para navegar el código antes de leer archivos enteros.
 
 ## Necesito de ti
 1. **Preguntas a alguien que viaje en AVE, larga o media distancia** (no en Cercanías, porque allí no compensa reclamar). Es opcional, pero ayudaría a afinar SPEC.md: ¿Cuándo fue la última vez que tu tren llegó tarde? ¿Reclamaste? Si no, ¿por qué? ¿Cuánto te devolvieron? Apunta las respuestas en DECISIONES.md con la fecha.

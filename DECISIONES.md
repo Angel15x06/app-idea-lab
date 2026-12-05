@@ -199,3 +199,9 @@
 - **Fecha en DD-MM-AAAA** en el texto (formato habitual en España); internamente sigue en ISO.
 - **El párrafo del art. 19.10 va en condicional** («si el retraso se atribuye a… Adif»): sirve tanto para la primera reclamación como para responder a una denegación.
 - **No se menciona si el pago es en vale** (`soloVale`, Ouigo 30–60 min): se deja para la interfaz (Tarea 6), que ya muestra ese aviso junto al importe. Pendiente revisar si el texto debe pedirlo así.
+
+## 2026-12-06 — Tarea 5: detalles del almacén
+- **`cambiarEstado` rechaza estados desconocidos** (`Error("Estado no válido")`). El PLAN no lo pedía. Motivo: una errata en la interfaz guardaría un estado que ningún filtro reconoce.
+- **`cargar` devuelve `[]` también si el JSON es válido pero no es una lista** (por ejemplo `{"a":1}`), no solo si está roto.
+- **`id` con `crypto.randomUUID()`**: existe en Node y en navegadores con HTTPS (GitHub Pages lo es). Sin dependencias.
+- **Sin fecha de creación ni migraciones** por ahora: nadie las usa todavía. La clave `.v1` deja la puerta abierta a migrar.
