@@ -31,5 +31,5 @@
 - Pendiente antes de la Tarea 6: confirmar la posible exclusión de Iryo para billetes comprados desde el 28-01-2026.
 
 ## Necesito de ti
-1. **Instala el plugin `typescript-lsp`** en Claude Code (sirve para JavaScript). Cuando lo tenga, lo pruebo y lo quito de la lista.
+1. **El plugin `typescript-lsp` ya está instalado (2026-12-05), pero no arranca:** «Could not find a valid TypeScript installation». Tienes TypeScript 7.0.2 global, que es la versión nativa (en Go) y ya no trae `tsserver.js`, y `typescript-language-server` 6.1.0 lo necesita. Solución: `npm install -g typescript@5` y reiniciar Claude Code. Cuando funcione, lo quito de la lista.
 2. **Preguntas a alguien que viaje en AVE, larga o media distancia** (no en Cercanías, porque allí no compensa reclamar). Es opcional, pero ayudaría a afinar SPEC.md: ¿Cuándo fue la última vez que tu tren llegó tarde? ¿Reclamaste? Si no, ¿por qué? ¿Cuánto te devolvieron? Apunta las respuestas en DECISIONES.md con la fecha.
