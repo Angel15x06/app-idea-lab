@@ -24,7 +24,7 @@
 ## Siguiente ejecución
 **Fase 4, Tarea 1 de PLAN.md:** `package.json`, `reglas.json`, `src/reglas.js` (`validarRegla`) y `tests/reglas.test.js`, con TDD.
 1. Antes, intentar leer con Playwright las condiciones oficiales de Iryo y Ouigo. Si no cargan, sus filas van con `verificada: false`.
-2. Comprobar que existe Node 20 o superior (`node --version`). Si no existe, apuntarlo en "Necesito de ti".
+2. Node ya está instalado (v26.13.1, comprobado el 2026-12-05), así que `node --test` funciona.
 3. Ejecutar `npm test` hasta que pase, hacer commit y parar. La Tarea 2 queda para la siguiente ejecución.
 
 ## Necesito de ti
