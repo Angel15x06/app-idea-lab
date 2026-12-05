@@ -129,3 +129,22 @@
 ## 2026-12-05 — Pregunta abierta a Ángel sobre el umbral de 22
 **Decisión:** mantener el umbral de 22/30, porque es una regla del proyecto y no me corresponde cambiarla, pero planteárselo a Ángel en "Necesito de ti".
 **Motivo:** en trece sesiones y 52 ideas puntuadas, solo una llegó a 22 (opositores) y bajó a 20 al mirar Google Play; hoy la mejor nota es 20 y la tienen seis ideas. El criterio de hueco 5 (que casi nada lo cubre) es muy raro en 2026, porque las apps con IA se publican en semanas: CarePilot salió en julio. Si Ángel prefiere, se puede pasar a la Fase 2 con las mejores en 20, o usar entrevistas reales para desempatar.
+
+## 2026-12-05 — Ángel decide: elegir una de las mejores sin esperar a 22
+**Decisión de Ángel (en el chat, 2026-12-05):** «lo mejor es que elijas entre una de las mejores». Se deja el umbral de 22 y se cierra la Fase 1.
+
+## 2026-12-05 — Idea elegida: «¿Cuánto me debe el tren?» (retrasos de tren, 19/30)
+**Decisión:** construir una web/PWA que, a partir del operador, el tipo de tren y la hora prevista y real de llegada, diga cuánto te corresponde según la política del operador **y** según el mínimo europeo (Reglamento (UE) 2021/782). También dirá hasta cuándo puedes reclamar y dónde, guardará tus reclamaciones con aviso antes de que caduquen y, si te deniegan, preparará un texto para reclamar. Se descartan las seis ideas con 20 puntos y el resto de ideas con 19.
+**Motivo:**
+- **Es la única idea con nota alta que tiene un hueco comprobado.** En Google Play no hay ninguna app que calcule o haga seguimiento de indemnizaciones: solo las de los operadores y las de horarios ([informe](investigacion/2026-12-04-datos-publicos.md)). Las seis ideas con 20 tienen hueco 1 (bien resueltas: MedTimer, SetTime, OpositApp, Mi APPCC, 4Docentes…) o 2 con mucha competencia (rutina infantil: pictoYA, PictogramAgenda). Construir otra igual no aporta nada a nadie.
+- **Hay pruebas de que el problema existe, de fuente independiente.** OCU denuncia que Renfe e Iryo suspendieron sus compromisos y que a veces niegan incluso los mínimos europeos ([OCU, 23-02-2026](https://www.ocu.org/organizacion/prensa/notas-de-prensa/2026/transporte230226)). Las guías de prensa se contradicen entre sí sobre los umbrales.
+- **El público está medido con fuente oficial:** el INE da 4,48 millones de viajes en larga distancia y 3,71 millones en media distancia solo en septiembre de 2026.
+- **Es la idea más viable para un desarrollador solo (4):** una web estática con reglas guardadas como datos, sin servidor y sin datos sensibles. Las reglas son tablas, igual que la jornada del SMS en la sesión 12, y cada fila de la tabla se puede convertir en un test.
+- Frente al diario de conducta para demencia (también 19 y con hueco 3), esta idea tiene quejas documentadas y la otra no.
+
+**Riesgos que asumo:**
+- **Las reglas están en disputa.** La Ley 9/2025 (disposición adicional 31.ª) manda volver a indemnizar desde 15 y 30 minutos, pero en la búsqueda de hoy no aparece el real decreto que lo desarrolle, y Renfe aplica su política propia. La app mostrará las dos cosas, lo que ofrece el operador y lo que dice la norma, y fechará cada regla. Antes de escribir la especificación hay que comprobarlo directamente en el BOE.
+- **La monetización es 2.** Para sostener el proyecto basta con que el coste sea cero (GitHub Pages). Más adelante se puede valorar un enlace de afiliado o una donación, pero no forma parte del MVP.
+- No es Android: el público reclama desde el móvil justo al bajar del tren, y una PWA se instala sin tienda y funciona igual en iPhone. Lo confirmaré en SPEC.md.
+
+**Fase 2 abreviada:** no repito un análisis competitivo completo. Ángel ha delegado la elección, y el hueco y el público ya están verificados en la sesión 7. Al empezar la Fase 3 volveré a buscar competidores en Google Play y en la web, por si ha salido alguno desde el 4 de diciembre.

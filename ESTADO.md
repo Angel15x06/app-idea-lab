@@ -1,6 +1,6 @@
 # Estado
 
-**Fase actual:** 1 — Investigación de mercado (segunda ronda, tras una Fase 2 sin ganadora).
+**Fase actual:** 3. Especificación y diseño. **Idea elegida: «¿Cuánto me debe el tren?»**, para calcular y seguir indemnizaciones por retrasos de tren (ver DECISIONES.md, 2026-12-05).
 **Última ejecución:** 2026-12-05
 
 ## Hecho
@@ -13,27 +13,19 @@
 - Fase 1, segunda ronda, sesión 11: [docentes y sanitarios de la pública](investigacion/2026-12-05-docentes-sanitarios.md). Mejor nota: IA para programaciones (20, hueco 1). Único hueco 3: jornada y guardias de enfermería con las reglas de un servicio de salud (19, viabilidad 2).
 - Fase 1, segunda ronda, sesión 12: [viabilidad de la jornada de enfermería](investigacion/2026-12-05-viabilidad-jornada-enfermeria.md). En el SMS (Murcia) la jornada es una tabla programable, pero Turnio ya cuenta la jornada anual: baja a 18 y se descarta. RD 951/2026 confirmado en el BOE.
 - Fase 1, segunda ronda, sesión 13: [cuidadores familiares](investigacion/2026-12-05-cuidadores-familiares.md). Público verificado: 1.748.901 personas con prestación de dependencia y 134.734 en espera. Mejores ideas: 19 (diario de conducta para demencia; coordinación entre familiares, que ya hace CarePilot en español desde julio de 2026). Ley 4/2026 verificada en el BOE.
-- Fase 2 terminada **sin ganadora** (ninguna llega a 22):
+- **2026-12-05: Ángel delega la elección** («elige entre una de las mejores»). Elegida la idea de retrasos de tren (19/30), la única con nota alta y hueco comprobado. Fase 1 cerrada.
+- Fase 2 (primera vuelta) terminada **sin ganadora** (ninguna llega a 22):
   - [Recordatorio de medicación](investigacion/2026-12-04-fase2-medicacion.md): 20 (MedTimer, Pillo, Medsbell gratis).
   - [Agenda sin comisiones](investigacion/2026-12-04-fase2-agenda.md): 20 (SetTime y AvisaCitas gratis).
   - [Bonos de sesiones](investigacion/2026-12-04-fase2-bonos.md): 18 (EZbook, Klas, suites web con bonos).
 
 ## Siguiente ejecución
-**Fase 1, sesión 14: estudiantes y tutores de FP con la formación en empresa obligatoria** (ver DECISIONES.md, 2026-12-05).
-- Comprobar en el BOE qué está vigente en el curso 2026-27: Ley Orgánica 3/2022 de FP, su reglamento (RD 659/2023), el plan de formación, el seguimiento y el registro de actividades, y quién es el tutor dual.
-- Problemas: seguimiento de las prácticas, diario de actividades, comunicación entre el tutor del centro y el de la empresa, y buscar empresa. Buscar en foros de FP, en Forocoches y en notas de sindicatos docentes.
-- Competidores **por función**: plataformas autonómicas (p. ej. FCT de Séneca, Raíces), apps de "diario de prácticas" y plataformas privadas de gestión de la FP dual. Buscar en Google Play (con el navegador integrado), en webs y en soluciones de los propios centros.
-- Abrir yo 2–3 enlaces clave antes de puntuar.
-- Herramientas: WebSearch y el agente web-fetch funcionan. Google Play, Capterra e ine.es se leen con el navegador integrado y `javascript_tool`. No dar Bash a los subagentes.
+**Fase 3: especificación y diseño de «¿Cuánto me debe el tren?».**
+1. Comprobar directamente en el BOE si ya se ha publicado el real decreto que desarrolla la DA 31.ª de la Ley 9/2025 (indemnizaciones desde 15 y 30 minutos). Volver a leer la [política de Renfe](https://www.renfe.com/es/es/ayuda/compromiso-puntualidad.html) y las de Iryo y Ouigo, y el Reglamento (UE) 2021/782. Guardar cada regla con su fuente y su fecha.
+2. Volver a buscar competidores en Google Play (con el navegador integrado) y en la web, por si ha salido alguno desde el 4 de diciembre.
+3. Escribir SPEC.md: el problema, el usuario objetivo, las funciones del MVP (calculadora, plazos y enlaces para reclamar, lista de reclamaciones guardadas en el dispositivo con aviso de caducidad, texto de reclamación) y lo que queda fuera (horarios en tiempo real, cuentas de usuario, servidor).
+4. Stack previsto: PWA estática en GitHub Pages, con las reglas en un JSON y tests por cada fila de la tabla de reglas. Lo confirmaré en SPEC.md.
+5. Crear PLAN.md con tareas pequeñas y verificables, y apuntar en "Necesito de ti" que hay que instalar el plugin typescript-lsp.
 
 ## Necesito de ti
-0. **Una decisión sobre el umbral** (opcional, pero útil). Llevamos 13 sesiones y 52 ideas, y la mejor nota es 20 (la tienen seis ideas). En 2026 casi todo hueco claro tiene ya una app reciente hecha con IA. Opciones: (a) seguir buscando hasta llegar a 22, que es lo que hago si no dices nada; (b) pasar a la Fase 2 con las mejores en 20 y desempatar con entrevistas reales. Apunta tu elección en DECISIONES.md.
-1. **Preguntas para personas reales** (opcional; siguen siendo útiles aunque las tres ideas se hayan descartado, porque podrían reabrir una). Apunta las respuestas en DECISIONES.md con la fecha:
-   - *A alguien que tome medicación a diario:* ¿Cómo te acuerdas hoy de tomarla? ¿Cuándo se te olvidó la última vez y qué pasó? ¿Has probado alguna app y por qué la dejaste?
-   - *A un autónomo que trabaje con citas (peluquería, estética, fisio):* ¿Cómo apuntas las citas y avisas al cliente? ¿Cuántas citas se te quedaron vacías el último mes? ¿Pagas algo hoy por la agenda o por comisiones, y cuánto?
-   - *A un entrenador o fisio que venda bonos:* ¿Cómo llevas cuántas sesiones le quedan a cada cliente? ¿Te ha pasado discutir con un cliente por una sesión? ¿Cuánto tiempo a la semana te lleva cobrar y controlar los bonos?
-   - *A alguien que viaje en tren a menudo:* ¿Cuándo fue la última vez que tu tren llegó tarde? ¿Reclamaste? Si no, ¿por qué? ¿Cuánto te devolvieron?
-   - *A alguien que cuide de un familiar dependiente:* ¿Qué es lo que más tiempo te quita de cuidar (trámites, citas, medicación, turnarte con tu familia)? ¿Cuánto tardó la valoración de dependencia y qué te costó entender? ¿Usáis alguna app o grupo de WhatsApp para organizaros y qué falla?
-   - *A compañeros de FP que hagan o vayan a hacer la formación en empresa (la más útil ahora):* ¿Qué te cuesta más de las prácticas: encontrar empresa, el papeleo o el seguimiento con los tutores? ¿Cómo apuntas lo que haces cada día y quién lo revisa? ¿Usáis alguna app o plataforma y qué falla?
-   - *A una enfermera o TCAE de la pública:* ¿Sabes cuántas horas te faltan o te sobran de tu jornada anual? ¿Te han pagado mal alguna guardia, noche o festivo en el último año y cómo te diste cuenta? ¿Usas alguna app para tus turnos y la pagaste?
-   - *A alguien con custodia compartida:* ¿Cómo os organizáis hoy el calendario y los gastos de los niños? ¿Habéis discutido por eso en el último mes? ¿Usáis alguna app y qué le falta?
+1. **Preguntas a 2 o 3 personas que viajen en tren a menudo** (opcional, pero ayudarían a afinar SPEC.md): ¿Cuándo fue la última vez que tu tren llegó tarde? ¿Reclamaste? Si no, ¿por qué? ¿Cuánto te devolvieron? Apunta las respuestas en DECISIONES.md con la fecha.
