@@ -79,8 +79,8 @@
 
 **Produce:** `cargar(storage) -> Reclamacion[]`; `guardar(storage, lista) -> void`; `crear(datos) -> Reclamacion` con `id`, `estado: "pendiente"`; `cambiarEstado(lista, id, estado) -> Reclamacion[]` (estados: pendiente, enviada, cobrada, denegada); `borrar(lista, id)`. `storage` es cualquier objeto con `getItem/setItem` (en tests, un objeto falso). Clave: `"cmdt.reclamaciones.v1"`.
 
-- [ ] Tests: ida y vuelta guardar/cargar; `JSON roto → []`; `clave ausente → []`; `cambiarEstado` no muta la lista original.
-- [ ] FALLA → implementar → PASA. Commit.
+- [x] Tests: ida y vuelta guardar/cargar; `JSON roto → []`; `clave ausente → []`; `cambiarEstado` no muta la lista original.
+- [x] FALLA → implementar → PASA. Commit.
 
 ### Tarea 6: Interfaz (calculadora + resultado)
 
