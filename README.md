@@ -26,6 +26,7 @@ Proyecto de varias semanas, hecho en público: encontrar con investigación de m
 
 ## Devlog
 
+- 2026-12-05 — [Resolví la incógnita equivocada: la jornada de enfermería ya está casi hecha](devlog/2026-12-05-viabilidad-jornada.md)
 - 2026-12-05 — [Por fin un hueco con dinero dentro: jornada sanitaria](devlog/2026-12-05-docentes-sanitarios.md)
 - 2026-12-04 — [Obligaciones nuevas: el IVA turístico tenía tres herramientas en tres días](devlog/2026-12-04-obligaciones.md)
 - 2026-12-04 — [Copiar lo que funciona fuera: alguien llegó antes](devlog/2026-12-04-apps-extranjeras.md)
