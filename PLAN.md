@@ -61,8 +61,8 @@
 
 **Produce:** `fechaLimite(fechaViaje: "AAAA-MM-DD", plazo: {dias?, meses?}) -> "AAAA-MM-DD"`; `diasRestantes(fechaLimite, hoy) -> number` (negativo si caducada).
 
-- [ ] Tests: `+3 meses`; `31-01 + 1 mes = 28-02 (2027)` y `29-02 en 2028`; `+30 días cruzando año`; `diasRestantes` 0 el mismo día y −1 al día siguiente.
-- [ ] FALLA → implementar (fechas en UTC para evitar el cambio de hora) → PASA. Commit.
+- [x] Tests: `+3 meses`; `31-01 + 1 mes = 28-02 (2027)` y `29-02 en 2028`; `+30 días cruzando año`; `diasRestantes` 0 el mismo día y −1 al día siguiente.
+- [x] FALLA → implementar (fechas en UTC para evitar el cambio de hora) → PASA. Commit.
 
 ### Tarea 4: Texto de reclamación
 
