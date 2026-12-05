@@ -70,8 +70,8 @@
 
 **Produce:** `textoReclamacion({ operador, producto, numeroTren?, fecha, origen?, destino?, prevista, real, precio, causaAdif?: boolean }, resultado) -> string`.
 
-- [ ] Tests: incluye importe con formato `12,50 €`, minutos de retraso, la norma (`resultado.regla.fuente.url` o su nombre) y el nº de tren si existe; no incluye «undefined»; con `causaAdif: true` incluye «artículo 19.10» y «administrador de infraestructuras»; sin ella, no.
-- [ ] FALLA → implementar → PASA. Commit.
+- [x] Tests: incluye importe con formato `12,50 €`, minutos de retraso, la norma (`resultado.regla.fuente.url` o su nombre) y el nº de tren si existe; no incluye «undefined»; con `causaAdif: true` incluye «artículo 19.10» y «administrador de infraestructuras»; sin ella, no.
+- [x] FALLA → implementar → PASA. Commit.
 
 ### Tarea 5: Almacén de reclamaciones
 
