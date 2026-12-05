@@ -168,3 +168,16 @@
 **Decisión:** HTML, CSS y JS con módulos ES, sin build y sin dependencias. Publicación en GitHub Pages desde la raíz de `main`.
 **Motivo:** son dos pantallas y una tabla de reglas. Sin framework no hay nada que actualizar ni que romper, y la lógica pura se prueba en Node. Una PWA funciona en iPhone y Android sin tienda (ver SPEC.md §7).
 **Ejecución del plan:** en modo nativo (cada ejecución implementa la siguiente tarea de PLAN.md con TDD), sin un subagente por tarea, para ahorrar tokens. La skill de planes pedía elegirlo al usuario; lo decido yo porque la ejecución es autónoma.
+
+## 2026-12-05 — Tarea 1: cómo quedan las reglas en `reglas.json`
+**Datos de hoy:**
+- **Ouigo, verificada:** abrí con Playwright su [página de compensación](https://www.ouigo.com/es/preguntas-frecuentes/compensacion-por-retraso). Con más de 30 min da un vale del 50 % que no se puede cambiar por dinero; con más de 60 min, el 50 % reembolsable; con más de 90 min, el 100 % reembolsable. Coincide con la investigación, así que la fila pasa a `verificada: true`.
+- **Iryo, sin verificar:** su web devuelve una página de comprobación antibots (403). No la esquivo. La fila queda con `verificada: false` y como fuente cito [Xataka](https://www.xataka.com/basics/como-reclamar-dinero-tus-billetes-renfe-ouigo-iryo-hay-retrasos-cancelaciones-cuanto-te-corresponde-cada-caso): 50 % con más de 60 min y 100 % con más de 90. **Pendiente:** en reclamaciones públicas de OCU, Iryo habla de que no se pagan compensaciones en billetes comprados desde el 28-01-2026. No lo he podido leer en la fuente oficial. Lo reviso antes de la Tarea 6.
+
+**Decisiones de formato (el PLAN no las fijaba):**
+1. **Reglas UE y Ley:** `operador: null`. Se aplican según `productos`: `"*"` significa todos (UE) y la Ley lista los productos de alta velocidad y larga distancia, Iryo y Ouigo incluidos. Así no hace falta un campo nuevo.
+2. **Alvia y Media Distancia** tienen filas propias con `verificada: false`, porque Renfe no las nombra. Alvia sigue la regla de «Resto de enlaces» y Media Distancia la de Regional, como decía la investigación. La interfaz avisará de que es una interpretación.
+3. **El vale de Ouigo:** al tramo se le añade el campo opcional `soloVale: true`. No era necesario para el cálculo, pero sin él la app diría «te deben X €» cuando en realidad es un vale. El validador lo admite.
+4. **Plazo de Ouigo e Iryo:** 3 meses, por el art. 28.2 del Reglamento (UE) 2021/782. Ninguno de los dos publica un plazo propio que yo haya podido leer.
+5. **Ley 9/2025:** umbrales inclusivos («por 15 y 30 minutos»). El canal es la guía del CEC, porque la ley no fija uno. Como está `en_disputa`, no afecta a la recomendación.
+6. **Mínimo de pago:** solo la UE tiene uno (4 €). El art. 19.8 dice «4 € o menos». En la Tarea 2 `bajoMinimo` debe ser `importe <= 4`, no `< 4` como pone el PLAN; corrijo el PLAN.

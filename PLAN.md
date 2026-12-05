@@ -36,12 +36,12 @@
   `{ id, ambito: "operador"|"ue"|"ley", operador, productos: string[], tramos: [{ desdeMin: number, inclusivo: boolean, porcentaje: number }], minimoPagoEur: number|null, plazo: { dias?: number, meses?: number }, canal: { nombre, url }, estado: "vigente"|"en_disputa", verificada: boolean, fuente: { url, fecha: "AAAA-MM-DD" } }`
 - `validarRegla(regla) -> string[]` (lista de errores; vacía si es válida).
 
-- [ ] Test: `toda regla de reglas.json es válida` — carga el JSON y espera `validarRegla(r)` vacío para cada fila.
-- [ ] Test: `detecta regla sin fuente` y `detecta tramos desordenados` (desdeMin debe crecer).
-- [ ] Antes de rellenar: intentar abrir con Playwright las condiciones de Iryo y Ouigo. Si no cargan, sus filas llevan `"verificada": false` y la interfaz lo dice (la investigación las marca como confianza baja).
-- [ ] Ejecutar `npm test` → FALLA.
-- [ ] Escribir `reglas.json` con las filas de la investigación del 2026-12-05 (UE 2021/782, Renfe por producto, Iryo, Ouigo, Ley 9/2025 DA 31.ª como `en_disputa`) y `validarRegla`.
-- [ ] `npm test` → PASA. Commit «Tarea 1: tabla de reglas y validador».
+- [x] Test: `toda regla de reglas.json es válida` — carga el JSON y espera `validarRegla(r)` vacío para cada fila.
+- [x] Test: `detecta regla sin fuente` y `detecta tramos desordenados` (desdeMin debe crecer).
+- [x] Antes de rellenar: intentar abrir con Playwright las condiciones de Iryo y Ouigo. Si no cargan, sus filas llevan `"verificada": false` y la interfaz lo dice (la investigación las marca como confianza baja).
+- [x] Ejecutar `npm test` → FALLA.
+- [x] Escribir `reglas.json` con las filas de la investigación del 2026-12-05 (UE 2021/782, Renfe por producto, Iryo, Ouigo, Ley 9/2025 DA 31.ª como `en_disputa`) y `validarRegla`.
+- [x] `npm test` → PASA. Commit «Tarea 1: tabla de reglas y validador».
 
 ### Tarea 2: Cálculo
 
@@ -50,9 +50,9 @@
 **Interfaces — consume:** reglas de la Tarea 1. **Produce:**
 - `retrasoMinutos(prevista: "HH:MM", real: "HH:MM") -> number` (si real < prevista, suma 24 h).
 - `leerPrecio(texto: string) -> number` (acepta coma; lanza `Error("Precio no válido")` si vacío, ≤ 0 o no numérico).
-- `calcular({ operador, producto, precio, retrasoMin }, reglas) -> Array<{ regla, porcentaje, importe, bajoMinimo: boolean, mejor: boolean }>` — solo reglas aplicables (ámbito `ue`/`ley` aplica a todos los operadores de su lista; `operador` solo al suyo y producto); `porcentaje` = tramo más alto que se cumple (`inclusivo` → `retrasoMin >= desdeMin`; si no → `retrasoMin > desdeMin`, porque Renfe mezcla «igual o superior» y «superior»); filas con 0 % se incluyen con importe 0; `mejor` = mayor importe entre las `vigente`.
+- `calcular({ operador, producto, precio, retrasoMin }, reglas) -> Array<{ regla, porcentaje, importe, bajoMinimo: boolean, mejor: boolean }>` — solo reglas aplicables (ámbito `ue`/`ley` aplica si `productos` incluye el producto o `"*"`; `operador` solo al suyo y producto); `porcentaje` = tramo más alto que se cumple (`inclusivo` → `retrasoMin >= desdeMin`; si no → `retrasoMin > desdeMin`, porque Renfe mezcla «igual o superior» y «superior»); filas con 0 % se incluyen con importe 0; devolver también `soloVale` del tramo aplicado (Ouigo); `mejor` = mayor importe entre las `vigente`.
 
-- [ ] Tests: `medianoche` (23:50→00:35 = 45); `umbral inclusivo` (AVE 60 min exactos → 50 %); `umbral no inclusivo` (AVE 90 min exactos → 50 %, 91 → 100 %; Avant 15 → 0 %, 16 → 50 %); `precio con coma` («45,90» → 45.9); `precio vacío lanza error`; `AVE 60 € 70 min` → Renfe 30 € (50 %, `mejor`), UE 15 € (25 %), Ley 9/2025 60 € (100 %, `en_disputa`, nunca `mejor`); `UE gana cuando el operador da menos` (marca `mejor`); `por debajo del mínimo de pago` (`bajoMinimo` true si importe < `minimoPagoEur`); `sin retraso suficiente → importe 0`.
+- [ ] Tests: `medianoche` (23:50→00:35 = 45); `umbral inclusivo` (AVE 60 min exactos → 50 %); `umbral no inclusivo` (AVE 90 min exactos → 50 %, 91 → 100 %; Avant 15 → 0 %, 16 → 50 %); `precio con coma` («45,90» → 45.9); `precio vacío lanza error`; `AVE 60 € 70 min` → Renfe 30 € (50 %, `mejor`), UE 15 € (25 %), Ley 9/2025 60 € (100 %, `en_disputa`, nunca `mejor`); `UE gana cuando el operador da menos` (marca `mejor`); `por debajo del mínimo de pago` (`bajoMinimo` true si importe <= `minimoPagoEur`, art. 19.8: «4 € o menos»); `sin retraso suficiente → importe 0`.
 - [ ] `npm test` → FALLA; implementar; `npm test` → PASA. Commit.
 
 ### Tarea 3: Plazos

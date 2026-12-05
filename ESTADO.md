@@ -1,6 +1,6 @@
 # Estado
 
-**Fase actual:** 4. Construcción (Fase 3 terminada). **Idea elegida: «¿Cuánto me debe el tren?»**, para calcular y seguir indemnizaciones por retrasos de tren (ver DECISIONES.md, 2026-12-05). Especificación en [SPEC.md](SPEC.md) y tareas en [PLAN.md](PLAN.md).
+**Fase actual:** 4. Construcción (Tarea 1 de 8 hecha). **Idea elegida: «¿Cuánto me debe el tren?»**, para calcular y seguir indemnizaciones por retrasos de tren (ver DECISIONES.md, 2026-12-05). Especificación en [SPEC.md](SPEC.md) y tareas en [PLAN.md](PLAN.md).
 **Última ejecución:** 2026-12-05
 
 ## Hecho
@@ -21,11 +21,14 @@
 
 - **Fase 3 terminada (2026-12-05):** [reglas verificadas y competidores](investigacion/2026-12-05-reglas-indemnizacion.md) (Renfe y BOE abiertos por mí; Iryo y Ouigo con confianza baja). Ha aparecido TrainRadar (solo Renfe): el hueco baja a 2 y la nota a 18; se sigue con un foco más concreto (DECISIONES). Escritos [SPEC.md](SPEC.md) y [PLAN.md](PLAN.md). Stack: PWA estática sin framework, con tests en `node --test`.
 
+- **Fase 4, Tarea 1 hecha (2026-12-05):** `reglas.json` (11 reglas: UE, Ley 9/2025 en disputa, 7 de Renfe, Iryo y Ouigo), `src/reglas.js` (`validarRegla`) y `tests/reglas.test.js`. `npm test`: 11/11 en verde. Ouigo verificada con Playwright. Iryo, Alvia y Media Distancia, con `verificada: false` (ver DECISIONES).
+
 ## Siguiente ejecución
-**Fase 4, Tarea 1 de PLAN.md:** `package.json`, `reglas.json`, `src/reglas.js` (`validarRegla`) y `tests/reglas.test.js`, con TDD.
-1. Antes, intentar leer con Playwright las condiciones oficiales de Iryo y Ouigo. Si no cargan, sus filas van con `verificada: false`.
-2. Node ya está instalado (v26.13.1, comprobado el 2026-12-05), así que `node --test` funciona.
-3. Ejecutar `npm test` hasta que pase, hacer commit y parar. La Tarea 2 queda para la siguiente ejecución.
+**Fase 4, Tarea 2 de PLAN.md:** `src/calculo.js` y `tests/calculo.test.js` con TDD (`retrasoMinutos`, `leerPrecio`, `calcular`).
+- `bajoMinimo` usa `importe <= minimoPagoEur` (art. 19.8: «4 € o menos»).
+- Las reglas UE y Ley se aplican por `productos` (`"*"` = todos).
+- Hay que devolver `soloVale` (el vale de Ouigo). Ejecutar `npm test`, hacer commit y parar.
+- Pendiente antes de la Tarea 6: confirmar la posible exclusión de Iryo para billetes comprados desde el 28-01-2026.
 
 ## Necesito de ti
 1. **Instala el plugin `typescript-lsp`** en Claude Code (sirve para JavaScript). Cuando lo tenga, lo pruebo y lo quito de la lista.
