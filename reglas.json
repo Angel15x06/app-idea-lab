@@ -1,0 +1,181 @@
+[
+  {
+    "id": "ue-2021-782",
+    "ambito": "ue",
+    "operador": null,
+    "productos": ["*"],
+    "tramos": [
+      { "desdeMin": 60, "inclusivo": true, "porcentaje": 25 },
+      { "desdeMin": 120, "inclusivo": true, "porcentaje": 50 }
+    ],
+    "minimoPagoEur": 4,
+    "plazo": { "meses": 3 },
+    "canal": { "nombre": "Reclamación al operador (guía del Centro Europeo del Consumidor)", "url": "https://portal-cec.consumo.gob.es/es/informacion-general/viajes/transporte-ferroviario/reclamaciones" },
+    "estado": "vigente",
+    "verificada": true,
+    "fuente": { "url": "https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:32021R0782", "fecha": "2026-12-05" }
+  },
+  {
+    "id": "ley-9-2025-da31",
+    "ambito": "ley",
+    "operador": null,
+    "productos": ["AVE", "Avlo", "AVE Euromed", "AVE España-Francia", "Intercity", "Alvia", "Iryo", "Ouigo"],
+    "tramos": [
+      { "desdeMin": 15, "inclusivo": true, "porcentaje": 50 },
+      { "desdeMin": 30, "inclusivo": true, "porcentaje": 100 }
+    ],
+    "minimoPagoEur": null,
+    "plazo": { "meses": 3 },
+    "canal": { "nombre": "Reclamación al operador (guía del Centro Europeo del Consumidor)", "url": "https://portal-cec.consumo.gob.es/es/informacion-general/viajes/transporte-ferroviario/reclamaciones" },
+    "estado": "en_disputa",
+    "verificada": true,
+    "fuente": { "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2025-24545", "fecha": "2026-12-05" }
+  },
+  {
+    "id": "renfe-alta-velocidad",
+    "ambito": "operador",
+    "operador": "Renfe",
+    "productos": ["AVE", "Avlo", "AVE Euromed", "AVE España-Francia", "Intercity"],
+    "tramos": [
+      { "desdeMin": 60, "inclusivo": true, "porcentaje": 50 },
+      { "desdeMin": 90, "inclusivo": false, "porcentaje": 100 }
+    ],
+    "minimoPagoEur": null,
+    "plazo": { "meses": 3 },
+    "canal": { "nombre": "Solicita indemnización en renfe.com", "url": "https://www.renfe.com/es/es/ayuda/compromiso-puntualidad.html" },
+    "estado": "vigente",
+    "verificada": true,
+    "fuente": { "url": "https://www.renfe.com/es/es/ayuda/compromiso-puntualidad.html", "fecha": "2026-12-05" }
+  },
+  {
+    "id": "renfe-avant",
+    "ambito": "operador",
+    "operador": "Renfe",
+    "productos": ["Avant"],
+    "tramos": [
+      { "desdeMin": 15, "inclusivo": false, "porcentaje": 50 },
+      { "desdeMin": 30, "inclusivo": false, "porcentaje": 100 }
+    ],
+    "minimoPagoEur": null,
+    "plazo": { "meses": 3 },
+    "canal": { "nombre": "Solicita indemnización en renfe.com", "url": "https://www.renfe.com/es/es/ayuda/compromiso-puntualidad.html" },
+    "estado": "vigente",
+    "verificada": true,
+    "fuente": { "url": "https://www.renfe.com/es/es/ayuda/compromiso-puntualidad.html", "fecha": "2026-12-05" }
+  },
+  {
+    "id": "renfe-regional",
+    "ambito": "operador",
+    "operador": "Renfe",
+    "productos": ["Regional"],
+    "tramos": [
+      { "desdeMin": 30, "inclusivo": false, "porcentaje": 25 },
+      { "desdeMin": 45, "inclusivo": false, "porcentaje": 50 },
+      { "desdeMin": 60, "inclusivo": false, "porcentaje": 100 }
+    ],
+    "minimoPagoEur": null,
+    "plazo": { "meses": 3 },
+    "canal": { "nombre": "Solicita indemnización en renfe.com", "url": "https://www.renfe.com/es/es/ayuda/compromiso-puntualidad.html" },
+    "estado": "vigente",
+    "verificada": true,
+    "fuente": { "url": "https://www.renfe.com/es/es/ayuda/compromiso-puntualidad.html", "fecha": "2026-12-05" }
+  },
+  {
+    "id": "renfe-media-distancia",
+    "ambito": "operador",
+    "operador": "Renfe",
+    "productos": ["Media Distancia"],
+    "tramos": [
+      { "desdeMin": 30, "inclusivo": false, "porcentaje": 25 },
+      { "desdeMin": 45, "inclusivo": false, "porcentaje": 50 },
+      { "desdeMin": 60, "inclusivo": false, "porcentaje": 100 }
+    ],
+    "minimoPagoEur": null,
+    "plazo": { "meses": 3 },
+    "canal": { "nombre": "Solicita indemnización en renfe.com", "url": "https://www.renfe.com/es/es/ayuda/compromiso-puntualidad.html" },
+    "estado": "vigente",
+    "verificada": false,
+    "fuente": { "url": "https://www.renfe.com/es/es/ayuda/compromiso-puntualidad.html", "fecha": "2026-12-05" }
+  },
+  {
+    "id": "renfe-combinaciones",
+    "ambito": "operador",
+    "operador": "Renfe",
+    "productos": ["Avant + Avant", "Avant + Regional", "Regional + Regional"],
+    "tramos": [
+      { "desdeMin": 30, "inclusivo": false, "porcentaje": 50 },
+      { "desdeMin": 60, "inclusivo": false, "porcentaje": 100 }
+    ],
+    "minimoPagoEur": null,
+    "plazo": { "meses": 3 },
+    "canal": { "nombre": "Solicita indemnización en renfe.com", "url": "https://www.renfe.com/es/es/ayuda/compromiso-puntualidad.html" },
+    "estado": "vigente",
+    "verificada": true,
+    "fuente": { "url": "https://www.renfe.com/es/es/ayuda/compromiso-puntualidad.html", "fecha": "2026-12-05" }
+  },
+  {
+    "id": "renfe-resto",
+    "ambito": "operador",
+    "operador": "Renfe",
+    "productos": ["Resto de enlaces"],
+    "tramos": [
+      { "desdeMin": 60, "inclusivo": false, "porcentaje": 50 },
+      { "desdeMin": 90, "inclusivo": false, "porcentaje": 100 }
+    ],
+    "minimoPagoEur": null,
+    "plazo": { "meses": 3 },
+    "canal": { "nombre": "Solicita indemnización en renfe.com", "url": "https://www.renfe.com/es/es/ayuda/compromiso-puntualidad.html" },
+    "estado": "vigente",
+    "verificada": true,
+    "fuente": { "url": "https://www.renfe.com/es/es/ayuda/compromiso-puntualidad.html", "fecha": "2026-12-05" }
+  },
+  {
+    "id": "renfe-alvia",
+    "ambito": "operador",
+    "operador": "Renfe",
+    "productos": ["Alvia"],
+    "tramos": [
+      { "desdeMin": 60, "inclusivo": false, "porcentaje": 50 },
+      { "desdeMin": 90, "inclusivo": false, "porcentaje": 100 }
+    ],
+    "minimoPagoEur": null,
+    "plazo": { "meses": 3 },
+    "canal": { "nombre": "Solicita indemnización en renfe.com", "url": "https://www.renfe.com/es/es/ayuda/compromiso-puntualidad.html" },
+    "estado": "vigente",
+    "verificada": false,
+    "fuente": { "url": "https://www.renfe.com/es/es/ayuda/compromiso-puntualidad.html", "fecha": "2026-12-05" }
+  },
+  {
+    "id": "iryo",
+    "ambito": "operador",
+    "operador": "Iryo",
+    "productos": ["Iryo"],
+    "tramos": [
+      { "desdeMin": 60, "inclusivo": false, "porcentaje": 50 },
+      { "desdeMin": 90, "inclusivo": false, "porcentaje": 100 }
+    ],
+    "minimoPagoEur": null,
+    "plazo": { "meses": 3 },
+    "canal": { "nombre": "Formulario web de iryo.eu", "url": "https://iryo.eu/es" },
+    "estado": "vigente",
+    "verificada": false,
+    "fuente": { "url": "https://www.xataka.com/basics/como-reclamar-dinero-tus-billetes-renfe-ouigo-iryo-hay-retrasos-cancelaciones-cuanto-te-corresponde-cada-caso", "fecha": "2026-12-05" }
+  },
+  {
+    "id": "ouigo",
+    "ambito": "operador",
+    "operador": "Ouigo",
+    "productos": ["Ouigo"],
+    "tramos": [
+      { "desdeMin": 30, "inclusivo": false, "porcentaje": 50, "soloVale": true },
+      { "desdeMin": 60, "inclusivo": false, "porcentaje": 50 },
+      { "desdeMin": 90, "inclusivo": false, "porcentaje": 100 }
+    ],
+    "minimoPagoEur": null,
+    "plazo": { "meses": 3 },
+    "canal": { "nombre": "«Mis reservas» en ouigo.com o en la app", "url": "https://www.ouigo.com/es/preguntas-frecuentes/compensacion-por-retraso" },
+    "estado": "vigente",
+    "verificada": true,
+    "fuente": { "url": "https://www.ouigo.com/es/preguntas-frecuentes/compensacion-por-retraso", "fecha": "2026-12-05" }
+  }
+]

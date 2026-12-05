@@ -1,0 +1,89 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { validarRegla } from '../src/reglas.js';
+
+const reglas = JSON.parse(readFileSync(new URL('../reglas.json', import.meta.url), 'utf8'));
+
+const base = () => ({
+  id: 'prueba',
+  ambito: 'operador',
+  operador: 'Renfe',
+  productos: ['AVE'],
+  tramos: [
+    { desdeMin: 60, inclusivo: true, porcentaje: 50 },
+    { desdeMin: 90, inclusivo: false, porcentaje: 100 },
+  ],
+  minimoPagoEur: null,
+  plazo: { meses: 3 },
+  canal: { nombre: 'renfe.com', url: 'https://www.renfe.com' },
+  estado: 'vigente',
+  verificada: true,
+  fuente: { url: 'https://www.renfe.com', fecha: '2026-12-05' },
+});
+
+test('toda regla de reglas.json es válida', () => {
+  assert.ok(reglas.length > 0);
+  for (const r of reglas) assert.deepEqual(validarRegla(r), [], r.id);
+});
+
+test('los id de reglas.json no se repiten', () => {
+  const ids = reglas.map((r) => r.id);
+  assert.equal(new Set(ids).size, ids.length);
+});
+
+test('la regla base de prueba es válida', () => {
+  assert.deepEqual(validarRegla(base()), []);
+});
+
+test('detecta regla sin fuente', () => {
+  const r = base();
+  delete r.fuente;
+  assert.ok(validarRegla(r).some((e) => e.includes('fuente')));
+});
+
+test('detecta fuente con fecha mal escrita', () => {
+  const r = base();
+  r.fuente.fecha = '05/12/2026';
+  assert.ok(validarRegla(r).some((e) => e.includes('fuente')));
+});
+
+test('detecta tramos desordenados', () => {
+  const r = base();
+  r.tramos.reverse();
+  assert.ok(validarRegla(r).some((e) => e.includes('tramos')));
+});
+
+test('detecta porcentaje fuera de 0–100', () => {
+  const r = base();
+  r.tramos[1].porcentaje = 150;
+  assert.ok(validarRegla(r).some((e) => e.includes('porcentaje')));
+});
+
+test('detecta estado y ámbito desconocidos', () => {
+  const r = base();
+  r.estado = 'quizá';
+  r.ambito = 'otro';
+  const errores = validarRegla(r);
+  assert.ok(errores.some((e) => e.includes('estado')));
+  assert.ok(errores.some((e) => e.includes('ambito')));
+});
+
+test('detecta plazo vacío y canal sin url', () => {
+  const r = base();
+  r.plazo = {};
+  r.canal = { nombre: 'x' };
+  const errores = validarRegla(r);
+  assert.ok(errores.some((e) => e.includes('plazo')));
+  assert.ok(errores.some((e) => e.includes('canal')));
+});
+
+test('regla de operador sin operador es inválida', () => {
+  const r = base();
+  r.operador = null;
+  assert.ok(validarRegla(r).some((e) => e.includes('operador')));
+});
+
+test('no revienta con null', () => {
+  assert.ok(validarRegla(null).length > 0);
+});
