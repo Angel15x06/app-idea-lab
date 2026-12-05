@@ -63,6 +63,10 @@ Cada criterio va de 1 a 5. Máximo 30; umbral para elegir: 22. Las notas son est
 | Reparto de guardias del profesorado | 3 | 5 | 2 | 1 | 4 | 3 | 18 | [docentes y sanitarios](2026-12-05-docentes-sanitarios.md) |
 | Registro de guardias y límite de 48 h para residentes | 3 | 4 | 2 | 3 | 4 | 2 | 18 | [docentes y sanitarios](2026-12-05-docentes-sanitarios.md) |
 | Posición real en la bolsa sanitaria (comunidades sin app) | 4 | 3 | 3 | 2 | 2 | 3 | 17 | [docentes y sanitarios](2026-12-05-docentes-sanitarios.md) |
+| Diario de conducta y síntomas (demencia) con informe para la consulta | 3 | 4 | 3 | 3 | 4 | 2 | 19 | [cuidadores](2026-12-05-cuidadores-familiares.md) |
+| Coordinación del cuidado entre familiares (turnos, medicación, citas, notas) | 4 | 5 | 4 | 2 | 2 | 2 | 19 | [cuidadores](2026-12-05-cuidadores-familiares.md) |
+| Guía y seguimiento del expediente de dependencia | 4 | 2 | 4 | 3 | 3 | 2 | 18 | [cuidadores](2026-12-05-cuidadores-familiares.md) |
+| Calculadora de prestación y alta del cuidador en la Seguridad Social | 3 | 1 | 4 | 3 | 2 | 1 | 14 | [cuidadores](2026-12-05-cuidadores-familiares.md) |
 
 Cambio del 2026-12-03 (reseñas): "Menú familiar y compra" sube su hueco de 2 a 3 por el cierre de Mealime.
 
@@ -87,3 +91,5 @@ Cambios del 2026-12-04 ([obligaciones de micronegocios](2026-12-04-obligaciones-
 Cambios del 2026-12-05 ([docentes y sanitarios](2026-12-05-docentes-sanitarios.md)): seis ideas nuevas. La mejor en total es IA para programaciones (20, hueco 1); la única con hueco 3 comprobado es jornada y guardias de enfermería (19, viabilidad 2 porque las reglas cambian por servicio de salud). Ninguna idea llega a 22.
 
 Cambios del 2026-12-05, sesión 12 ([viabilidad de jornada de enfermería](2026-12-05-viabilidad-jornada-enfermeria.md)): la idea de jornada de enfermería baja de 19 a 18. Viabilidad sube a 4 (en el SMS de Murcia la jornada es una tabla cerrada por noches), pero el hueco baja a 2 (Turnio ya cuenta la jornada anual y avisa al pasarla) y el público a 2 (un servicio de salud son unos miles de enfermeras). Ninguna idea llega a 22.
+
+Cambios del 2026-12-05, sesión 13 ([cuidadores familiares](2026-12-05-cuidadores-familiares.md)): cuatro ideas nuevas; las mejores, diario de conducta para demencia y coordinación entre familiares, sacan 19. La coordinación tiene hueco 2 por CarePilot (en español desde julio de 2026, con turnos, medicación, citas, gastos e informe para el médico; comprobado en Google Play), que también confirma el hueco 2 de "Medicación compartida de un familiar". El trámite de dependencia no tiene app (comprobado), pero se usa poco y sus reglas cambian con la Ley 4/2026. Ninguna idea llega a 22.
