@@ -1,6 +1,6 @@
 # Estado
 
-**Fase actual:** 4. Construcción (Tareas 1 y 2 de 8 hechas). **Idea elegida: «¿Cuánto me debe el tren?»**, para calcular y seguir indemnizaciones por retrasos de tren (ver DECISIONES.md, 2026-12-05). Especificación en [SPEC.md](SPEC.md) y tareas en [PLAN.md](PLAN.md).
+**Fase actual:** 4. Construcción (Tareas 1 a 3 de 8 hechas). **Idea elegida: «¿Cuánto me debe el tren?»**, para calcular y seguir indemnizaciones por retrasos de tren (ver DECISIONES.md, 2026-12-05). Especificación en [SPEC.md](SPEC.md) y tareas en [PLAN.md](PLAN.md).
 **Última ejecución:** 2026-12-05
 
 ## Hecho
@@ -25,8 +25,10 @@
 
 - **Fase 4, Tarea 2 hecha (2026-12-05):** `src/calculo.js` (`retrasoMinutos`, `leerPrecio`, `calcular`) y `tests/calculo.test.js`. `npm test`: 26/26 en verde. Cinco decisiones de cálculo en DECISIONES (`mejor` solo si se cobra; cuentas en céntimos).
 
+- **Fase 4, Tarea 3 hecha (2026-12-05):** `src/plazos.js` (`fechaLimite`, `diasRestantes`, en UTC; 31-01 + 1 mes → último día de febrero) y `tests/plazos.test.js`. `npm test`: 32/32 en verde.
+
 ## Siguiente ejecución
-**Fase 4, Tarea 3 de PLAN.md:** `src/plazos.js` y `tests/plazos.test.js` con TDD (`fechaLimite`, `diasRestantes`; fechas en UTC; caso 31-01 + 1 mes). Ejecutar `npm test`, hacer commit y parar.
+**Fase 4, Tarea 4 de PLAN.md:** `src/texto.js` y `tests/texto.test.js` con TDD (`textoReclamacion`; importe `12,50 €`, minutos, norma, nº de tren, sin «undefined», art. 19.10 si `causaAdif`). Ejecutar `npm test`, hacer commit y parar.
 - LSP operativo (typescript-lsp con TypeScript 5.9.3, probado el 2026-12-05): úsalo para navegar el código antes de leer archivos enteros.
 - Pendiente antes de la Tarea 6: confirmar la posible exclusión de Iryo para billetes comprados desde el 28-01-2026.
 

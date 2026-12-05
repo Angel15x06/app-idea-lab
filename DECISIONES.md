@@ -188,3 +188,7 @@
 3. **Cuentas en céntimos:** el precio se pasa a céntimos enteros antes de aplicar el porcentaje. **Motivo:** 45,90 × 25 % en coma flotante puede dar 11,47 en vez de 11,48.
 4. **`retrasoMinutos` valida las horas** (`HH:MM`, 0–23 y 0–59) y lanza `Error("Hora no válida")`. Es la entrada del formulario, así que el error se verá junto al campo, igual que el del precio.
 5. **El vale de Ouigo sí puede ser `mejor`:** cuando es lo único que hay (30–60 min), es lo mejor que puede conseguir el viajero. La interfaz debe decir «vale», no «dinero» (`soloVale`).
+
+## 2026-12-05 — Plazos por meses: fin de mes al último día
+- **Decisión:** `fechaLimite` con meses se queda en el último día del mes destino (31-01 + 1 mes → 28/29-02) y todo se calcula en UTC.
+- **Motivo:** nunca dar más plazo del real (JavaScript saltaría al 3 de marzo) y no perder un día con el cambio de hora. Es una lectura prudente propia; no verificada contra cada operador.
