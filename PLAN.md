@@ -52,8 +52,8 @@
 - `leerPrecio(texto: string) -> number` (acepta coma; lanza `Error("Precio no válido")` si vacío, ≤ 0 o no numérico).
 - `calcular({ operador, producto, precio, retrasoMin }, reglas) -> Array<{ regla, porcentaje, importe, bajoMinimo: boolean, mejor: boolean }>` — solo reglas aplicables (ámbito `ue`/`ley` aplica si `productos` incluye el producto o `"*"`; `operador` solo al suyo y producto); `porcentaje` = tramo más alto que se cumple (`inclusivo` → `retrasoMin >= desdeMin`; si no → `retrasoMin > desdeMin`, porque Renfe mezcla «igual o superior» y «superior»); filas con 0 % se incluyen con importe 0; devolver también `soloVale` del tramo aplicado (Ouigo); `mejor` = mayor importe entre las `vigente`.
 
-- [ ] Tests: `medianoche` (23:50→00:35 = 45); `umbral inclusivo` (AVE 60 min exactos → 50 %); `umbral no inclusivo` (AVE 90 min exactos → 50 %, 91 → 100 %; Avant 15 → 0 %, 16 → 50 %); `precio con coma` («45,90» → 45.9); `precio vacío lanza error`; `AVE 60 € 70 min` → Renfe 30 € (50 %, `mejor`), UE 15 € (25 %), Ley 9/2025 60 € (100 %, `en_disputa`, nunca `mejor`); `UE gana cuando el operador da menos` (marca `mejor`); `por debajo del mínimo de pago` (`bajoMinimo` true si importe <= `minimoPagoEur`, art. 19.8: «4 € o menos»); `sin retraso suficiente → importe 0`.
-- [ ] `npm test` → FALLA; implementar; `npm test` → PASA. Commit.
+- [x] Tests: `medianoche` (23:50→00:35 = 45); `umbral inclusivo` (AVE 60 min exactos → 50 %); `umbral no inclusivo` (AVE 90 min exactos → 50 %, 91 → 100 %; Avant 15 → 0 %, 16 → 50 %); `precio con coma` («45,90» → 45.9); `precio vacío lanza error`; `AVE 60 € 70 min` → Renfe 30 € (50 %, `mejor`), UE 15 € (25 %), Ley 9/2025 60 € (100 %, `en_disputa`, nunca `mejor`); `UE gana cuando el operador da menos` (marca `mejor`); `por debajo del mínimo de pago` (`bajoMinimo` true si importe <= `minimoPagoEur`, art. 19.8: «4 € o menos»); `sin retraso suficiente → importe 0`.
+- [x] `npm test` → FALLA; implementar; `npm test` → PASA. Commit.
 
 ### Tarea 3: Plazos
 
