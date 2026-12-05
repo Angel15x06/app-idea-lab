@@ -57,6 +57,12 @@ Cada criterio va de 1 a 5. Máximo 30; umbral para elegir: 22. Las notas son est
 | IVA de pisos turísticos para particulares (facturas y borrador del 303) | 4 | 3 | 3 | 2 | 3 | 4 | 19 | [obligaciones](2026-12-04-obligaciones-micronegocios.md) |
 | Registro de jornada vigente para micropymes | 3 | 5 | 4 | 1 | 4 | 2 | 19 | [obligaciones](2026-12-04-obligaciones-micronegocios.md) |
 | Parte de viajeros (SES.Hospedajes) para pequeños alojamientos | 4 | 4 | 3 | 1 | 2 | 3 | 17 | [obligaciones](2026-12-04-obligaciones-micronegocios.md) |
+| Jornada anual y guardias de enfermería con las reglas de un servicio de salud | 4 | 4 | 3 | 3 | 2 | 3 | 19 | [docentes y sanitarios](2026-12-05-docentes-sanitarios.md) |
+| Programaciones y situaciones de aprendizaje con IA (LOMLOE) | 4 | 4 | 5 | 1 | 3 | 3 | 20 | [docentes y sanitarios](2026-12-05-docentes-sanitarios.md) |
+| Cuaderno del profesor multiplataforma | 3 | 5 | 4 | 1 | 3 | 3 | 19 | [docentes y sanitarios](2026-12-05-docentes-sanitarios.md) |
+| Reparto de guardias del profesorado | 3 | 5 | 2 | 1 | 4 | 3 | 18 | [docentes y sanitarios](2026-12-05-docentes-sanitarios.md) |
+| Registro de guardias y límite de 48 h para residentes | 3 | 4 | 2 | 3 | 4 | 2 | 18 | [docentes y sanitarios](2026-12-05-docentes-sanitarios.md) |
+| Posición real en la bolsa sanitaria (comunidades sin app) | 4 | 3 | 3 | 2 | 2 | 3 | 17 | [docentes y sanitarios](2026-12-05-docentes-sanitarios.md) |
 
 Cambio del 2026-12-03 (reseñas): "Menú familiar y compra" sube su hueco de 2 a 3 por el cierre de Mealime.
 
@@ -77,3 +83,5 @@ Cambios del 2026-12-04 ([comunidades y asociaciones](2026-12-04-comunidades-asoc
 Cambios del 2026-12-04 ([apps extranjeras](2026-12-04-apps-extranjeras.md)): cinco ideas nuevas copiadas de categorías que funcionan fuera; la mejor, coparentalidad (19). Alertas por alérgeno (Trazas), tarifa con Datadis (LuzFija.es) y garantías (tiketi) ya existen en español. Ninguna idea llega a 22.
 
 Cambios del 2026-12-04 ([obligaciones de micronegocios](2026-12-04-obligaciones-micronegocios.md)): cuatro ideas nuevas; la mejor, APPCC digital (20, hueco 1 por Mi APPCC). El IVA del 10 % en pisos turísticos (vigente desde el 1-12-2026, comprobado en el BOE) saca 19: ya tiene Keyio, FactuStay, Partee y la app gratis de la AEAT. Registro de jornada digital sin puntuar (no aprobado). Ninguna idea llega a 22.
+
+Cambios del 2026-12-05 ([docentes y sanitarios](2026-12-05-docentes-sanitarios.md)): seis ideas nuevas. La mejor en total es IA para programaciones (20, hueco 1); la única con hueco 3 comprobado es jornada y guardias de enfermería (19, viabilidad 2 porque las reglas cambian por servicio de salud). Ninguna idea llega a 22.
