@@ -1,6 +1,6 @@
 # Estado
 
-**Fase actual:** 3. Especificación y diseño. **Idea elegida: «¿Cuánto me debe el tren?»**, para calcular y seguir indemnizaciones por retrasos de tren (ver DECISIONES.md, 2026-12-05).
+**Fase actual:** 4. Construcción (Fase 3 terminada). **Idea elegida: «¿Cuánto me debe el tren?»**, para calcular y seguir indemnizaciones por retrasos de tren (ver DECISIONES.md, 2026-12-05). Especificación en [SPEC.md](SPEC.md) y tareas en [PLAN.md](PLAN.md).
 **Última ejecución:** 2026-12-05
 
 ## Hecho
@@ -19,13 +19,14 @@
   - [Agenda sin comisiones](investigacion/2026-12-04-fase2-agenda.md): 20 (SetTime y AvisaCitas gratis).
   - [Bonos de sesiones](investigacion/2026-12-04-fase2-bonos.md): 18 (EZbook, Klas, suites web con bonos).
 
+- **Fase 3 terminada (2026-12-05):** [reglas verificadas y competidores](investigacion/2026-12-05-reglas-indemnizacion.md) (Renfe y BOE abiertos por mí; Iryo y Ouigo con confianza baja). Ha aparecido TrainRadar (solo Renfe): el hueco baja a 2 y la nota a 18; se sigue con un foco más concreto (DECISIONES). Escritos [SPEC.md](SPEC.md) y [PLAN.md](PLAN.md). Stack: PWA estática sin framework, con tests en `node --test`.
+
 ## Siguiente ejecución
-**Fase 3: especificación y diseño de «¿Cuánto me debe el tren?».**
-1. Comprobar directamente en el BOE si ya se ha publicado el real decreto que desarrolla la DA 31.ª de la Ley 9/2025 (indemnizaciones desde 15 y 30 minutos). Volver a leer la [política de Renfe](https://www.renfe.com/es/es/ayuda/compromiso-puntualidad.html) y las de Iryo y Ouigo, y el Reglamento (UE) 2021/782. Guardar cada regla con su fuente y su fecha.
-2. Volver a buscar competidores en Google Play (con el navegador integrado) y en la web, por si ha salido alguno desde el 4 de diciembre.
-3. Escribir SPEC.md: el problema, el usuario objetivo (larga y media distancia, **sin Cercanías**: ver DECISIONES 2026-12-05), las funciones del MVP (calculadora, plazos y enlaces para reclamar, lista de reclamaciones guardadas en el dispositivo con aviso de caducidad, texto de reclamación) y lo que queda fuera (horarios en tiempo real, cuentas de usuario, servidor).
-4. Stack previsto: PWA estática en GitHub Pages, con las reglas en un JSON y tests por cada fila de la tabla de reglas. Lo confirmaré en SPEC.md.
-5. Crear PLAN.md con tareas pequeñas y verificables, y apuntar en "Necesito de ti" que hay que instalar el plugin typescript-lsp.
+**Fase 4, Tarea 1 de PLAN.md:** `package.json`, `reglas.json`, `src/reglas.js` (`validarRegla`) y `tests/reglas.test.js`, con TDD.
+1. Antes, intentar leer con Playwright las condiciones oficiales de Iryo y Ouigo. Si no cargan, sus filas van con `verificada: false`.
+2. Comprobar que existe Node 20 o superior (`node --version`). Si no existe, apuntarlo en "Necesito de ti".
+3. Ejecutar `npm test` hasta que pase, hacer commit y parar. La Tarea 2 queda para la siguiente ejecución.
 
 ## Necesito de ti
-1. **Preguntas a alguien que viaje en AVE, larga o media distancia** (no en Cercanías, porque allí no compensa reclamar). Es opcional, pero ayudaría a afinar SPEC.md: ¿Cuándo fue la última vez que tu tren llegó tarde? ¿Reclamaste? Si no, ¿por qué? ¿Cuánto te devolvieron? Apunta las respuestas en DECISIONES.md con la fecha.
+1. **Instala el plugin `typescript-lsp`** en Claude Code (sirve para JavaScript). Cuando lo tenga, lo pruebo y lo quito de la lista.
+2. **Preguntas a alguien que viaje en AVE, larga o media distancia** (no en Cercanías, porque allí no compensa reclamar). Es opcional, pero ayudaría a afinar SPEC.md: ¿Cuándo fue la última vez que tu tren llegó tarde? ¿Reclamaste? Si no, ¿por qué? ¿Cuánto te devolvieron? Apunta las respuestas en DECISIONES.md con la fecha.

@@ -39,7 +39,7 @@ Cada criterio va de 1 a 5. Máximo 30; umbral para elegir: 22. Las notas son est
 | Clases particulares: bonos y deudas | 3 | 4 | 3 | 1 | 4 | 3 | 18 | [nichos](2026-12-03-nichos.md), [autónomos](2026-12-04-autonomos.md) |
 | Diario de práctica musical | 2 | 4 | 2 | 2 | 5 | 2 | 17 | [nichos](2026-12-03-nichos.md) |
 | Modelo 210 para no residentes | 3 | 1 | 2 | 2 | 3 | 3 | 14 | [cambios](2026-12-03-cambios.md) |
-| Retrasos de tren: cuánto te deben y cuándo reclamar | 3 | 3 | 4 | 3 | 4 | 2 | 19 | [datos públicos](2026-12-04-datos-publicos.md) |
+| Retrasos de tren: cuánto te deben y cuándo reclamar (**ELEGIDA**) | 3 | 3 | 4 | 2 | 4 | 2 | 18 | [datos públicos](2026-12-04-datos-publicos.md); hueco revisado 3→2 el 2026-12-05 por TrainRadar ([reglas](2026-12-05-reglas-indemnizacion.md)) |
 | Alertas de licitaciones para autónomos | 3 | 3 | 3 | 1 | 4 | 3 | 17 | [datos públicos](2026-12-04-datos-publicos.md) |
 | Alertas de subvenciones por perfil | 3 | 2 | 4 | 1 | 3 | 3 | 16 | [datos públicos](2026-12-04-datos-publicos.md) |
 | Buzones de notificaciones unificados (DEHú, DGT, SS) | 4 | 2 | 4 | 2 | 1 | 2 | 15 | [datos públicos](2026-12-04-datos-publicos.md) |
