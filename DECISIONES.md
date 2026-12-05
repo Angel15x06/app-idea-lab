@@ -148,3 +148,9 @@
 - No es Android: el público reclama desde el móvil justo al bajar del tren, y una PWA se instala sin tienda y funciona igual en iPhone. Lo confirmaré en SPEC.md.
 
 **Fase 2 abreviada:** no repito un análisis competitivo completo. Ángel ha delegado la elección, y el hueco y el público ya están verificados en la sesión 7. Al empezar la Fase 3 volveré a buscar competidores en Google Play y en la web, por si ha salido alguno desde el 4 de diciembre.
+
+## 2026-12-05 — Respuesta real: en Cercanías no reclaman porque «no renta»
+**Dato (Ángel, en el chat):** la gente que conoce que viaja en tren solo sufre retrasos en Cercanías y no reclama nada; Ángel cree que es porque no les compensa.
+**Interpretación:** encaja con el precio. Un viaje de Cercanías cuesta poco (y la gratuidad general de los abonos terminó en julio de 2025, según la [CNMC, 12-06-2026](https://www.cnmc.es/prensa/panel-hogares-gratuidad-trenes-20260612)), así que el 50 % de un billete son céntimos y no compensan el rato de reclamar. Además, no encontré una norma de indemnización propia de Cercanías: lo que se discute (Ley 9/2025, DA 31.ª; política de Renfe; Reglamento (UE) 2021/782) es sobre todo Alta Velocidad, Larga Distancia y Media Distancia ([OCU, 23-02-2026](https://www.ocu.org/organizacion/prensa/notas-de-prensa/2026/transporte230226)).
+**Decisión:** se mantiene la idea, pero **Cercanías queda fuera del MVP**. El usuario objetivo es quien viaja en AVE, Avlo, Alvia, Intercity, Avant, Ouigo, Iryo o Media Distancia, donde un billete de 30 a 80 € sí compensa reclamar. Lo dejo escrito en SPEC.md.
+**Riesgo que confirma:** la gente no reclama si le cuesta esfuerzo o no sabe cuánto le toca. La app tiene que decirlo en menos de un minuto y dejar el texto de reclamación listo, o tampoco la usarán. Falta una respuesta de alguien que viaje en larga distancia: sigue en "Necesito de ti".

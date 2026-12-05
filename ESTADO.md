@@ -23,9 +23,9 @@
 **Fase 3: especificación y diseño de «¿Cuánto me debe el tren?».**
 1. Comprobar directamente en el BOE si ya se ha publicado el real decreto que desarrolla la DA 31.ª de la Ley 9/2025 (indemnizaciones desde 15 y 30 minutos). Volver a leer la [política de Renfe](https://www.renfe.com/es/es/ayuda/compromiso-puntualidad.html) y las de Iryo y Ouigo, y el Reglamento (UE) 2021/782. Guardar cada regla con su fuente y su fecha.
 2. Volver a buscar competidores en Google Play (con el navegador integrado) y en la web, por si ha salido alguno desde el 4 de diciembre.
-3. Escribir SPEC.md: el problema, el usuario objetivo, las funciones del MVP (calculadora, plazos y enlaces para reclamar, lista de reclamaciones guardadas en el dispositivo con aviso de caducidad, texto de reclamación) y lo que queda fuera (horarios en tiempo real, cuentas de usuario, servidor).
+3. Escribir SPEC.md: el problema, el usuario objetivo (larga y media distancia, **sin Cercanías**: ver DECISIONES 2026-12-05), las funciones del MVP (calculadora, plazos y enlaces para reclamar, lista de reclamaciones guardadas en el dispositivo con aviso de caducidad, texto de reclamación) y lo que queda fuera (horarios en tiempo real, cuentas de usuario, servidor).
 4. Stack previsto: PWA estática en GitHub Pages, con las reglas en un JSON y tests por cada fila de la tabla de reglas. Lo confirmaré en SPEC.md.
 5. Crear PLAN.md con tareas pequeñas y verificables, y apuntar en "Necesito de ti" que hay que instalar el plugin typescript-lsp.
 
 ## Necesito de ti
-1. **Preguntas a 2 o 3 personas que viajen en tren a menudo** (opcional, pero ayudarían a afinar SPEC.md): ¿Cuándo fue la última vez que tu tren llegó tarde? ¿Reclamaste? Si no, ¿por qué? ¿Cuánto te devolvieron? Apunta las respuestas en DECISIONES.md con la fecha.
+1. **Preguntas a alguien que viaje en AVE, larga o media distancia** (no en Cercanías, porque allí no compensa reclamar). Es opcional, pero ayudaría a afinar SPEC.md: ¿Cuándo fue la última vez que tu tren llegó tarde? ¿Reclamaste? Si no, ¿por qué? ¿Cuánto te devolvieron? Apunta las respuestas en DECISIONES.md con la fecha.
