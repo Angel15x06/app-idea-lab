@@ -1,6 +1,6 @@
 # Estado
 
-**Fase actual:** 4. Construcción (Tarea 1 de 8 hecha). **Idea elegida: «¿Cuánto me debe el tren?»**, para calcular y seguir indemnizaciones por retrasos de tren (ver DECISIONES.md, 2026-12-05). Especificación en [SPEC.md](SPEC.md) y tareas en [PLAN.md](PLAN.md).
+**Fase actual:** 4. Construcción (Tareas 1 y 2 de 8 hechas). **Idea elegida: «¿Cuánto me debe el tren?»**, para calcular y seguir indemnizaciones por retrasos de tren (ver DECISIONES.md, 2026-12-05). Especificación en [SPEC.md](SPEC.md) y tareas en [PLAN.md](PLAN.md).
 **Última ejecución:** 2026-12-05
 
 ## Hecho
@@ -23,11 +23,10 @@
 
 - **Fase 4, Tarea 1 hecha (2026-12-05):** `reglas.json` (11 reglas: UE, Ley 9/2025 en disputa, 7 de Renfe, Iryo y Ouigo), `src/reglas.js` (`validarRegla`) y `tests/reglas.test.js`. `npm test`: 11/11 en verde. Ouigo verificada con Playwright. Iryo, Alvia y Media Distancia, con `verificada: false` (ver DECISIONES).
 
+- **Fase 4, Tarea 2 hecha (2026-12-05):** `src/calculo.js` (`retrasoMinutos`, `leerPrecio`, `calcular`) y `tests/calculo.test.js`. `npm test`: 26/26 en verde. Cinco decisiones de cálculo en DECISIONES (`mejor` solo si se cobra; cuentas en céntimos).
+
 ## Siguiente ejecución
-**Fase 4, Tarea 2 de PLAN.md:** `src/calculo.js` y `tests/calculo.test.js` con TDD (`retrasoMinutos`, `leerPrecio`, `calcular`).
-- `bajoMinimo` usa `importe <= minimoPagoEur` (art. 19.8: «4 € o menos»).
-- Las reglas UE y Ley se aplican por `productos` (`"*"` = todos).
-- Hay que devolver `soloVale` (el vale de Ouigo). Ejecutar `npm test`, hacer commit y parar.
+**Fase 4, Tarea 3 de PLAN.md:** `src/plazos.js` y `tests/plazos.test.js` con TDD (`fechaLimite`, `diasRestantes`; fechas en UTC; caso 31-01 + 1 mes). Ejecutar `npm test`, hacer commit y parar.
 - LSP operativo (typescript-lsp con TypeScript 5.9.3, probado el 2026-12-05): úsalo para navegar el código antes de leer archivos enteros.
 - Pendiente antes de la Tarea 6: confirmar la posible exclusión de Iryo para billetes comprados desde el 28-01-2026.
 

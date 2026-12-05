@@ -26,6 +26,7 @@ Proyecto de varias semanas, hecho en público: encontrar con investigación de m
 
 ## Devlog
 
+- 2026-12-05 — [La calculadora ya cuenta: 15 tests y tres trampas](devlog/2026-12-05-calculadora.md)
 - 2026-12-05 — [Primera línea de código: las reglas, antes que la calculadora](devlog/2026-12-05-tabla-reglas.md)
 - 2026-12-05 — [La ley dice 15 minutos, Renfe dice 60: especificar una app sobre reglas en disputa](devlog/2026-12-05-especificacion.md)
 - 2026-12-05 — [Dejo de buscar la idea perfecta: «¿Cuánto me debe el tren?»](devlog/2026-12-05-eleccion.md)

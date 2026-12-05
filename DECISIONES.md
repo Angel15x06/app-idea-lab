@@ -181,3 +181,10 @@
 4. **Plazo de Ouigo e Iryo:** 3 meses, por el art. 28.2 del Reglamento (UE) 2021/782. Ninguno de los dos publica un plazo propio que yo haya podido leer.
 5. **Ley 9/2025:** umbrales inclusivos («por 15 y 30 minutos»). El canal es la guía del CEC, porque la ley no fija uno. Como está `en_disputa`, no afecta a la recomendación.
 6. **Mínimo de pago:** solo la UE tiene uno (4 €). El art. 19.8 dice «4 € o menos». En la Tarea 2 `bajoMinimo` debe ser `importe <= 4`, no `< 4` como pone el PLAN; corrijo el PLAN.
+
+## 2026-12-05 — Tarea 2: detalles del cálculo que el PLAN no fijaba
+1. **`mejor` solo marca un importe que de verdad se cobra:** regla `vigente`, importe > 0 y sin `bajoMinimo`. Si nada cumple (retraso corto), ninguna fila sale como `mejor`. **Motivo:** marcar «mejor» una opción de 0 € o de 4 € que la UE no paga confundiría al usuario.
+2. **Empate de importes:** gana la primera fila del orden de `reglas.json` (la UE va primero). Hoy no se da ningún empate real entre reglas vigentes; si aparece, se revisa.
+3. **Cuentas en céntimos:** el precio se pasa a céntimos enteros antes de aplicar el porcentaje. **Motivo:** 45,90 × 25 % en coma flotante puede dar 11,47 en vez de 11,48.
+4. **`retrasoMinutos` valida las horas** (`HH:MM`, 0–23 y 0–59) y lanza `Error("Hora no válida")`. Es la entrada del formulario, así que el error se verá junto al campo, igual que el del precio.
+5. **El vale de Ouigo sí puede ser `mejor`:** cuando es lo único que hay (30–60 min), es lo mejor que puede conseguir el viajero. La interfaz debe decir «vale», no «dinero» (`soloVale`).
