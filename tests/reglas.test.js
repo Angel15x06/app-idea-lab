@@ -32,6 +32,21 @@ test('los id de reglas.json no se repiten', () => {
   assert.equal(new Set(ids).size, ids.length);
 });
 
+test('Iryo coincide con su formulario oficial (revisado el 2026-12-06)', () => {
+  const r = reglas.find((x) => x.id === 'iryo');
+  assert.equal(r.verificada, true);
+  assert.deepEqual(r.tramos, [
+    { desdeMin: 60, inclusivo: false, porcentaje: 50 },
+    { desdeMin: 90, inclusivo: false, porcentaje: 100 },
+  ]);
+  assert.equal(r.canal.url, r.fuente.url);
+});
+
+test('Alvia y Media Distancia siguen sin verificar: Renfe no las nombra', () => {
+  for (const id of ['renfe-alvia', 'renfe-media-distancia'])
+    assert.equal(reglas.find((x) => x.id === id).verificada, false, id);
+});
+
 test('la regla base de prueba es válida', () => {
   assert.deepEqual(validarRegla(base()), []);
 });

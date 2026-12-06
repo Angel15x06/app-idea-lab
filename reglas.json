@@ -45,7 +45,7 @@
     "canal": { "nombre": "Solicita indemnización en renfe.com", "url": "https://www.renfe.com/es/es/ayuda/compromiso-puntualidad.html" },
     "estado": "vigente",
     "verificada": true,
-    "fuente": { "url": "https://www.renfe.com/es/es/ayuda/compromiso-puntualidad.html", "fecha": "2026-12-05" }
+    "fuente": { "url": "https://www.renfe.com/es/es/ayuda/compromiso-puntualidad.html", "fecha": "2026-12-06" }
   },
   {
     "id": "renfe-avant",
@@ -61,7 +61,7 @@
     "canal": { "nombre": "Solicita indemnización en renfe.com", "url": "https://www.renfe.com/es/es/ayuda/compromiso-puntualidad.html" },
     "estado": "vigente",
     "verificada": true,
-    "fuente": { "url": "https://www.renfe.com/es/es/ayuda/compromiso-puntualidad.html", "fecha": "2026-12-05" }
+    "fuente": { "url": "https://www.renfe.com/es/es/ayuda/compromiso-puntualidad.html", "fecha": "2026-12-06" }
   },
   {
     "id": "renfe-regional",
@@ -78,7 +78,7 @@
     "canal": { "nombre": "Solicita indemnización en renfe.com", "url": "https://www.renfe.com/es/es/ayuda/compromiso-puntualidad.html" },
     "estado": "vigente",
     "verificada": true,
-    "fuente": { "url": "https://www.renfe.com/es/es/ayuda/compromiso-puntualidad.html", "fecha": "2026-12-05" }
+    "fuente": { "url": "https://www.renfe.com/es/es/ayuda/compromiso-puntualidad.html", "fecha": "2026-12-06" }
   },
   {
     "id": "renfe-media-distancia",
@@ -95,7 +95,7 @@
     "canal": { "nombre": "Solicita indemnización en renfe.com", "url": "https://www.renfe.com/es/es/ayuda/compromiso-puntualidad.html" },
     "estado": "vigente",
     "verificada": false,
-    "fuente": { "url": "https://www.renfe.com/es/es/ayuda/compromiso-puntualidad.html", "fecha": "2026-12-05" }
+    "fuente": { "url": "https://www.renfe.com/es/es/ayuda/compromiso-puntualidad.html", "fecha": "2026-12-06" }
   },
   {
     "id": "renfe-combinaciones",
@@ -111,7 +111,7 @@
     "canal": { "nombre": "Solicita indemnización en renfe.com", "url": "https://www.renfe.com/es/es/ayuda/compromiso-puntualidad.html" },
     "estado": "vigente",
     "verificada": true,
-    "fuente": { "url": "https://www.renfe.com/es/es/ayuda/compromiso-puntualidad.html", "fecha": "2026-12-05" }
+    "fuente": { "url": "https://www.renfe.com/es/es/ayuda/compromiso-puntualidad.html", "fecha": "2026-12-06" }
   },
   {
     "id": "renfe-resto",
@@ -127,7 +127,7 @@
     "canal": { "nombre": "Solicita indemnización en renfe.com", "url": "https://www.renfe.com/es/es/ayuda/compromiso-puntualidad.html" },
     "estado": "vigente",
     "verificada": true,
-    "fuente": { "url": "https://www.renfe.com/es/es/ayuda/compromiso-puntualidad.html", "fecha": "2026-12-05" }
+    "fuente": { "url": "https://www.renfe.com/es/es/ayuda/compromiso-puntualidad.html", "fecha": "2026-12-06" }
   },
   {
     "id": "renfe-alvia",
@@ -143,7 +143,7 @@
     "canal": { "nombre": "Solicita indemnización en renfe.com", "url": "https://www.renfe.com/es/es/ayuda/compromiso-puntualidad.html" },
     "estado": "vigente",
     "verificada": false,
-    "fuente": { "url": "https://www.renfe.com/es/es/ayuda/compromiso-puntualidad.html", "fecha": "2026-12-05" }
+    "fuente": { "url": "https://www.renfe.com/es/es/ayuda/compromiso-puntualidad.html", "fecha": "2026-12-06" }
   },
   {
     "id": "iryo",
@@ -156,10 +156,10 @@
     ],
     "minimoPagoEur": null,
     "plazo": { "meses": 3 },
-    "canal": { "nombre": "Formulario web de iryo.eu", "url": "https://iryo.eu/es" },
+    "canal": { "nombre": "Formulario «Delay compensation» de Iryo", "url": "https://iryo.atlassian.net/servicedesk/customer/portal/9/group/17/create/207" },
     "estado": "vigente",
-    "verificada": false,
-    "fuente": { "url": "https://www.xataka.com/basics/como-reclamar-dinero-tus-billetes-renfe-ouigo-iryo-hay-retrasos-cancelaciones-cuanto-te-corresponde-cada-caso", "fecha": "2026-12-05" }
+    "verificada": true,
+    "fuente": { "url": "https://iryo.atlassian.net/servicedesk/customer/portal/9/group/17/create/207", "fecha": "2026-12-06" }
   },
   {
     "id": "ouigo",

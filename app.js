@@ -24,9 +24,9 @@ const nombreRegla = (r) =>
 
 // Avisos que dependen de una regla concreta y no de un campo de reglas.json.
 const AVISO_IRYO =
-  'Iryo anunció en enero de 2026 que no compensaría los retrasos causados por las limitaciones de velocidad de Adif ' +
-  'en billetes comprados desde el 28-01-2026. En reclamaciones públicas recientes sí ha pagado el 50 % (en vale). ' +
-  'No hemos podido leer sus condiciones oficiales.';
+  'Según su formulario de reclamación, Iryo no paga si el retraso es por fuerza mayor o por limitaciones de velocidad ' +
+  'de Adif anunciadas en su web antes de tu compra. Si compraste en otra web o en Casa Iryo, te paga con un vale (válido 6 meses). ' +
+  'Hay que esperar 48 horas después del viaje para reclamar.';
 
 let reglas = [];
 let ultimo = null; // { viaje, resultados } del último cálculo, para «Copiar texto»
@@ -75,7 +75,7 @@ function avisos(r) {
     a.push('En la ley, pero Renfe y otros operadores no la aplican: falta su desarrollo reglamentario. Puedes citarla, sin garantía de cobro.');
   if (r.soloVale) a.push('Se paga como vale para otro viaje, no en dinero.');
   if (r.bajoMinimo) a.push(`Son ${euros(r.regla.minimoPagoEur)} o menos: el Reglamento UE permite al operador no pagarla.`);
-  if (!r.regla.verificada) a.push('Regla interpretada por nosotros a partir de fuentes secundarias; compruébala antes de reclamar.');
+  if (!r.regla.verificada) a.push('Regla interpretada por nosotros: la fuente oficial no nombra este tren. Compruébala antes de reclamar.');
   if (r.regla.id === 'iryo') a.push(AVISO_IRYO);
   return a;
 }
