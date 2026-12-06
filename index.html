@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>¿Cuánto me debe el tren?</title>
+  <meta name="description" content="Calcula cuánto te deben por un retraso de tren en España, hasta cuándo puedes reclamar y con qué texto.">
+  <meta name="theme-color" content="#f6f2e9">
+  <link rel="icon" href="data:,"><!-- shortcut: sin icono hasta la Tarea 8 (PWA) -->
+  <link rel="preload" href="fuentes/atkinson-hyperlegible-next-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="estilos.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <main class="billete">
+    <header class="cabecera">
+      <h1>¿Cuánto me debe el tren?</h1>
+      <p>Retrasos de larga y media distancia en España. Compara lo que paga el operador con el mínimo europeo y te dice hasta cuándo reclamar.</p>
+    </header>
+
+    <form id="formulario" novalidate>
+      <div class="fila">
+        <div class="campo">
+          <label for="operador">Operador</label>
+          <select id="operador" name="operador" required></select>
+        </div>
+        <div class="campo">
+          <label for="producto">Tren</label>
+          <select id="producto" name="producto" required></select>
+        </div>
+      </div>
+
+      <div class="campo">
+        <label for="fecha">Fecha del viaje</label>
+        <input id="fecha" name="fecha" type="date" required aria-describedby="error-fecha">
+        <p class="error" id="error-fecha" hidden></p>
+      </div>
+
+      <div class="fila">
+        <div class="campo">
+          <label for="prevista">Llegada prevista</label>
+          <input id="prevista" name="prevista" type="time" required aria-describedby="error-horas">
+        </div>
+        <div class="campo">
+          <label for="real">Llegada real</label>
+          <input id="real" name="real" type="time" required aria-describedby="error-horas">
+        </div>
+      </div>
+      <p class="error" id="error-horas" hidden></p>
+
+      <div class="fila">
+        <div class="campo">
+          <label for="precio">Precio del billete (€)</label>
+          <input id="precio" name="precio" type="text" inputmode="decimal" autocomplete="off" placeholder="45,90" required aria-describedby="ayuda-precio error-precio">
+          <p class="ayuda" id="ayuda-precio">Solo el trayecto que llegó tarde.</p>
+          <p class="error" id="error-precio" hidden></p>
+        </div>
+        <div class="campo">
+          <label for="numeroTren">Nº de tren <span class="opcional">(opcional)</span></label>
+          <input id="numeroTren" name="numeroTren" type="text" inputmode="numeric" autocomplete="off" placeholder="03063">
+        </div>
+      </div>
+
+      <label class="casilla">
+        <input type="checkbox" id="causaAdif" name="causaAdif">
+        <span>El operador dice que el retraso fue por limitaciones de velocidad o incidencias de Adif</span>
+      </label>
+
+      <button type="submit" class="boton-principal">Calcular</button>
+    </form>
+
+    <section id="resultado" class="resultado" aria-live="polite" hidden></section>
+  </main>
+</body>
+</html>

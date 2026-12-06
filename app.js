@@ -1,0 +1,174 @@
+// Capa de interfaz: conecta el formulario con la lógica pura de src/ (aquí no se calcula nada nuevo).
+import { retrasoMinutos, leerPrecio, calcular } from './src/calculo.js';
+import { fechaLimite, diasRestantes } from './src/plazos.js';
+import { textoReclamacion } from './src/texto.js';
+
+const $ = (id) => document.getElementById(id);
+const form = $('formulario');
+const salida = $('resultado');
+
+// Fecha local de hoy en AAAA-MM-DD (toISOString daría la de UTC, que de madrugada es «ayer»).
+const hoyISO = () => {
+  const d = new Date();
+  return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+};
+const euros = (n) => `${n.toFixed(2).replace('.', ',')} €`; // espacio duro: el € no se queda solo en otra línea
+const fechaES = (iso) => iso.split('-').reverse().join('-');
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+
+const nombreRegla = (r) =>
+  r.ambito === 'ue' ? 'Mínimo europeo (Reglamento UE 2021/782)'
+  : r.ambito === 'ley' ? 'Ley 9/2025, disposición adicional 31.ª'
+  : `Compromiso de puntualidad de ${r.operador}`;
+
+// Avisos que dependen de una regla concreta y no de un campo de reglas.json.
+const AVISO_IRYO =
+  'Iryo anunció en enero de 2026 que no compensaría los retrasos causados por las limitaciones de velocidad de Adif ' +
+  'en billetes comprados desde el 28-01-2026. En reclamaciones públicas recientes sí ha pagado el 50 % (en vale). ' +
+  'No hemos podido leer sus condiciones oficiales.';
+
+let reglas = [];
+let ultimo = null; // { viaje, resultados } del último cálculo, para «Copiar texto»
+
+function rellenar(select, valores) {
+  select.replaceChildren(...valores.map((v) => new Option(v, v)));
+}
+
+function productosDe(operador) {
+  return [...new Set(reglas.filter((r) => r.operador === operador).flatMap((r) => r.productos))];
+}
+
+function mostrarError(id, mensaje, campos) {
+  const p = $(id);
+  p.textContent = mensaje;
+  p.hidden = !mensaje;
+  for (const c of campos) c.toggleAttribute('aria-invalid', Boolean(mensaje));
+}
+
+function leerFormulario() {
+  const f = Object.fromEntries(new FormData(form));
+  let ok = true;
+  let precio, retrasoMin;
+  try { precio = leerPrecio(f.precio); mostrarError('error-precio', '', [$('precio')]); }
+  catch { ok = false; mostrarError('error-precio', 'Escribe el precio en euros, por ejemplo 45,90.', [$('precio')]); }
+  try { retrasoMin = retrasoMinutos(f.prevista, f.real); mostrarError('error-horas', '', [$('prevista'), $('real')]); }
+  catch { ok = false; mostrarError('error-horas', 'Indica la hora prevista y la hora real de llegada.', [$('prevista'), $('real')]); }
+  if (!f.fecha) { ok = false; mostrarError('error-fecha', 'Indica la fecha del viaje.', [$('fecha')]); }
+  else mostrarError('error-fecha', '', [$('fecha')]);
+  if (!ok) return null;
+  return {
+    viaje: { operador: f.operador, producto: f.producto, numeroTren: f.numeroTren.trim(), fecha: f.fecha,
+      prevista: f.prevista, real: f.real, precio, causaAdif: f.causaAdif === 'on' },
+    retrasoMin,
+  };
+}
+
+function importeTexto(r) {
+  if (r.importe === 0) return '0,00 €';
+  return r.soloVale ? `${euros(r.importe)} en vale` : euros(r.importe);
+}
+
+function avisos(r) {
+  const a = [];
+  if (r.regla.estado === 'en_disputa')
+    a.push('En la ley, pero Renfe y otros operadores no la aplican: falta su desarrollo reglamentario. Puedes citarla, sin garantía de cobro.');
+  if (r.soloVale) a.push('Se paga como vale para otro viaje, no en dinero.');
+  if (r.bajoMinimo) a.push(`Son ${euros(r.regla.minimoPagoEur)} o menos: el Reglamento UE permite al operador no pagarla.`);
+  if (!r.regla.verificada) a.push('Regla interpretada por nosotros a partir de fuentes secundarias; compruébala antes de reclamar.');
+  if (r.regla.id === 'iryo') a.push(AVISO_IRYO);
+  return a;
+}
+
+function filaRegla(r, i, viaje, hoy) {
+  const limite = fechaLimite(viaje.fecha, r.regla.plazo);
+  const quedan = diasRestantes(limite, hoy);
+  const plazo = quedan < 0
+    ? `<span class="caducada">Plazo vencido el ${fechaES(limite)}</span>`
+    : `Hasta el ${fechaES(limite)} · ${quedan === 1 ? 'queda 1 día' : `quedan ${quedan} días`}`;
+  const lista = avisos(r);
+  const cobra = r.importe > 0;
+  return `
+  <article class="regla${r.mejor ? ' mejor' : ''}${cobra ? '' : ' sin-importe'}">
+    ${r.mejor ? '<p class="sello">La que te conviene</p>' : ''}
+    <div class="regla-cabeza">
+      <h3>${esc(nombreRegla(r.regla))}</h3>
+      <p class="importe"><span>${importeTexto(r)}</span><small>${r.porcentaje} % del billete</small></p>
+    </div>
+    ${lista.length ? `<ul class="avisos">${lista.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}
+    ${cobra ? `
+    <p class="plazo">${plazo}</p>
+    <div class="acciones">
+      <a class="boton" href="${esc(r.regla.canal.url)}" target="_blank" rel="noopener">${esc(r.regla.canal.nombre)}</a>
+      <button type="button" class="boton secundario" data-copiar="${i}">Copiar texto de reclamación</button>
+    </div>
+    <details><summary>Ver el texto</summary><pre>${esc(textoReclamacion(viaje, r))}</pre></details>` : ''}
+    <p class="fuente">Fuente: <a href="${esc(r.regla.fuente.url)}" target="_blank" rel="noopener">${esc(new URL(r.regla.fuente.url).hostname)}</a>, revisada el ${fechaES(r.regla.fuente.fecha)}</p>
+  </article>`;
+}
+
+function pintar(viaje, retrasoMin) {
+  const resultados = calcular({ ...viaje, retrasoMin }, reglas)
+    .sort((a, b) => b.mejor - a.mejor); // la recomendada primero; el resto, en el orden de reglas.json
+  ultimo = { viaje, resultados };
+  const mejor = resultados.find((r) => r.mejor);
+  const titular = mejor
+    ? `Te corresponden <strong>${importeTexto(mejor)}</strong>`
+    : 'Con este retraso, ninguna regla en vigor te da indemnización';
+  const hoy = hoyISO();
+  const vencida = mejor && diasRestantes(fechaLimite(viaje.fecha, mejor.regla.plazo), hoy) < 0;
+  salida.innerHTML = `
+    <h2 tabindex="-1">${titular}</h2>
+    <p class="resumen">${retrasoMin} minutos de retraso en un ${esc(viaje.producto)} de ${euros(viaje.precio)}.${
+      mejor ? '' : ' Abajo tienes desde cuántos minutos paga cada regla.'}${
+      vencida ? ' <strong class="caducada">Pero el plazo para reclamar ya ha vencido.</strong>' : ''}</p>
+    ${resultados.map((r, i) => filaRegla(r, i, viaje, hoy)).join('')}
+    ${mejor ? '' : `<ul class="umbrales">${resultados.map((r) =>
+      `<li>${esc(nombreRegla(r.regla))}: desde ${r.regla.tramos[0].inclusivo ? '' : 'más de '}${r.regla.tramos[0].desdeMin} min</li>`).join('')}</ul>`}
+    <p class="legal">Orientativo, no es asesoramiento legal. Las reglas pueden cambiar: revisa la fuente de cada una.</p>
+    <p class="estado-copia" role="status"></p>`;
+  salida.hidden = false;
+  salida.querySelector('h2').focus();
+}
+
+async function copiar(i, boton) {
+  const r = ultimo.resultados[i];
+  const estado = salida.querySelector('.estado-copia');
+  try {
+    await navigator.clipboard.writeText(textoReclamacion(ultimo.viaje, r));
+    boton.textContent = 'Copiado';
+    estado.textContent = 'Texto copiado al portapapeles.';
+  } catch {
+    estado.textContent = 'No se pudo copiar. Abre «Ver el texto» y cópialo a mano.';
+    boton.closest('article').querySelector('details').open = true;
+  }
+}
+
+async function iniciar() {
+  try {
+    reglas = await (await fetch('reglas.json')).json();
+  } catch {
+    salida.hidden = false;
+    salida.innerHTML = '<p class="error">No se pudieron cargar las reglas. Recarga la página.</p>';
+    return;
+  }
+  const operadores = [...new Set(reglas.filter((r) => r.ambito === 'operador').map((r) => r.operador))];
+  rellenar($('operador'), operadores);
+  rellenar($('producto'), productosDe(operadores[0]));
+  $('operador').addEventListener('change', (e) => rellenar($('producto'), productosDe(e.target.value)));
+  $('fecha').value = hoyISO();
+  $('fecha').max = hoyISO();
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const datos = leerFormulario();
+    if (datos) return pintar(datos.viaje, datos.retrasoMin);
+    salida.hidden = true; // no dejar a la vista un resultado de datos anteriores
+    form.querySelector('[aria-invalid]')?.focus();
+  });
+  salida.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-copiar]');
+    if (b) copiar(+b.dataset.copiar, b);
+  });
+}
+
+iniciar();

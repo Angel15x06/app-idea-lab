@@ -86,9 +86,9 @@
 
 **Archivos:** crear `index.html`, `estilos.css`, `app.js`. Usar la skill Impeccable para el diseño.
 
-- [ ] Formulario: operador → producto (filtrado por reglas), fecha, hora prevista/real, precio, nº de tren (opcional). Resultado: tarjeta por regla, la `mejor` destacada, plazo («hasta el 05-03-2027, quedan 90 días»), botón al canal, botón «Copiar texto», aviso legal y fecha de verificación.
-- [ ] Verificar en el navegador (servidor estático local): caso AVE 60 €/70 min; caso 0 €; precio vacío muestra error junto al campo. Sin errores en consola.
-- [ ] `npm test` sigue en verde. Commit.
+- [x] Formulario: operador → producto (filtrado por reglas), fecha, hora prevista/real, precio, nº de tren (opcional). Resultado: tarjeta por regla, la `mejor` destacada, plazo («hasta el 05-03-2027, quedan 90 días»), botón al canal, botón «Copiar texto», aviso legal y fecha de verificación.
+- [x] Verificar en el navegador (servidor estático local): caso AVE 60 €/70 min; caso 0 €; precio vacío muestra error junto al campo. Sin errores en consola.
+- [x] `npm test` sigue en verde. Commit.
 
 ### Tarea 7: Mis reclamaciones
 
