@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" fill="#1e4a8a"/>
+  <!-- billete con muescas a los lados, dentro de la zona segura (80 %) del icono maskable -->
+  <path d="M112 160h288v56a40 40 0 0 0 0 80v56H112v-56a40 40 0 0 0 0-80z" fill="#f6f2e9"/>
+  <path d="M184 176v160" stroke="#1e4a8a" stroke-width="6" stroke-dasharray="12 10"/>
+  <text x="300" y="296" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="128" fill="#1e7a4f">€</text>
+</svg>

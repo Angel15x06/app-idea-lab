@@ -101,6 +101,7 @@
 
 **Archivos:** crear `manifest.webmanifest`, `sw.js`, iconos en `icons/`; modificar `index.html`.
 
-- [ ] Service worker que precachea los archivos estáticos (versión en el nombre de la caché).
-- [ ] Comprobar con Playwright: carga offline tras la primera visita; recorrido con teclado; ancho 360 px.
-- [ ] Ángel activa GitHub Pages (en "Necesito de ti"); comprobar la URL pública. README completo con capturas (Fase 5).
+- [x] Service worker que precachea los archivos estáticos (versión en el nombre de la caché).
+- [x] Comprobar con Playwright: carga offline tras la primera visita; recorrido con teclado; ancho 360 px.
+- [x] Ángel activa GitHub Pages; URL pública comprobada (2026-12-06).
+- [ ] README completo con capturas (pasa a la Fase 5).

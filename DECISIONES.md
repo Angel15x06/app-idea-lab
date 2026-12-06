@@ -233,3 +233,11 @@
   - La hipótesis «la gente deja pasar el plazo» sigue **sin validar con personas**; en devlog y README se presenta como hipótesis, no como dato.
   - La carta de `src/texto.js` sigue llevando el aviso «Orientativo, no es asesoramiento legal» y cita la norma con enlace; no se añade lenguaje jurídico que no esté en las fuentes verificadas.
   - Alternativa sin coste para Ángel (Fase 6): medir uso real con el propio lanzamiento (comentarios, issues de GitHub) en lugar de entrevistas.
+
+## 2026-12-06 — Tarea 8: PWA y modo sin conexión
+- **Estrategia «red primero» en `sw.js`**, con la caché como respaldo sin conexión. Motivo: `reglas.json` recoge normas que pueden cambiar y no debe servirse una copia vieja si hay red. Coste: sin cobertura la app tarda lo que tarde el móvil en dar la red por perdida (aceptable: el uso típico es en casa o en la estación).
+- **Caché con versión en el nombre (`cmdt-v1`)** y borrado de las viejas al activar. Hay que subir `VERSION` si cambia la lista de archivos.
+- **Test que lee la lista de `sw.js`** (`tests/sw.test.js`): si falta un archivo, `cache.addAll` falla entero y la app no funciona offline sin avisar. El test también exige que todo `src/` y los iconos del manifest estén en la lista.
+- **Icono propio en SVG** (billete con muescas y «€», colores de la app) y PNG 192/512 generados desde ese SVG con Chrome sin interfaz. El de 512 se declara `maskable`: el dibujo está dentro de la zona segura del 80 %. Colores del manifest en hex: conversión aproximada de los `oklch` de `estilos.css` (estimación mía).
+- **Si el navegador no tiene service worker**, la app funciona igual pero sin modo offline (el registro falla en silencio).
+- **No se ha comprobado la instalación en un móvil real** (Android/iOS): solo Chrome de escritorio a 360 px. Pendiente para la Fase 5.

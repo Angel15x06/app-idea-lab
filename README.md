@@ -26,6 +26,7 @@ Proyecto de varias semanas, hecho en público: encontrar con investigación de m
 
 ## Devlog
 
+- 2026-12-06 — [Sin cobertura en el andén: la app ya funciona offline](devlog/2026-12-06-offline.md)
 - 2026-12-06 — [Calcular no basta: la app ahora te recuerda el plazo](devlog/2026-12-06-mis-reclamaciones.md)
 - 2026-12-06 — [La app ya se ve: una calculadora con forma de billete](devlog/2026-12-06-interfaz.md)
 - 2026-12-06 — [Memoria sin servidor: dónde viven las reclamaciones](devlog/2026-12-06-almacen.md)

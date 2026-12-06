@@ -258,3 +258,6 @@ async function iniciar() {
 }
 
 iniciar();
+
+// Sin service worker (navegador antiguo o file://) la app sigue funcionando, solo que sin modo offline.
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
