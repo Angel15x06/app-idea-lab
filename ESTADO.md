@@ -1,6 +1,6 @@
 # Estado
 
-**Fase actual:** 4. Construcción (Tareas 1 a 6 de 8 hechas). **Idea elegida: «¿Cuánto me debe el tren?»**, para calcular y seguir indemnizaciones por retrasos de tren (ver DECISIONES.md, 2026-12-05). Especificación en [SPEC.md](SPEC.md) y tareas en [PLAN.md](PLAN.md).
+**Fase actual:** 4. Construcción (Tareas 1 a 7 de 8 hechas). **Idea elegida: «¿Cuánto me debe el tren?»**, para calcular y seguir indemnizaciones por retrasos de tren (ver DECISIONES.md, 2026-12-05). Especificación en [SPEC.md](SPEC.md) y tareas en [PLAN.md](PLAN.md).
 **Última ejecución:** 2026-12-06
 
 ## Hecho
@@ -33,12 +33,15 @@
 
 - **Fase 4, Tarea 6 hecha (2026-12-06):** interfaz (`index.html`, `estilos.css`, `app.js`, `PRODUCT.md`, fuente en `fuentes/`). Probada con Playwright a 360 px: AVE 60 €/70 min → 30 €, caso sin indemnización, error de precio, Iryo cruzando medianoche con art. 19.10 y copiar. Sin errores en consola; `npm test` 42/42. Aviso de Iryo: exclusión no confirmada (ver DECISIONES).
 
+- **Fase 4, Tarea 7 hecha (2026-12-06):** «Mis reclamaciones» en `app.js`/`index.html`/`estilos.css` (guardar desde el resultado, lista ordenada por plazo, vencidas pendientes en rojo, selector de estado, borrar con `confirm`). Verificado a 360 px: guardar, recargar, cambiar estado, borrar; sin errores en consola. `npm test` 42/42.
+
 ## Siguiente ejecución
-**Fase 4, Tarea 7 de PLAN.md:** «Mis reclamaciones» (guardar desde el resultado, lista con días restantes, caducadas en rojo, selector de estado, borrar con confirmación), usando `src/almacen.js`.
-- Servidor local: `.claude/launch.json` (`python -m http.server 8123`). El panel del navegador de la app se cerraba solo; Playwright funcionó bien.
+**Fase 4, Tarea 8 de PLAN.md:** `manifest.webmanifest`, `sw.js` (caché versionada), iconos en `icons/` (y quitar el `<link rel="icon" href="data:,">`), comprobar offline, teclado y 360 px. Después, Fase 5 (README con capturas, post de lanzamiento).
+- Servidor local: `.claude/launch.json` (`python -m http.server 8123`). En esta ejecución el panel del navegador se quedó en «policy check» y el Playwright del plugin estaba ocupado; funcionó un script con `playwright-core` de la caché de npx (`%LOCALAPPDATA%/npm-cache/_npx/9833c18b2d85bc59`) y Chrome del sistema.
 - Decidir si el texto de reclamación debe mencionar el vale de Ouigo.
 - LSP operativo (typescript-lsp con TypeScript 5.9.3).
 
 ## Necesito de ti
 1. **Preguntas a alguien que viaje en AVE, larga o media distancia** (no en Cercanías, porque allí no compensa reclamar). Es opcional, pero ayudaría a afinar SPEC.md: ¿Cuándo fue la última vez que tu tren llegó tarde? ¿Reclamaste? Si no, ¿por qué? ¿Cuánto te devolvieron? Apunta las respuestas en DECISIONES.md con la fecha.
 2. **(Opcional)** Que alguien con formación en Derecho o consumo lea la plantilla de carta de `src/texto.js`.
+3. **Activar GitHub Pages** (Settings → Pages → Deploy from a branch → `main`, carpeta raíz). Hace falta para la Tarea 8; si ya está activo, la siguiente ejecución lo comprobará y lo quitará de aquí.

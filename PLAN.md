@@ -94,8 +94,8 @@
 
 **Archivos:** modificar `index.html`, `app.js`.
 
-- [ ] «Guardar reclamación» desde el resultado; lista con días restantes, caducadas en rojo, selector de estado y borrar (con confirmación).
-- [ ] Verificar en el navegador: guardar, recargar y sigue; cambiar estado; borrar. Commit.
+- [x] «Guardar reclamación» desde el resultado; lista con días restantes, caducadas en rojo, selector de estado y borrar (con confirmación).
+- [x] Verificar en el navegador: guardar, recargar y sigue; cambiar estado; borrar. Commit.
 
 ### Tarea 8: PWA, accesibilidad y publicación
 

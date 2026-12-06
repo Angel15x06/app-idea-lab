@@ -216,3 +216,13 @@
 - **Error en el formulario:** se oculta el resultado anterior para que no se confunda con los datos nuevos.
 - **Sin icono por ahora** (`<link rel="icon" href="data:,">`) para no tener un 404 en la consola; los iconos llegan en la Tarea 8.
 - **El texto copiado para Ouigo (vale) sigue sin decir «vale»**: el aviso está junto al importe. Queda pendiente decidir si la carta debe pedirlo así.
+
+## 2026-12-06 — Tarea 7: Mis reclamaciones
+- **Se guarda la fecha límite ya calculada** (`limite`), el nombre de la norma y el canal, no el id de la regla. Motivo: si `reglas.json` cambia, la reclamación guardada conserva las condiciones del día del viaje.
+- **Rojo solo en las pendientes vencidas.** Enviada, cobrada o denegada muestran el plazo sin cuenta atrás.
+- **Orden por fecha límite** (lo que vence antes, arriba).
+- **Botón «Guardada» desactivado** tras guardar, para no duplicar. No hay detección de duplicados entre cálculos distintos (shortcut: si se repite el mismo cálculo se puede guardar dos veces; mejorar solo si molesta).
+- **Si `localStorage` falla** (modo privado, cuota), se avisa en pantalla en lugar de perder el cambio en silencio.
+- **Confirmación de borrado con `confirm()` nativo**: accesible con teclado y lector de pantalla sin código extra.
+- **`ESTADOS` exportado desde `src/almacen.js`** para que el selector use la misma lista que valida `cambiarEstado`.
+- **Verificación con `playwright-core` local** porque el panel del navegador y el Playwright del plugin no estaban disponibles en esta ejecución.

@@ -26,6 +26,7 @@ Proyecto de varias semanas, hecho en público: encontrar con investigación de m
 
 ## Devlog
 
+- 2026-12-06 — [Calcular no basta: la app ahora te recuerda el plazo](devlog/2026-12-06-mis-reclamaciones.md)
 - 2026-12-06 — [La app ya se ve: una calculadora con forma de billete](devlog/2026-12-06-interfaz.md)
 - 2026-12-06 — [Memoria sin servidor: dónde viven las reclamaciones](devlog/2026-12-06-almacen.md)
 - 2026-12-05 — [Del número al argumento: el texto de reclamación](devlog/2026-12-05-texto-reclamacion.md)
