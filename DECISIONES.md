@@ -226,3 +226,10 @@
 - **Confirmación de borrado con `confirm()` nativo**: accesible con teclado y lector de pantalla sin código extra.
 - **`ESTADOS` exportado desde `src/almacen.js`** para que el selector use la misma lista que valida `cambiarEstado`.
 - **Verificación con `playwright-core` local** porque el panel del navegador y el Playwright del plugin no estaban disponibles en esta ejecución.
+
+## 2026-12-06 — Respuesta de Ángel: Pages activo, sin entrevistas ni revisión legal
+- **GitHub Pages activado por Ángel** en `main` (raíz). Comprobado: https://angel15x06.github.io/app-idea-lab/ responde 200 y sirve la versión actual.
+- **Ángel no puede hacer las entrevistas a viajeros ni conseguir la revisión legal de la carta.** Decisión: se retiran de «Necesito de ti». Consecuencias:
+  - La hipótesis «la gente deja pasar el plazo» sigue **sin validar con personas**; en devlog y README se presenta como hipótesis, no como dato.
+  - La carta de `src/texto.js` sigue llevando el aviso «Orientativo, no es asesoramiento legal» y cita la norma con enlace; no se añade lenguaje jurídico que no esté en las fuentes verificadas.
+  - Alternativa sin coste para Ángel (Fase 6): medir uso real con el propio lanzamiento (comentarios, issues de GitHub) en lugar de entrevistas.

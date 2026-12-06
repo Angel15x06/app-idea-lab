@@ -41,7 +41,7 @@
 - Decidir si el texto de reclamación debe mencionar el vale de Ouigo.
 - LSP operativo (typescript-lsp con TypeScript 5.9.3).
 
+- **GitHub Pages activo** (comprobado el 2026-12-06): https://angel15x06.github.io/app-idea-lab/ sirve `main` (raíz), responde 200 y ya incluye la Tarea 7.
+
 ## Necesito de ti
-1. **Preguntas a alguien que viaje en AVE, larga o media distancia** (no en Cercanías, porque allí no compensa reclamar). Es opcional, pero ayudaría a afinar SPEC.md: ¿Cuándo fue la última vez que tu tren llegó tarde? ¿Reclamaste? Si no, ¿por qué? ¿Cuánto te devolvieron? Apunta las respuestas en DECISIONES.md con la fecha.
-2. **(Opcional)** Que alguien con formación en Derecho o consumo lea la plantilla de carta de `src/texto.js`.
-3. **Activar GitHub Pages** (Settings → Pages → Deploy from a branch → `main`, carpeta raíz). Hace falta para la Tarea 8; si ya está activo, la siguiente ejecución lo comprobará y lo quitará de aquí.
+Nada por ahora.
