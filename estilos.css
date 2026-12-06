@@ -251,3 +251,4 @@ pre {
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; }
 }
+.copia-seguridad { margin-top: 1rem; }

@@ -2,7 +2,7 @@
 import { retrasoMinutos, leerPrecio, calcular } from './src/calculo.js';
 import { fechaLimite, diasRestantes } from './src/plazos.js';
 import { textoReclamacion, textoSiguientePaso } from './src/texto.js';
-import { cargar, guardar, crear, cambiarEstado, borrar, ESTADOS } from './src/almacen.js';
+import { cargar, guardar, crear, cambiarEstado, borrar, exportar, importar, ESTADOS } from './src/almacen.js';
 
 const $ = (id) => document.getElementById(id);
 const form = $('formulario');
@@ -155,7 +155,6 @@ function persistir(lista) {
     return true;
   } catch { // modo privado o almacenamiento lleno: avisar en vez de perder el cambio en silencio
     $('estado-lista').textContent = 'No se pudo guardar en este navegador (¿modo privado o sin espacio?).';
-    $('mis').hidden = false;
     return false;
   }
 }
@@ -223,7 +222,8 @@ function siguientePaso(c) {
 
 function pintarLista() {
   const hoy = hoyISO();
-  $('mis').hidden = guardadas.length === 0;
+  $('vacia').hidden = guardadas.length > 0;
+  $('exportar').disabled = guardadas.length === 0;
   $('lista').innerHTML = [...guardadas]
     .sort((a, b) => a.limite.localeCompare(b.limite)) // lo que vence antes, arriba
     .map((c) => itemLista(c, hoy)).join('');
@@ -253,6 +253,29 @@ async function iniciar() {
     if (persistir(borrar(guardadas, id))) {
       pintarLista();
       $('estado-lista').textContent = 'Reclamación borrada.';
+    }
+  });
+
+  $('exportar').addEventListener('click', () => {
+    const url = URL.createObjectURL(new Blob([exportar(guardadas)], { type: 'application/json' }));
+    const a = Object.assign(document.createElement('a'), { href: url, download: `mis-reclamaciones-${hoyISO()}.json` });
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url)); // tras el click, o algunos navegadores cancelan la descarga
+    $('estado-lista').textContent = 'Copia descargada. Ábrela con «Importar copia» en el otro móvil o navegador.';
+  });
+  $('importar').addEventListener('click', () => $('archivo').click());
+  $('archivo').addEventListener('change', async (e) => {
+    const f = e.target.files[0];
+    e.target.value = ''; // permite volver a elegir el mismo archivo
+    if (!f) return;
+    try {
+      const r = importar(await f.text(), guardadas);
+      if (!persistir(r.lista)) return;
+      pintarLista();
+      $('estado-lista').textContent = `Reclamaciones añadidas: ${r.nuevas}.`
+        + (r.descartadas ? ` Omitidas: ${r.descartadas} (repetidas o incompletas).` : '');
+    } catch (err) {
+      $('estado-lista').textContent = err.message;
     }
   });
 

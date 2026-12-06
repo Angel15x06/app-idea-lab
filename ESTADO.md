@@ -1,7 +1,7 @@
 # Estado
 
-**Fase actual:** 6. Mejora continua (Fase 5 terminada el 2026-12-06: app publicada; mejora 1 hecha). **Idea elegida: «¿Cuánto me debe el tren?»**, para calcular y seguir indemnizaciones por retrasos de tren (ver DECISIONES.md, 2026-12-05). Especificación en [SPEC.md](SPEC.md) y tareas en [PLAN.md](PLAN.md).
-**Última ejecución:** 2026-12-06
+**Fase actual:** 6. Mejora continua (Fase 5 terminada el 2026-12-06: app publicada; mejoras 1 y 2 hechas). **Idea elegida: «¿Cuánto me debe el tren?»**, para calcular y seguir indemnizaciones por retrasos de tren (ver DECISIONES.md, 2026-12-05). Especificación en [SPEC.md](SPEC.md) y tareas en [PLAN.md](PLAN.md).
+**Última ejecución:** 2026-12-06 (mejora 2)
 
 ## Hecho
 - Estructura del repositorio: README, ESTADO, DECISIONES, investigacion/, devlog/, resumenes/.
@@ -41,8 +41,10 @@
 
 - **Fase 6, mejora 1 hecha (2026-12-06):** «¿No te pagan? Siguiente paso» en reclamaciones enviadas/denegadas: Junta Arbitral del Transporte + plazos de los arts. 28.2 y 33 del Reglamento UE, con escrito para copiar (`textoSiguientePaso` en `src/texto.js`). `npm test` 47/47; verificado a 375 px y copia con Playwright. [Devlog](devlog/2026-12-06-siguiente-paso.md).
 
+- **Fase 6, mejora 2 hecha (2026-12-06):** copia de seguridad: «Descargar copia (JSON)» e «Importar copia» (une sin duplicar; valida cada entrada y solo acepta URLs `https://`). `exportar`/`importar` en `src/almacen.js`. Arreglado de paso: `sw.js` pide con `cache: 'no-cache'` y precachea con `cache: 'reload'` (caché `cmdt-v2`) para no mezclar archivos nuevos y viejos tras una actualización. `npm test` 51/51; verificado a 375 px. [Devlog](devlog/2026-12-06-copia-seguridad.md).
+
 ## Siguiente ejecución
-**Fase 6, una mejora por ejecución.** Siguiente: 1) exportar/importar reclamaciones en JSON; 2) reverificar Iryo, Alvia y Media Distancia (`verificada: false`). Sin verificar: canal en línea del Ministerio para viajeros (no encontrado) y si la Junta Arbitral exige reclamar antes a la empresa (RD 1211/1990).
+**Fase 6, una mejora por ejecución.** Siguiente: reverificar Iryo, Alvia y Media Distancia (`verificada: false`). Después, valorar un aviso para descargar copia si hay reclamaciones pendientes y nunca se ha exportado (Safari puede borrar el almacenamiento, ver devlog). Sin verificar: canal en línea del Ministerio para viajeros (no encontrado) y si la Junta Arbitral exige reclamar antes a la empresa (RD 1211/1990).
 - Pendiente de decidir: si el texto de reclamación menciona el vale de Ouigo.
 - Scripts de verificación: en el scratchpad, con `playwright-core` de la caché de npx (`%LOCALAPPDATA%/npm-cache/_npx/9833c18b2d85bc59`) y `chromium.launch({ channel: 'chrome' })`. Servidor local: `.claude/launch.json` (puerto 8123).
 - Si se añade un archivo que use la app, meterlo en `ARCHIVOS` de `sw.js` y subir `VERSION`.

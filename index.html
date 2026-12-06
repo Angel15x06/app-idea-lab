@@ -73,10 +73,16 @@
 
     <section id="resultado" class="resultado" aria-live="polite" hidden></section>
 
-    <section id="mis" class="mis" aria-labelledby="mis-titulo" hidden>
+    <section id="mis" class="mis" aria-labelledby="mis-titulo">
       <h2 id="mis-titulo">Mis reclamaciones</h2>
+      <p id="vacia" class="ayuda">Aún no has guardado ninguna. Se guardan solo en este navegador.</p>
       <ul id="lista" class="lista"></ul>
       <p class="estado-copia" id="estado-lista" role="status"></p>
+      <div class="acciones copia-seguridad">
+        <button type="button" class="boton secundario" id="exportar">Descargar copia (JSON)</button>
+        <button type="button" class="boton secundario" id="importar">Importar copia</button>
+        <input type="file" id="archivo" accept="application/json,.json" hidden>
+      </div>
     </section>
   </main>
 </body>

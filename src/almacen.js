@@ -28,3 +28,31 @@ export function cambiarEstado(lista, id, estado) {
 export function borrar(lista, id) {
   return lista.filter((r) => r.id !== id);
 }
+
+// --- Copia de seguridad: pasar las reclamaciones a otro navegador o móvil ---
+
+export function exportar(lista) {
+  return JSON.stringify(lista, null, 2);
+}
+
+const FECHA = /^\d{4}-\d{2}-\d{2}$/;
+const texto = (v) => typeof v === 'string' && v.length > 0;
+
+// El archivo viene de fuera: solo se aceptan entradas con la forma que pinta la app.
+// La URL del canal acaba en un href, así que solo https (nada de javascript:).
+function esValida(c) {
+  return c && texto(c.id) && texto(c.operador) && texto(c.producto) && texto(c.norma)
+    && FECHA.test(c.fecha) && FECHA.test(c.limite)
+    && Number.isFinite(c.importe) && ESTADOS.includes(c.estado)
+    && c.canal && texto(c.canal.nombre) && /^https:\/\//.test(c.canal.url);
+}
+
+// Une la copia con lo que ya hay. Si un id ya existe, manda la del navegador.
+export function importar(contenido, actual) {
+  let datos;
+  try { datos = JSON.parse(contenido); } catch { datos = null; }
+  if (!Array.isArray(datos)) throw new Error('El archivo no es una copia de «Mis reclamaciones».');
+  const ids = new Set(actual.map((c) => c.id));
+  const nuevas = datos.filter((c) => esValida(c) && !ids.has(c.id) && ids.add(c.id));
+  return { lista: [...actual, ...nuevas], nuevas: nuevas.length, descartadas: datos.length - nuevas.length };
+}

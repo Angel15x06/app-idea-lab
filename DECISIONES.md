@@ -257,3 +257,10 @@
 - **El escrito se genera con lo que ya guarda la reclamación** (operador, producto, tren, fecha, norma, importe, vale). No se amplía el formato guardado: sin migración y las reclamaciones antiguas también lo tienen.
 - **Ouigo (`soloVale`)**: el escrito pide el importe «en vale», coherente con lo que se reclamó. Queda abierta la duda anterior sobre el vale en la carta inicial.
 - **«tren Ouigo de Ouigo»**: si el producto empieza por el nombre del operador, no se repite.
+
+## 2026-12-06 — Fase 6, mejora 2: copia de seguridad en JSON
+- **Exportar/importar un archivo JSON**, no sincronización en la nube: mantiene la promesa de «sin cuentas ni servidor» del SPEC. Motivo de hacerlo ya: los plazos llegan a un año y Safari puede borrar `localStorage` tras 7 días sin visitar el sitio ([WebKit](https://webkit.org/blog/10218/full-third-party-cookie-blocking-and-more/), artículo de 2020 abierto por mí; vigencia actual no comprobada).
+- **Importar une, no reemplaza.** Si un `id` ya existe, manda la versión del navegador (puede tener un estado más reciente). Así reimportar por error no hace daño.
+- **Validación en la frontera:** solo se aceptan entradas con los campos que pinta la app y URL de canal `https://` (evita `javascript:` en un `href`). Las inválidas se omiten y se cuentan; un archivo que no es lista JSON no toca nada.
+- **La sección «Mis reclamaciones» se muestra siempre** (con texto de vacía) para poder importar en un navegador nuevo.
+- **`sw.js`: `cache: 'no-cache'` en las peticiones y `cache: 'reload'` en el precacheo** (caché `cmdt-v2`). Motivo: en la prueba local el navegador sirvió un `src/almacen.js` viejo de su caché HTTP junto a un `app.js` nuevo y la app no arrancó. GitHub Pages sirve `Cache-Control: max-age=600` (comprobado con `curl -I`), así que podía pasar a usuarios durante 10 minutos tras cada publicación. Coste: una revalidación (304) por archivo con red.

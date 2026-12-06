@@ -50,3 +50,49 @@ test('borrar quita solo esa reclamación sin mutar', () => {
   assert.deepEqual(borrar(lista, a.id), [b]);
   assert.equal(lista.length, 2);
 });
+
+// --- Copia de seguridad (exportar / importar JSON) ---
+import { exportar, importar } from '../src/almacen.js';
+
+const valida = (extra = {}) => ({
+  ...crear({
+    operador: 'Renfe', producto: 'AVE', fecha: '2026-11-20', norma: 'Renfe AVE', importe: 30,
+    limite: '2027-11-20', canal: { nombre: 'Web de Renfe', url: 'https://www.renfe.com' },
+  }),
+  ...extra,
+});
+
+test('exportar → importar en un navegador vacío devuelve las mismas reclamaciones', () => {
+  const lista = [valida(), valida({ estado: 'enviada' })];
+  const r = importar(exportar(lista), []);
+  assert.deepEqual(r.lista, lista);
+  assert.equal(r.nuevas, 2);
+  assert.equal(r.descartadas, 0);
+});
+
+test('importar no duplica ni pisa las que ya están (mismo id)', () => {
+  const a = valida();
+  const copia = exportar([{ ...a, estado: 'cobrada' }, valida()]);
+  const r = importar(copia, [a]);
+  assert.equal(r.lista.length, 2);
+  assert.equal(r.lista.find((x) => x.id === a.id).estado, 'pendiente'); // manda la del navegador
+  assert.equal(r.nuevas, 1);
+});
+
+test('importar descarta entradas incompletas o peligrosas', () => {
+  const malas = [
+    { id: 'x' },
+    valida({ estado: 'inventado' }),
+    valida({ limite: 'mañana' }),
+    valida({ importe: '30' }),
+    valida({ canal: { nombre: 'x', url: 'javascript:alert(1)' } }),
+  ];
+  const r = importar(JSON.stringify([...malas, valida()]), []);
+  assert.equal(r.nuevas, 1);
+  assert.equal(r.descartadas, 5);
+});
+
+test('importar un archivo que no es una copia lanza error', () => {
+  assert.throws(() => importar('{roto', []), /no es una copia/);
+  assert.throws(() => importar('{"a":1}', []), /no es una copia/);
+});
