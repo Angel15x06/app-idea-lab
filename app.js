@@ -2,6 +2,7 @@
 import { retrasoMinutos, leerPrecio, calcular } from './src/calculo.js';
 import { fechaLimite, diasRestantes } from './src/plazos.js';
 import { textoReclamacion } from './src/texto.js';
+import { cargar, guardar, crear, cambiarEstado, borrar, ESTADOS } from './src/almacen.js';
 
 const $ = (id) => document.getElementById(id);
 const form = $('formulario');
@@ -100,6 +101,7 @@ function filaRegla(r, i, viaje, hoy) {
     <div class="acciones">
       <a class="boton" href="${esc(r.regla.canal.url)}" target="_blank" rel="noopener">${esc(r.regla.canal.nombre)}</a>
       <button type="button" class="boton secundario" data-copiar="${i}">Copiar texto de reclamación</button>
+      <button type="button" class="boton secundario" data-guardar="${i}">Guardar reclamación</button>
     </div>
     <details><summary>Ver el texto</summary><pre>${esc(textoReclamacion(viaje, r))}</pre></details>` : ''}
     <p class="fuente">Fuente: <a href="${esc(r.regla.fuente.url)}" target="_blank" rel="noopener">${esc(new URL(r.regla.fuente.url).hostname)}</a>, revisada el ${fechaES(r.regla.fuente.fecha)}</p>
@@ -143,7 +145,89 @@ async function copiar(i, boton) {
   }
 }
 
+// --- Mis reclamaciones (localStorage vía src/almacen.js) ---
+let guardadas = [];
+
+function persistir(lista) {
+  try {
+    guardar(localStorage, lista);
+    guardadas = lista;
+    return true;
+  } catch { // modo privado o almacenamiento lleno: avisar en vez de perder el cambio en silencio
+    $('estado-lista').textContent = 'No se pudo guardar en este navegador (¿modo privado o sin espacio?).';
+    $('mis').hidden = false;
+    return false;
+  }
+}
+
+function guardarReclamacion(i, boton) {
+  const { viaje } = ultimo;
+  const r = ultimo.resultados[i];
+  const nueva = crear({
+    operador: viaje.operador, producto: viaje.producto, numeroTren: viaje.numeroTren, fecha: viaje.fecha,
+    norma: nombreRegla(r.regla), importe: r.importe, soloVale: Boolean(r.soloVale),
+    limite: fechaLimite(viaje.fecha, r.regla.plazo), canal: r.regla.canal,
+  });
+  if (!persistir([nueva, ...guardadas])) return;
+  boton.textContent = 'Guardada';
+  boton.disabled = true;
+  pintarLista();
+  $('estado-lista').textContent = 'Reclamación guardada en «Mis reclamaciones».';
+}
+
+function itemLista(c, hoy) {
+  const quedan = diasRestantes(c.limite, hoy);
+  // El plazo solo urge mientras no se haya enviado; una cobrada o denegada ya no caduca.
+  const plazo = c.estado !== 'pendiente' ? `Plazo hasta el ${fechaES(c.limite)}`
+    : quedan < 0 ? `<span class="caducada">Plazo vencido el ${fechaES(c.limite)}</span>`
+    : `Hasta el ${fechaES(c.limite)} · ${quedan === 1 ? 'queda 1 día' : `quedan ${quedan} días`}`;
+  const titulo = `${c.producto} del ${fechaES(c.fecha)}${c.numeroTren ? ` (tren ${c.numeroTren})` : ''}`;
+  return `
+  <li class="guardada${c.estado === 'pendiente' && quedan < 0 ? ' vencida' : ''}">
+    <div class="regla-cabeza">
+      <h3>${esc(titulo)}</h3>
+      <p class="importe"><span>${esc(importeTexto(c))}</span><small>${esc(c.operador)}</small></p>
+    </div>
+    <p class="fuente">${esc(c.norma)}</p>
+    <p class="plazo">${plazo}</p>
+    <div class="acciones">
+      <label class="estado-campo">Estado
+        <select data-estado="${esc(c.id)}">${ESTADOS.map((e) =>
+          `<option value="${e}"${e === c.estado ? ' selected' : ''}>${e[0].toUpperCase() + e.slice(1)}</option>`).join('')}</select>
+      </label>
+      <a class="boton secundario" href="${esc(c.canal.url)}" target="_blank" rel="noopener">${esc(c.canal.nombre)}</a>
+      <button type="button" class="boton secundario" data-borrar="${esc(c.id)}">Borrar</button>
+    </div>
+  </li>`;
+}
+
+function pintarLista() {
+  const hoy = hoyISO();
+  $('mis').hidden = guardadas.length === 0;
+  $('lista').innerHTML = [...guardadas]
+    .sort((a, b) => a.limite.localeCompare(b.limite)) // lo que vence antes, arriba
+    .map((c) => itemLista(c, hoy)).join('');
+}
+
 async function iniciar() {
+  try { guardadas = cargar(localStorage); } catch { guardadas = []; } // localStorage puede estar bloqueado
+  pintarLista();
+  $('lista').addEventListener('change', (e) => {
+    const id = e.target.dataset.estado;
+    if (id && persistir(cambiarEstado(guardadas, id, e.target.value))) {
+      pintarLista();
+      $('estado-lista').textContent = 'Estado actualizado.';
+    }
+  });
+  $('lista').addEventListener('click', (e) => {
+    const id = e.target.closest('[data-borrar]')?.dataset.borrar;
+    if (!id || !confirm('¿Borrar esta reclamación? No se puede deshacer.')) return;
+    if (persistir(borrar(guardadas, id))) {
+      pintarLista();
+      $('estado-lista').textContent = 'Reclamación borrada.';
+    }
+  });
+
   try {
     reglas = await (await fetch('reglas.json')).json();
   } catch {
@@ -168,6 +252,8 @@ async function iniciar() {
   salida.addEventListener('click', (e) => {
     const b = e.target.closest('[data-copiar]');
     if (b) copiar(+b.dataset.copiar, b);
+    const g = e.target.closest('[data-guardar]');
+    if (g) guardarReclamacion(+g.dataset.guardar, g);
   });
 }
 

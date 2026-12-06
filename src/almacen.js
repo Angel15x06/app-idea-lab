@@ -1,7 +1,7 @@
 // Reclamaciones guardadas en el navegador. `storage` es localStorage (o un falso en los tests).
 
 export const CLAVE = 'cmdt.reclamaciones.v1';
-const ESTADOS = ['pendiente', 'enviada', 'cobrada', 'denegada'];
+export const ESTADOS = ['pendiente', 'enviada', 'cobrada', 'denegada'];
 
 export function cargar(storage) {
   try {

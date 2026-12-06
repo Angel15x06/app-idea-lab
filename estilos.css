@@ -236,6 +236,17 @@ pre {
 }
 .estado-copia { margin: 0.5rem 0 0; font-size: 0.9rem; min-height: 1.3em; }
 
+.boton:disabled { opacity: 0.6; cursor: default; }
+
+/* Mis reclamaciones: misma matriz de billete, una fila por reclamación guardada */
+.mis { margin-top: 2rem; padding-top: 1.5rem; border-top: 2px dashed var(--linea); }
+.mis h2 { font-size: 1.35rem; margin: 0 0 0.5rem; }
+.lista { list-style: none; margin: 0; padding: 0; }
+.guardada { padding: 1.1rem 0; border-top: 1px solid var(--linea); }
+.guardada h3 { margin: 0; font-size: 1.05rem; line-height: 1.3; }
+.guardada.vencida { border-left: 4px solid var(--peligro); padding-left: 0.75rem; }
+.estado-campo { display: grid; gap: 0.35rem; flex: 1 1 10rem; }
+
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; }
 }
