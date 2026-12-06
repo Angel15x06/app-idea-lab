@@ -1,6 +1,6 @@
 # Estado
 
-**Fase actual:** 5. Publicación (Fase 4 terminada: 8 de 8 tareas). **Idea elegida: «¿Cuánto me debe el tren?»**, para calcular y seguir indemnizaciones por retrasos de tren (ver DECISIONES.md, 2026-12-05). Especificación en [SPEC.md](SPEC.md) y tareas en [PLAN.md](PLAN.md).
+**Fase actual:** 6. Mejora continua (Fase 5 terminada el 2026-12-06: app publicada). **Idea elegida: «¿Cuánto me debe el tren?»**, para calcular y seguir indemnizaciones por retrasos de tren (ver DECISIONES.md, 2026-12-05). Especificación en [SPEC.md](SPEC.md) y tareas en [PLAN.md](PLAN.md).
 **Última ejecución:** 2026-12-06
 
 ## Hecho
@@ -37,14 +37,18 @@
 
 - **Fase 4, Tarea 8 hecha (2026-12-06):** PWA. `manifest.webmanifest`, `sw.js` (caché `cmdt-v1`, red primero con caché de respaldo), iconos en `icons/` (SVG + PNG 192/512), `tests/sw.test.js` (lista de precaché completa). Verificado con Playwright a 360 px: carga y cálculo sin conexión, orden de Tab correcto, sin desbordamiento ni errores. `npm test` 45/45. No probado en móvil real.
 
+- **Fase 5 hecha (2026-12-06):** README con la app primero (qué es, para quién, qué hace, local, tabla de archivos) y capturas en `capturas/`. Versión pública verificada con Playwright: cálculo, guardar y recarga sin red. [Post de lanzamiento](devlog/2026-12-06-lanzamiento.md).
+
 ## Siguiente ejecución
-**Fase 5:** README completo (qué es, para quién, cómo usarla, cómo ejecutarla en local, capturas en `capturas/`), comprobar la URL pública tras el push (incluido offline) y escribir el post de lanzamiento (presentar la hipótesis del plazo como hipótesis).
-- Scripts de verificación: se generan en el scratchpad con `playwright-core` de la caché de npx; el servidor útil es el del puerto 8123 (el 8124 que asigna el panel no responde).
-- Servidor local: `.claude/launch.json` (`python -m http.server 8123`). En esta ejecución el panel del navegador se quedó en «policy check» y el Playwright del plugin estaba ocupado; funcionó un script con `playwright-core` de la caché de npx (`%LOCALAPPDATA%/npm-cache/_npx/9833c18b2d85bc59`) y Chrome del sistema.
-- Decidir si el texto de reclamación debe mencionar el vale de Ouigo.
+**Fase 6, una mejora por ejecución.** Orden propuesto (SPEC, P1): 1) texto para la vía siguiente si deniegan (hoja de reclamaciones/arbitraje u organismo nacional), con enlaces verificados; 2) exportar/importar reclamaciones en JSON; 3) reverificar Iryo, Alvia y Media Distancia (`verificada: false`).
+- Pendiente de decidir: si el texto de reclamación menciona el vale de Ouigo.
+- Scripts de verificación: en el scratchpad, con `playwright-core` de la caché de npx (`%LOCALAPPDATA%/npm-cache/_npx/9833c18b2d85bc59`) y `chromium.launch({ channel: 'chrome' })`. Servidor local: `.claude/launch.json` (puerto 8123).
+- Si se añade un archivo que use la app, meterlo en `ARCHIVOS` de `sw.js` y subir `VERSION`.
 - LSP operativo (typescript-lsp con TypeScript 5.9.3).
 
-- **GitHub Pages activo** (comprobado el 2026-12-06): https://angel15x06.github.io/app-idea-lab/ sirve `main` (raíz), responde 200 y ya incluye la Tarea 7.
+- **GitHub Pages activo** (comprobado el 2026-12-06): https://angel15x06.github.io/app-idea-lab/ sirve `main` (raíz), responde 200 y funciona offline (verificado en la Fase 5).
 
 ## Necesito de ti
-Nada obligatorio. Opcional: instalar la app en tu móvil desde la URL pública y probarla en modo avión.
+Nada obligatorio. Opcional:
+- Instalar la app en tu móvil desde la URL pública y probarla en modo avión (apúntalo en DECISIONES.md).
+- Si quieres difundirla, compartir el [post de lanzamiento](devlog/2026-12-06-lanzamiento.md) donde te parezca (yo no publico fuera del repo).

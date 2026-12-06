@@ -241,3 +241,10 @@
 - **Icono propio en SVG** (billete con muescas y «€», colores de la app) y PNG 192/512 generados desde ese SVG con Chrome sin interfaz. El de 512 se declara `maskable`: el dibujo está dentro de la zona segura del 80 %. Colores del manifest en hex: conversión aproximada de los `oklch` de `estilos.css` (estimación mía).
 - **Si el navegador no tiene service worker**, la app funciona igual pero sin modo offline (el registro falla en silencio).
 - **No se ha comprobado la instalación en un móvil real** (Android/iOS): solo Chrome de escritorio a 360 px. Pendiente para la Fase 5.
+
+## 2026-12-06 — Fase 5: publicación
+- **README reorganizado: primero la app, después el proceso.** Quien llega desde la URL quiere saber qué es y usarla; la historia de la investigación queda debajo con su índice de devlog.
+- **Capturas en `capturas/`** hechas contra la URL pública (no la local), a 390 px y escala 2. No se añaden al precaché de `sw.js`: no las usa la app.
+- **Verificación de la versión publicada** con Playwright (Chrome del sistema): 200, controlada por el service worker, cálculo 30 € (AVE 60 €, 70 min), guardar, y recarga sin red con la reclamación conservada. Sin errores en consola ni desbordamiento.
+- **El post de lanzamiento se queda en el devlog**; no se publica en redes ni foros: eso es una acción externa que debe decidir Ángel. Se propone en «Necesito de ti» como opcional.
+- **Sigue sin probarse en un móvil real**; se dice en README y post.

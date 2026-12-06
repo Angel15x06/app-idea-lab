@@ -1,8 +1,60 @@
-# app-idea-lab
+# ¿Cuánto me debe el tren?
 
-Proyecto de varias semanas, hecho en público: encontrar con investigación de mercado una idea de app que cubra una necesidad real y actual, construirla y publicarla aquí.
+**Úsala aquí: https://angel15x06.github.io/app-idea-lab/** (gratis, sin cuenta, funciona sin conexión).
 
-**Estado actual:** ver [ESTADO.md](ESTADO.md).
+Si tu tren de larga o media distancia llegó tarde en España, esta web te dice en menos de un minuto cuánto te deben, según qué regla, hasta cuándo puedes reclamar y dónde. Te deja el texto de la reclamación listo para copiar y te recuerda el plazo.
+
+<p>
+  <img src="capturas/1-formulario.png" alt="Formulario: operador, producto, fecha, horas y precio" width="260">
+  <img src="capturas/3-mis-reclamaciones.png" alt="Mis reclamaciones: una reclamación de 30 € con 90 días de plazo" width="260">
+</p>
+
+[Ver el resultado completo de un cálculo](capturas/2-resultado.png) (AVE de 60 € con 70 minutos de retraso: 30 € por la regla de Renfe, frente a 15 € del mínimo europeo).
+
+### Para quién
+Viajeros de AVE, Avlo, Alvia, Intercity, Euromed, Avant, Media Distancia, Iryo y Ouigo. No cubre Cercanías/Rodalies. Detalle en [SPEC.md](SPEC.md).
+
+### Qué hace
+- **Calcula** la indemnización de cada regla aplicable a la vez: la del operador, el mínimo europeo (Reglamento (UE) 2021/782) y la Ley 9/2025 (avisando de que los operadores aún no la aplican). Destaca la que más te conviene.
+- **Plazo y canal**: fecha límite para reclamar, días que quedan y botón a la web oficial.
+- **Texto de reclamación** para copiar, con la norma citada. Si marcas que el retraso fue por limitaciones de velocidad de Adif, añade el argumento del art. 19.10 del Reglamento UE.
+- **Mis reclamaciones**: guárdalas, márcalas como enviada, cobrada o denegada; las vencidas pendientes salen en rojo.
+- **Offline e instalable** (PWA): tras la primera visita funciona en el andén sin cobertura. En el móvil, «Añadir a pantalla de inicio».
+- **Privada**: todo se guarda en tu navegador (localStorage). No hay servidor ni cuentas.
+
+Cada regla enseña su fuente y la fecha en que se revisó. Es orientativo, no asesoramiento legal. Las reglas viven en [reglas.json](reglas.json); algunas (Iryo, Alvia, Media Distancia) están marcadas como no verificadas del todo (ver [DECISIONES.md](DECISIONES.md)).
+
+### Ejecutarla en local
+Es una web estática sin dependencias ni compilación. Hace falta servirla por HTTP (el service worker no funciona abriendo el archivo con doble clic):
+
+```powershell
+python -m http.server 8123
+```
+
+y abre http://localhost:8123. Tests (usan el ejecutor integrado de Node; probado con Node 26):
+
+```powershell
+npm test
+```
+
+| Archivo | Qué hace |
+|---|---|
+| [index.html](index.html), [estilos.css](estilos.css), [app.js](app.js) | Interfaz |
+| [src/calculo.js](src/calculo.js) | Minutos de retraso, precio y cálculo por regla (en céntimos) |
+| [src/plazos.js](src/plazos.js) | Fecha límite y días restantes |
+| [src/texto.js](src/texto.js) | Texto de reclamación |
+| [src/almacen.js](src/almacen.js) | Guardar y cargar reclamaciones |
+| [src/reglas.js](src/reglas.js) | Validación de la tabla de reglas |
+| [sw.js](sw.js), [manifest.webmanifest](manifest.webmanifest) | Modo offline e instalación |
+| [tests/](tests/) | 45 tests con `node --test` |
+
+---
+
+## El proyecto: app-idea-lab
+
+Proyecto de varias semanas, hecho en público: encontrar con investigación de mercado una idea de app que cubra una necesidad real y actual, construirla y publicarla aquí. La app de arriba es el resultado; abajo está todo el proceso.
+
+**Estado actual:** ver [ESTADO.md](ESTADO.md). Post de lanzamiento: [devlog/2026-12-06-lanzamiento.md](devlog/2026-12-06-lanzamiento.md).
 
 ## Fases
 
@@ -26,6 +78,7 @@ Proyecto de varias semanas, hecho en público: encontrar con investigación de m
 
 ## Devlog
 
+- 2026-12-06 — [Lanzamiento: «¿Cuánto me debe el tren?» ya está publicada](devlog/2026-12-06-lanzamiento.md)
 - 2026-12-06 — [Sin cobertura en el andén: la app ya funciona offline](devlog/2026-12-06-offline.md)
 - 2026-12-06 — [Calcular no basta: la app ahora te recuerda el plazo](devlog/2026-12-06-mis-reclamaciones.md)
 - 2026-12-06 — [La app ya se ve: una calculadora con forma de billete](devlog/2026-12-06-interfaz.md)
