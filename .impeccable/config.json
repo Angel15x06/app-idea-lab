@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-06T00:52:55.532Z",
+        "reason": "Claude (ejecución automática): fondo de papel de billete elegido a propósito; ver PRODUCT.md y DECISIONES.md 2026-12-06"
+      }
+    ]
+  }
+}
