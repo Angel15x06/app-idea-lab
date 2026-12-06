@@ -1,6 +1,6 @@
 # Estado
 
-**Fase actual:** 4. Construcción (Tareas 1 a 5 de 8 hechas). **Idea elegida: «¿Cuánto me debe el tren?»**, para calcular y seguir indemnizaciones por retrasos de tren (ver DECISIONES.md, 2026-12-05). Especificación en [SPEC.md](SPEC.md) y tareas en [PLAN.md](PLAN.md).
+**Fase actual:** 4. Construcción (Tareas 1 a 6 de 8 hechas). **Idea elegida: «¿Cuánto me debe el tren?»**, para calcular y seguir indemnizaciones por retrasos de tren (ver DECISIONES.md, 2026-12-05). Especificación en [SPEC.md](SPEC.md) y tareas en [PLAN.md](PLAN.md).
 **Última ejecución:** 2026-12-06
 
 ## Hecho
@@ -31,12 +31,13 @@
 
 - **Fase 4, Tarea 5 hecha (2026-12-06):** `src/almacen.js` (`cargar`, `guardar`, `crear`, `cambiarEstado`, `borrar`; clave `cmdt.reclamaciones.v1`; JSON roto o que no es lista → `[]`; nada se muta) y `tests/almacen.test.js`. `npm test`: 42/42 en verde.
 
+- **Fase 4, Tarea 6 hecha (2026-12-06):** interfaz (`index.html`, `estilos.css`, `app.js`, `PRODUCT.md`, fuente en `fuentes/`). Probada con Playwright a 360 px: AVE 60 €/70 min → 30 €, caso sin indemnización, error de precio, Iryo cruzando medianoche con art. 19.10 y copiar. Sin errores en consola; `npm test` 42/42. Aviso de Iryo: exclusión no confirmada (ver DECISIONES).
+
 ## Siguiente ejecución
-**Fase 4, Tarea 6 de PLAN.md:** interfaz (`index.html`, `estilos.css`, `app.js`) con la skill Impeccable. Antes de empezar:
-- Confirmar la posible exclusión de Iryo para billetes comprados desde el 28-01-2026 (si no se puede leer la fuente oficial, mostrarlo como aviso).
-- Mostrar junto al importe el aviso de vale (`soloVale`), porque el texto de reclamación no lo menciona (DECISIONES, Tarea 4).
-- Mostrar el aviso de «interpretación» en las reglas con `verificada: false` (Iryo, Alvia, Media Distancia).
-- LSP operativo (typescript-lsp con TypeScript 5.9.3): úsalo para navegar el código antes de leer archivos enteros.
+**Fase 4, Tarea 7 de PLAN.md:** «Mis reclamaciones» (guardar desde el resultado, lista con días restantes, caducadas en rojo, selector de estado, borrar con confirmación), usando `src/almacen.js`.
+- Servidor local: `.claude/launch.json` (`python -m http.server 8123`). El panel del navegador de la app se cerraba solo; Playwright funcionó bien.
+- Decidir si el texto de reclamación debe mencionar el vale de Ouigo.
+- LSP operativo (typescript-lsp con TypeScript 5.9.3).
 
 ## Necesito de ti
 1. **Preguntas a alguien que viaje en AVE, larga o media distancia** (no en Cercanías, porque allí no compensa reclamar). Es opcional, pero ayudaría a afinar SPEC.md: ¿Cuándo fue la última vez que tu tren llegó tarde? ¿Reclamaste? Si no, ¿por qué? ¿Cuánto te devolvieron? Apunta las respuestas en DECISIONES.md con la fecha.

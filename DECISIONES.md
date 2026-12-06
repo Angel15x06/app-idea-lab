@@ -205,3 +205,14 @@
 - **`cargar` devuelve `[]` también si el JSON es válido pero no es una lista** (por ejemplo `{"a":1}`), no solo si está roto.
 - **`id` con `crypto.randomUUID()`**: existe en Node y en navegadores con HTTPS (GitHub Pages lo es). Sin dependencias.
 - **Sin fecha de creación ni migraciones** por ahora: nadie las usa todavía. La clave `.v1` deja la puerta abierta a migrar.
+
+## 2026-12-06 — Tarea 6: interfaz
+- **Iryo:** no he podido confirmar la exclusión de billetes comprados desde el 28-01-2026. Iryo sí pagó el 50 % (en vale) en una reclamación respondida el 03-12-2026 ([OCU](https://www.ocu.org/reclamar/lista-reclamaciones-publicas/retraso-tren-iryo/6cc44a1342f1216914)) y en otra cita el apdo. 13 de sus condiciones para negar el pago por fuerza mayor ([OCU](https://www.ocu.org/reclamar/lista-reclamaciones-publicas/compensaci-C3-B3n-denegada-por-retr/21f8526bbfc3853e4a)). **Decisión:** la regla sigue (`verificada: false`) y la interfaz muestra un aviso con las dos cosas. El aviso está en `app.js` y no en `reglas.json`, porque es solo para Iryo.
+- **Impeccable sin entrevista:** la skill pide preguntar al usuario. La ejecución es automática, así que escribí `PRODUCT.md` a partir de SPEC.md y marqué lo que es criterio propio.
+- **Fondo crema a propósito:** el detector lo marca como paleta «por defecto». Lo mantengo porque el mundo visual es un billete de papel; el resto es contención (un azul de acción y verde solo para el dinero).
+- **Fuente autoalojada** (Atkinson Hyperlegible Next, solo el subconjunto latino, 34 KB): legible y sin pedir nada a Google en cada visita.
+- **Orden del resultado:** primero la recomendada; el resto en el orden de `reglas.json`.
+- **Plazo vencido:** además de en rojo en la fila, se avisa en el resumen de arriba.
+- **Error en el formulario:** se oculta el resultado anterior para que no se confunda con los datos nuevos.
+- **Sin icono por ahora** (`<link rel="icon" href="data:,">`) para no tener un 404 en la consola; los iconos llegan en la Tarea 8.
+- **El texto copiado para Ouigo (vale) sigue sin decir «vale»**: el aviso está junto al importe. Queda pendiente decidir si la carta debe pedirlo así.
