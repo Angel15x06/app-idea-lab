@@ -1,7 +1,7 @@
 // Capa de interfaz: conecta el formulario con la lógica pura de src/ (aquí no se calcula nada nuevo).
 import { retrasoMinutos, leerPrecio, calcular } from './src/calculo.js';
 import { fechaLimite, diasRestantes } from './src/plazos.js';
-import { textoReclamacion } from './src/texto.js';
+import { textoReclamacion, textoSiguientePaso } from './src/texto.js';
 import { cargar, guardar, crear, cambiarEstado, borrar, ESTADOS } from './src/almacen.js';
 
 const $ = (id) => document.getElementById(id);
@@ -198,7 +198,27 @@ function itemLista(c, hoy) {
       <a class="boton secundario" href="${esc(c.canal.url)}" target="_blank" rel="noopener">${esc(c.canal.nombre)}</a>
       <button type="button" class="boton secundario" data-borrar="${esc(c.id)}">Borrar</button>
     </div>
+    ${c.estado === 'denegada' || c.estado === 'enviada' ? siguientePaso(c) : ''}
   </li>`;
+}
+
+// Fuentes abiertas el 2026-12-06: Juntas Arbitrales (Ministerio de Transportes) y arts. 28 y 33 del Reglamento (UE) 2021/782.
+const JUNTAS = 'https://www.transportes.gob.es/transporte-terrestre/servicios-al-transportista/juntas-arbitrales/juntas-arbitrales-del-transporte-funcionamiento';
+const REGLAMENTO = 'https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:32021R0782';
+
+function siguientePaso(c) {
+  const cuando = c.estado === 'denegada'
+    ? 'Si la han denegado, tienes 3 meses desde la denegación para acudir al Ministerio de Transportes (organismo nacional).'
+    : 'Deben contestarte en un mes (art. 28.2). Si pasan 3 meses sin respuesta, puedes acudir al Ministerio de Transportes (art. 33).';
+  return `
+    <details class="siguiente">
+      <summary>¿No te pagan? Siguiente paso</summary>
+      <p>Lleva la reclamación a la <a href="${JUNTAS}" target="_blank" rel="noopener">Junta Arbitral del Transporte</a> de tu comunidad:
+        es gratuita, no necesitas abogado, resuelve hasta 15.000 € y su laudo obliga como una sentencia.
+        ${cuando} <a href="${REGLAMENTO}" target="_blank" rel="noopener">Reglamento (UE) 2021/782</a>.</p>
+      <pre>${esc(textoSiguientePaso(c))}</pre>
+      <button type="button" class="boton secundario" data-copiar-paso="${esc(c.id)}">Copiar escrito para la Junta</button>
+    </details>`;
 }
 
 function pintarLista() {
@@ -220,6 +240,14 @@ async function iniciar() {
     }
   });
   $('lista').addEventListener('click', (e) => {
+    const paso = e.target.closest('[data-copiar-paso]');
+    if (paso) {
+      const c = guardadas.find((g) => g.id === paso.dataset.copiarPaso);
+      navigator.clipboard.writeText(textoSiguientePaso(c)).then(
+        () => { paso.textContent = 'Copiado'; $('estado-lista').textContent = 'Escrito copiado al portapapeles.'; },
+        () => { $('estado-lista').textContent = 'No se pudo copiar. Selecciona el texto y cópialo a mano.'; });
+      return;
+    }
     const id = e.target.closest('[data-borrar]')?.dataset.borrar;
     if (!id || !confirm('¿Borrar esta reclamación? No se puede deshacer.')) return;
     if (persistir(borrar(guardadas, id))) {

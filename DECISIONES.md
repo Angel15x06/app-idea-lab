@@ -248,3 +248,12 @@
 - **Verificación de la versión publicada** con Playwright (Chrome del sistema): 200, controlada por el service worker, cálculo 30 € (AVE 60 €, 70 min), guardar, y recarga sin red con la reclamación conservada. Sin errores en consola ni desbordamiento.
 - **El post de lanzamiento se queda en el devlog**; no se publica en redes ni foros: eso es una acción externa que debe decidir Ángel. Se propone en «Necesito de ti» como opcional.
 - **Sigue sin probarse en un móvil real**; se dice en README y post.
+
+## 2026-12-06 — Fase 6, mejora 1: vía siguiente si deniegan o no contestan
+- **Destino del escrito: la Junta Arbitral del Transporte**, no el Ministerio. Motivo: la Junta está documentada por el Ministerio (gratuita, ferrocarril incluido, hasta 15.000 €, laudo vinculante; [fuente](https://www.transportes.gob.es/transporte-terrestre/servicios-al-transportista/juntas-arbitrales/juntas-arbitrales-del-transporte-funcionamiento), abierta por mí). Para el organismo nacional no hay trámite en línea para viajeros (el servicio de la sede es para empresas) y el formulario PDF citado en buscadores da 404: no se enlaza nada no verificado.
+- **Plazos del Reglamento (UE) 2021/782** ([EUR-Lex](https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:32021R0782), abierto por mí): respuesta en 1 mes (art. 28.2); organismo nacional en 3 meses desde la denegación o tras 3 meses sin respuesta (art. 33.1). El portal CEC dice 1 mes para ir a la DGTT; se prefiere el Reglamento y se deja anotada la contradicción.
+- **Ley 10/2025 (atención a la clientela, 15 días hábiles)**: no se usa. Dice «salvo normativa sectorial»; interpretación mía no verificada de que manda el Reglamento UE.
+- **Solo en estados `enviada` y `denegada`**: en `pendiente` aún no hay nada que escalar; en `cobrada`, tampoco.
+- **El escrito se genera con lo que ya guarda la reclamación** (operador, producto, tren, fecha, norma, importe, vale). No se amplía el formato guardado: sin migración y las reclamaciones antiguas también lo tienen.
+- **Ouigo (`soloVale`)**: el escrito pide el importe «en vale», coherente con lo que se reclamó. Queda abierta la duda anterior sobre el vale en la carta inicial.
+- **«tren Ouigo de Ouigo»**: si el producto empieza por el nombre del operador, no se repite.

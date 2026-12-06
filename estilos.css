@@ -211,6 +211,7 @@ input[aria-invalid] { border-color: var(--peligro); }
 .acciones .boton { flex: 1 1 14rem; }
 
 details { margin-top: 0.75rem; }
+.siguiente .boton { margin-top: 0.5rem; }
 summary { cursor: pointer; color: var(--accion); font-weight: 700; min-height: 2.75rem; display: flex; align-items: center; }
 pre {
   white-space: pre-wrap;

@@ -37,3 +37,27 @@ test('nombra la norma europea cuando la regla es la de la UE', () => {
   const ue = { regla: { id: 'ue-2021-782', ambito: 'ue', operador: null, fuente: { url: 'https://eur-lex.europa.eu/x' } }, porcentaje: 25, importe: 6.25 };
   assert.match(textoReclamacion(viaje, ue), /Reglamento \(UE\) 2021\/782/);
 });
+
+import { textoSiguientePaso } from '../src/texto.js';
+
+const guardada = {
+  operador: 'Renfe', producto: 'AVE', numeroTren: '03063', fecha: '2026-12-01',
+  norma: 'Compromiso de puntualidad de Renfe', importe: 12.5, estado: 'denegada',
+};
+
+test('siguiente paso si la deniegan: importe, fecha, tren, operador y «denegó»', () => {
+  const t = textoSiguientePaso(guardada);
+  assert.match(t, /12,50 €/);
+  assert.match(t, /01-12-2026/);
+  assert.match(t, /03063/);
+  assert.match(t, /Renfe/);
+  assert.match(t, /deneg/);
+  assert.doesNotMatch(t, /undefined|null|NaN/);
+});
+
+test('siguiente paso si no contestan: habla de falta de respuesta, no de denegación', () => {
+  const { numeroTren, ...sinTren } = guardada;
+  const t = textoSiguientePaso({ ...sinTren, estado: 'enviada' });
+  assert.match(t, /no (he recibido|ha dado) respuesta|sin respuesta/);
+  assert.doesNotMatch(t, /deneg|nº|undefined/);
+});

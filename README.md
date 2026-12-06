@@ -19,6 +19,7 @@ Viajeros de AVE, Avlo, Alvia, Intercity, Euromed, Avant, Media Distancia, Iryo y
 - **Plazo y canal**: fecha límite para reclamar, días que quedan y botón a la web oficial.
 - **Texto de reclamación** para copiar, con la norma citada. Si marcas que el retraso fue por limitaciones de velocidad de Adif, añade el argumento del art. 19.10 del Reglamento UE.
 - **Mis reclamaciones**: guárdalas, márcalas como enviada, cobrada o denegada; las vencidas pendientes salen en rojo.
+- **¿No te pagan?** Si una reclamación está enviada o denegada, la app explica la vía siguiente (Junta Arbitral del Transporte, gratuita, y organismo nacional con los plazos del Reglamento UE) y te da el escrito para copiar.
 - **Offline e instalable** (PWA): tras la primera visita funciona en el andén sin cobertura. En el móvil, «Añadir a pantalla de inicio».
 - **Privada**: todo se guarda en tu navegador (localStorage). No hay servidor ni cuentas.
 
@@ -78,6 +79,7 @@ Proyecto de varias semanas, hecho en público: encontrar con investigación de m
 
 ## Devlog
 
+- 2026-12-06 — [Cuando dicen que no: la vía siguiente, dentro de la app](devlog/2026-12-06-siguiente-paso.md)
 - 2026-12-06 — [Lanzamiento: «¿Cuánto me debe el tren?» ya está publicada](devlog/2026-12-06-lanzamiento.md)
 - 2026-12-06 — [Sin cobertura en el andén: la app ya funciona offline](devlog/2026-12-06-offline.md)
 - 2026-12-06 — [Calcular no basta: la app ahora te recuerda el plazo](devlog/2026-12-06-mis-reclamaciones.md)

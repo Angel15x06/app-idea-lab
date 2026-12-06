@@ -1,6 +1,6 @@
 # Estado
 
-**Fase actual:** 6. Mejora continua (Fase 5 terminada el 2026-12-06: app publicada). **Idea elegida: «¿Cuánto me debe el tren?»**, para calcular y seguir indemnizaciones por retrasos de tren (ver DECISIONES.md, 2026-12-05). Especificación en [SPEC.md](SPEC.md) y tareas en [PLAN.md](PLAN.md).
+**Fase actual:** 6. Mejora continua (Fase 5 terminada el 2026-12-06: app publicada; mejora 1 hecha). **Idea elegida: «¿Cuánto me debe el tren?»**, para calcular y seguir indemnizaciones por retrasos de tren (ver DECISIONES.md, 2026-12-05). Especificación en [SPEC.md](SPEC.md) y tareas en [PLAN.md](PLAN.md).
 **Última ejecución:** 2026-12-06
 
 ## Hecho
@@ -39,8 +39,10 @@
 
 - **Fase 5 hecha (2026-12-06):** README con la app primero (qué es, para quién, qué hace, local, tabla de archivos) y capturas en `capturas/`. Versión pública verificada con Playwright: cálculo, guardar y recarga sin red. [Post de lanzamiento](devlog/2026-12-06-lanzamiento.md).
 
+- **Fase 6, mejora 1 hecha (2026-12-06):** «¿No te pagan? Siguiente paso» en reclamaciones enviadas/denegadas: Junta Arbitral del Transporte + plazos de los arts. 28.2 y 33 del Reglamento UE, con escrito para copiar (`textoSiguientePaso` en `src/texto.js`). `npm test` 47/47; verificado a 375 px y copia con Playwright. [Devlog](devlog/2026-12-06-siguiente-paso.md).
+
 ## Siguiente ejecución
-**Fase 6, una mejora por ejecución.** Orden propuesto (SPEC, P1): 1) texto para la vía siguiente si deniegan (hoja de reclamaciones/arbitraje u organismo nacional), con enlaces verificados; 2) exportar/importar reclamaciones en JSON; 3) reverificar Iryo, Alvia y Media Distancia (`verificada: false`).
+**Fase 6, una mejora por ejecución.** Siguiente: 1) exportar/importar reclamaciones en JSON; 2) reverificar Iryo, Alvia y Media Distancia (`verificada: false`). Sin verificar: canal en línea del Ministerio para viajeros (no encontrado) y si la Junta Arbitral exige reclamar antes a la empresa (RD 1211/1990).
 - Pendiente de decidir: si el texto de reclamación menciona el vale de Ouigo.
 - Scripts de verificación: en el scratchpad, con `playwright-core` de la caché de npx (`%LOCALAPPDATA%/npm-cache/_npx/9833c18b2d85bc59`) y `chromium.launch({ channel: 'chrome' })`. Servidor local: `.claude/launch.json` (puerto 8123).
 - Si se añade un archivo que use la app, meterlo en `ARCHIVOS` de `sw.js` y subir `VERSION`.

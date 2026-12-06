@@ -31,3 +31,23 @@ export function textoReclamacion(viaje, { regla, porcentaje, importe }) {
   lineas.push('', `Solicito el abono de ${euros(importe)} por el mismo medio de pago del billete.`, '', 'Un saludo.');
   return lineas.join('\n');
 }
+
+// Vía siguiente cuando la empresa deniega (estado 'denegada') o no contesta ('enviada'): Junta Arbitral del Transporte.
+export function textoSiguientePaso({ operador, producto, numeroTren, fecha, norma, importe, soloVale, estado }) {
+  const tren = numeroTren ? ` nº ${numeroTren}` : '';
+  const cuanto = euros(importe) + (soloVale ? ' en vale' : '');
+  const respuesta = estado === 'denegada'
+    ? `${operador} la denegó.`
+    : `${operador} no ha dado respuesta en el plazo de un mes que fija el artículo 28.2 del Reglamento (UE) 2021/782.`;
+  return [
+    'A la Junta Arbitral del Transporte:',
+    '',
+    `El ${fechaES(fecha)} viajé en el tren ${producto}${tren}${producto.startsWith(operador) ? '' : ` de ${operador}`}, que llegó con retraso. ` +
+      `Reclamé a la empresa una indemnización de ${cuanto} (${norma}), y ${respuesta}`,
+    '',
+    `Solicito que la Junta resuelva esta reclamación y condene a ${operador} a abonarme ${cuanto}. ` +
+      'Adjunto el billete y la reclamación presentada a la empresa' + (estado === 'denegada' ? ', con su respuesta.' : '.'),
+    '',
+    'Un saludo.',
+  ].join('\n');
+}
