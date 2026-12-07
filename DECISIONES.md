@@ -272,3 +272,9 @@
 - **Alvia y Media Distancia siguen con `verificada: false`.** He releído la [página de Renfe](https://www.renfe.com/es/es/ayuda/compromiso-puntualidad.html): no nombra ninguno de los dos. Además, «Resto de enlaces» aparece dentro de la lista de combinaciones de trenes (Avant + Avant, Regional + Regional…), así que asignar Alvia a esa fila es aún más dudoso de lo que pensábamos. Mantengo los tramos (50 % >60 min, 100 % >90 min, iguales a los de larga distancia salvo el «igual o superior» del minuto 60) y cambio el aviso a «la fuente oficial no nombra este tren». Motivo: es el mejor dato disponible y el aviso ya dice al usuario que lo compruebe.
 - **Nada nuevo en la norma:** según la prensa, a 07-09-2026 Renfe sigue sin indemnizar los retrasos por limitaciones de Adif en billetes desde el 31-01-2026 ([Merca2](https://www.merca2.es/2026/09/07/renfe-retraso-alta-velocidad-2446611/)); la DA 31.ª sigue sin desarrollo (lo dice la propia web de Renfe). La regla de la Ley sigue `en_disputa`.
 - **`sw.js` a `v3`** para que los móviles con la app instalada descarguen las reglas nuevas en la precaché.
+
+## 2026-12-08 — Fase 6, mejora 4: aviso de reclamaciones sin copia
+- **Se guarda qué ids están copiados** (`cmdt.copiados.v1`), no la fecha de la última copia: las reclamaciones no tienen fecha de creación con la que comparar.
+- **Cuentan todas menos las cobradas.** Las denegadas sí, porque aún pueden ir a la Junta Arbitral.
+- **Cambiar de estado no reactiva el aviso.** La copia ya tiene la reclamación; avisar de cada cambio haría que se ignore.
+- **Lo importado se da por copiado**, porque ya está en ese archivo.

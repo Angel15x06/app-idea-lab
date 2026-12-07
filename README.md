@@ -80,6 +80,7 @@ Proyecto de varias semanas, hecho en público: encontrar con investigación de m
 
 ## Devlog
 
+- 2026-12-08 — [Una copia que nadie hace: el aviso que la pide](devlog/2026-12-08-aviso-copia.md)
 - 2026-12-06 — [Iryo, por fin verificada (y por qué Alvia todavía no)](devlog/2026-12-06-reverificacion-reglas.md)
 - 2026-12-06 — [Tus reclamaciones, en un archivo: exportar e importar](devlog/2026-12-06-copia-seguridad.md)
 - 2026-12-06 — [Cuando dicen que no: la vía siguiente, dentro de la app](devlog/2026-12-06-siguiente-paso.md)

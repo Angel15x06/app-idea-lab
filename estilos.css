@@ -252,3 +252,5 @@ pre {
   * { transition: none !important; }
 }
 .copia-seguridad { margin-top: 1rem; }
+.aviso-copia { margin: 1rem 0 0; padding: 0.75rem 1rem; border-radius: 6px; background: var(--aviso-fondo); color: var(--aviso); font-size: 0.95rem; }
+.aviso-copia + .copia-seguridad { margin-top: 0.5rem; }

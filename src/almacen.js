@@ -47,6 +47,23 @@ function esValida(c) {
     && c.canal && texto(c.canal.nombre) && /^https:\/\//.test(c.canal.url);
 }
 
+// --- Aviso de copia: ids que ya están en una copia descargada o importada ---
+export const CLAVE_COPIA = 'cmdt.copiados.v1';
+
+export function cargarCopiados(storage) {
+  try {
+    const ids = JSON.parse(storage.getItem(CLAVE_COPIA));
+    return Array.isArray(ids) ? ids : [];
+  } catch {
+    return [];
+  }
+}
+
+// Las cobradas ya están cerradas; el resto aún sirve (plazo, o la Junta si la deniegan).
+export function sinCopia(lista, copiados) {
+  return lista.filter((c) => c.estado !== 'cobrada' && !copiados.includes(c.id)).length;
+}
+
 // Une la copia con lo que ya hay. Si un id ya existe, manda la del navegador.
 export function importar(contenido, actual) {
   let datos;

@@ -92,6 +92,24 @@ test('importar descarta entradas incompletas o peligrosas', () => {
   assert.equal(r.descartadas, 5);
 });
 
+// --- Aviso de copia: reclamaciones en curso que no están en ninguna copia descargada ---
+import { sinCopia, cargarCopiados, CLAVE_COPIA } from '../src/almacen.js';
+
+test('sinCopia cuenta las no cobradas que no están en la última copia', () => {
+  const p = valida(), e = valida({ estado: 'enviada' }), c = valida({ estado: 'cobrada' }), d = valida({ estado: 'denegada' });
+  assert.equal(sinCopia([p, e, c, d], []), 3); // la cobrada ya está cerrada; la denegada aún puede ir a la Junta
+  assert.equal(sinCopia([p, e], [p.id]), 1);
+  assert.equal(sinCopia([p, e], [p.id, e.id]), 0);
+  assert.equal(sinCopia([], []), 0);
+});
+
+test('cargarCopiados: clave ausente, JSON roto o no lista → []', () => {
+  assert.deepEqual(cargarCopiados(falso()), []);
+  assert.deepEqual(cargarCopiados(falso({ [CLAVE_COPIA]: '{roto' })), []);
+  assert.deepEqual(cargarCopiados(falso({ [CLAVE_COPIA]: '{"a":1}' })), []);
+  assert.deepEqual(cargarCopiados(falso({ [CLAVE_COPIA]: '["a","b"]' })), ['a', 'b']);
+});
+
 test('importar un archivo que no es una copia lanza error', () => {
   assert.throws(() => importar('{roto', []), /no es una copia/);
   assert.throws(() => importar('{"a":1}', []), /no es una copia/);

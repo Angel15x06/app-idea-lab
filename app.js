@@ -2,7 +2,7 @@
 import { retrasoMinutos, leerPrecio, calcular } from './src/calculo.js';
 import { fechaLimite, diasRestantes } from './src/plazos.js';
 import { textoReclamacion, textoSiguientePaso } from './src/texto.js';
-import { cargar, guardar, crear, cambiarEstado, borrar, exportar, importar, ESTADOS } from './src/almacen.js';
+import { cargar, guardar, crear, cambiarEstado, borrar, exportar, importar, ESTADOS, CLAVE_COPIA, cargarCopiados, sinCopia } from './src/almacen.js';
 
 const $ = (id) => document.getElementById(id);
 const form = $('formulario');
@@ -220,8 +220,19 @@ function siguientePaso(c) {
     </details>`;
 }
 
+let copiados = [];
+
+function marcarCopiados(ids) {
+  copiados = [...new Set([...copiados, ...ids])];
+  try { localStorage.setItem(CLAVE_COPIA, JSON.stringify(copiados)); } catch { /* sin almacenamiento: el aviso volverá, no se pierde nada */ }
+}
+
 function pintarLista() {
   const hoy = hoyISO();
+  const n = sinCopia(guardadas, copiados);
+  $('aviso-copia').hidden = n === 0;
+  $('aviso-copia').textContent = `${n === 1 ? 'Tienes 1 reclamación' : `Tienes ${n} reclamaciones`} sin copia de seguridad. `
+    + 'Si pasas semanas sin abrir la app, el navegador puede borrar sus datos (pasa en iPhone). Descarga una copia y guárdala en tus archivos.';
   $('vacia').hidden = guardadas.length > 0;
   $('exportar').disabled = guardadas.length === 0;
   $('lista').innerHTML = [...guardadas]
@@ -230,7 +241,7 @@ function pintarLista() {
 }
 
 async function iniciar() {
-  try { guardadas = cargar(localStorage); } catch { guardadas = []; } // localStorage puede estar bloqueado
+  try { guardadas = cargar(localStorage); copiados = cargarCopiados(localStorage); } catch { guardadas = []; } // localStorage puede estar bloqueado
   pintarLista();
   $('lista').addEventListener('change', (e) => {
     const id = e.target.dataset.estado;
@@ -261,6 +272,8 @@ async function iniciar() {
     const a = Object.assign(document.createElement('a'), { href: url, download: `mis-reclamaciones-${hoyISO()}.json` });
     a.click();
     setTimeout(() => URL.revokeObjectURL(url)); // tras el click, o algunos navegadores cancelan la descarga
+    marcarCopiados(guardadas.map((c) => c.id));
+    pintarLista();
     $('estado-lista').textContent = 'Copia descargada. Ábrela con «Importar copia» en el otro móvil o navegador.';
   });
   $('importar').addEventListener('click', () => $('archivo').click());
@@ -270,7 +283,9 @@ async function iniciar() {
     if (!f) return;
     try {
       const r = importar(await f.text(), guardadas);
+      const antes = new Set(guardadas.map((c) => c.id));
       if (!persistir(r.lista)) return;
+      marcarCopiados(r.lista.filter((c) => !antes.has(c.id)).map((c) => c.id)); // ya están en ese archivo
       pintarLista();
       $('estado-lista').textContent = `Reclamaciones añadidas: ${r.nuevas}.`
         + (r.descartadas ? ` Omitidas: ${r.descartadas} (repetidas o incompletas).` : '');

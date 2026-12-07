@@ -1,7 +1,7 @@
 # Estado
 
-**Fase actual:** 6. Mejora continua (Fase 5 terminada el 2026-12-06: app publicada; mejoras 1, 2 y 3 hechas). **Idea elegida: «¿Cuánto me debe el tren?»**, para calcular y seguir indemnizaciones por retrasos de tren (ver DECISIONES.md, 2026-12-05). Especificación en [SPEC.md](SPEC.md) y tareas en [PLAN.md](PLAN.md).
-**Última ejecución:** 2026-12-06 (mejora 3)
+**Fase actual:** 6. Mejora continua (Fase 5 terminada el 2026-12-06: app publicada; mejoras 1 a 4 hechas). **Idea elegida: «¿Cuánto me debe el tren?»**, para calcular y seguir indemnizaciones por retrasos de tren (ver DECISIONES.md, 2026-12-05). Especificación en [SPEC.md](SPEC.md) y tareas en [PLAN.md](PLAN.md).
+**Última ejecución:** 2026-12-08 (mejora 4)
 
 ## Hecho
 - Estructura del repositorio: README, ESTADO, DECISIONES, investigacion/, devlog/, resumenes/.
@@ -45,9 +45,10 @@
 
 - **Fase 6, mejora 3 hecha (2026-12-06):** reverificadas las reglas. Iryo pasa a `verificada: true` con su [formulario oficial](https://iryo.atlassian.net/servicedesk/customer/portal/9/group/17/create/207) (tramos iguales; aviso reescrito; canal nuevo). Alvia y Media Distancia siguen sin verificar: Renfe no las nombra y «Resto de enlaces» parece ser de trasbordos. `sw.js` a `v3`. `npm test` 53/53; verificado en navegador. [Devlog](devlog/2026-12-06-reverificacion-reglas.md).
 
+- **Fase 6, mejora 4 hecha (2026-12-08):** aviso «Tienes N reclamaciones sin copia de seguridad» bajo «Mis reclamaciones» (cuenta las no cobradas cuyo id no está en `cmdt.copiados.v1`; se oculta al descargar; lo importado cuenta como copiado). `cargarCopiados`/`sinCopia` en `src/almacen.js`. `sw.js` a `v4`. `npm test` 55/55; verificado a 375 px. [Devlog](devlog/2026-12-08-aviso-copia.md).
+
 ## Siguiente ejecución
-**Fase 6, una mejora por ejecución.** Siguiente: aviso para descargar copia si hay reclamaciones pendientes y nunca se ha exportado (Safari puede borrar el almacenamiento, ver devlog). Para verificar Alvia/MD hace falta el PDF de condiciones de Renfe o una respuesta real de Renfe. Sin verificar: canal en línea del Ministerio para viajeros (no encontrado) y si la Junta Arbitral exige reclamar antes a la empresa (RD 1211/1990).
-- Pendiente de decidir: si el texto de reclamación menciona el vale de Ouigo.
+**Fase 6, una mejora por ejecución.** Siguiente: decidir e implementar si el texto de reclamación de Ouigo menciona su vale. Para verificar Alvia/MD hace falta el PDF de condiciones de Renfe o una respuesta real de Renfe. Sin verificar: canal en línea del Ministerio para viajeros (no encontrado) y si la Junta Arbitral exige reclamar antes a la empresa (RD 1211/1990).
 - Scripts de verificación: en el scratchpad, con `playwright-core` de la caché de npx (`%LOCALAPPDATA%/npm-cache/_npx/9833c18b2d85bc59`) y `chromium.launch({ channel: 'chrome' })`. Servidor local: `.claude/launch.json` (puerto 8123).
 - Si se añade un archivo que use la app, meterlo en `ARCHIVOS` de `sw.js` y subir `VERSION`.
 - LSP operativo (typescript-lsp con TypeScript 5.9.3).
