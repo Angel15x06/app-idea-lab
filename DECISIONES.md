@@ -284,3 +284,10 @@
 - **No se piden las dos cosas («dinero o, en su defecto, vale»).** Con 30–60 min no hay derecho a dinero ni por el Reglamento UE (empieza en 60 min) ni por Ouigo, así que no hay base para pedirlo.
 - **La carta de la Ley 9/2025 (en disputa) sigue pidiendo dinero**: esa regla no habla de vales.
 - **No he vuelto a abrir la página de Ouigo hoy**: la verificación es de hace 5 días. `sw.js` a `v5`.
+
+## 2026-12-10 — Fase 6, mejora 6: Junta Arbitral comprobada en el BOE
+- **La ley no exige reclamar antes a la empresa** ([art. 38 LOTT](https://www.boe.es/buscar/act.php?id=BOE-A-1987-17803#a38); [art. 9 ROTT](https://www.boe.es/buscar/act.php?id=BOE-A-1990-24442#a9.), leídos por mí el 2026-12-10). Consumo Responde dice lo contrario, pero no cita norma. No cambia nada en la app: el panel solo sale en reclamaciones ya enviadas o denegadas.
+- **El escrito sigue el art. 9.2 del ROTT**: nombres y domicilios de ambas partes y pruebas propuestas. Dejo **huecos entre corchetes** para los domicilios en vez de poner el de cada empresa: no lo he verificado y puede cambiar.
+- **Aviso de la vista en negrita** (art. 9.5: si no vas, desistes). Hasta 100 € puede no haber vista (art. 9.3).
+- **Los 15.000 € se explican como presunción de sometimiento**, no como límite de lo que resuelve la Junta, que es lo que dice el art. 38.
+- `sw.js` a `v6`.

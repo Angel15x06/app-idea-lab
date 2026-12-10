@@ -82,6 +82,7 @@ Proyecto de varias semanas, hecho en público: encontrar con investigación de m
 
 - 2026-12-08 — [Una copia que nadie hace: el aviso que la pide](devlog/2026-12-08-aviso-copia.md)
 - 2026-12-10 — [Una carta que no se contradice: el vale de Ouigo](devlog/2026-12-10-vale-ouigo.md)
+- 2026-12-10 — [Leer la ley antes de recomendarla: la Junta Arbitral, en el BOE](devlog/2026-12-10-junta-arbitral-boe.md)
 - 2026-12-06 — [Iryo, por fin verificada (y por qué Alvia todavía no)](devlog/2026-12-06-reverificacion-reglas.md)
 - 2026-12-06 — [Tus reclamaciones, en un archivo: exportar e importar](devlog/2026-12-06-copia-seguridad.md)
 - 2026-12-06 — [Cuando dicen que no: la vía siguiente, dentro de la app](devlog/2026-12-06-siguiente-paso.md)

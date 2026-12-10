@@ -69,3 +69,13 @@ test('siguiente paso si no contestan: habla de falta de respuesta, no de denegac
   assert.match(t, /no (he recibido|ha dado) respuesta|sin respuesta/);
   assert.doesNotMatch(t, /deneg|nº|undefined/);
 });
+
+// Art. 9.2 del ROTT (RD 1211/1990): nombre y domicilio de ambas partes, petición clara y pruebas propuestas.
+test('el escrito a la Junta trae huecos para nombres y domicilios y propone pruebas', () => {
+  const t = textoSiguientePaso(guardada);
+  assert.match(t, /Reclamante: \[tu nombre/);
+  assert.match(t, /Reclamada: Renfe, con domicilio en \[/);
+  assert.match(t, /Propongo como prueba/);
+  assert.match(t, /su respuesta/);
+  assert.doesNotMatch(textoSiguientePaso({ ...guardada, estado: 'enviada' }), /su respuesta/);
+});

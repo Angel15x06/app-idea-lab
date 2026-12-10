@@ -41,14 +41,19 @@ export function textoSiguientePaso({ operador, producto, numeroTren, fecha, norm
   const respuesta = estado === 'denegada'
     ? `${operador} la denegó.`
     : `${operador} no ha dado respuesta en el plazo de un mes que fija el artículo 28.2 del Reglamento (UE) 2021/782.`;
+  // Art. 9.2 del ROTT (RD 1211/1990): el escrito lleva nombre y domicilio de ambas partes, la petición y las pruebas.
   return [
     'A la Junta Arbitral del Transporte:',
+    '',
+    'Reclamante: [tu nombre y apellidos], con domicilio en [tu dirección].',
+    `Reclamada: ${operador}, con domicilio en [domicilio social de la empresa; viene en su web o en las condiciones del billete].`,
     '',
     `El ${fechaES(fecha)} viajé en el tren ${producto}${tren}${producto.startsWith(operador) ? '' : ` de ${operador}`}, que llegó con retraso. ` +
       `Reclamé a la empresa una indemnización de ${cuanto} (${norma}), y ${respuesta}`,
     '',
-    `Solicito que la Junta resuelva esta reclamación y condene a ${operador} a abonarme ${cuanto}. ` +
-      'Adjunto el billete y la reclamación presentada a la empresa' + (estado === 'denegada' ? ', con su respuesta.' : '.'),
+    `Solicito que la Junta resuelva esta reclamación y condene a ${operador} a abonarme ${cuanto}.`,
+    '',
+    'Propongo como prueba el billete y la reclamación presentada a la empresa' + (estado === 'denegada' ? ', con su respuesta.' : '.'),
     '',
     'Un saludo.',
   ].join('\n');

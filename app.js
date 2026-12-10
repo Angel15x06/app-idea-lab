@@ -204,6 +204,9 @@ function itemLista(c, hoy) {
 // Fuentes abiertas el 2026-12-06: Juntas Arbitrales (Ministerio de Transportes) y arts. 28 y 33 del Reglamento (UE) 2021/782.
 const JUNTAS = 'https://www.transportes.gob.es/transporte-terrestre/servicios-al-transportista/juntas-arbitrales/juntas-arbitrales-del-transporte-funcionamiento';
 const REGLAMENTO = 'https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:32021R0782';
+// Leídos en el BOE el 2026-12-10: art. 38 LOTT (presunción hasta 15.000 €) y art. 9 ROTT (escrito, vista, desistimiento).
+const LOTT = 'https://www.boe.es/buscar/act.php?id=BOE-A-1987-17803#a38';
+const ROTT = 'https://www.boe.es/buscar/act.php?id=BOE-A-1990-24442#a9.';
 
 function siguientePaso(c) {
   const cuando = c.estado === 'denegada'
@@ -213,7 +216,10 @@ function siguientePaso(c) {
     <details class="siguiente">
       <summary>¿No te pagan? Siguiente paso</summary>
       <p>Lleva la reclamación a la <a href="${JUNTAS}" target="_blank" rel="noopener">Junta Arbitral del Transporte</a> de tu comunidad:
-        es gratuita, no necesitas abogado, resuelve hasta 15.000 € y su laudo obliga como una sentencia.
+        es gratuita, no necesitas abogado y su laudo obliga como una sentencia. Hasta 15.000 € se entiende que la empresa acepta
+        la Junta salvo que te dijera lo contrario antes del viaje (<a href="${LOTT}" target="_blank" rel="noopener">art. 38 LOTT</a>).
+        Rellena los huecos entre corchetes. <strong>Te citarán a una vista: si no vas, la Junta te da por desistido</strong>
+        (en reclamaciones de hasta 100 € puede hacerse por escrito; <a href="${ROTT}" target="_blank" rel="noopener">art. 9 ROTT</a>).
         ${cuando} <a href="${REGLAMENTO}" target="_blank" rel="noopener">Reglamento (UE) 2021/782</a>.</p>
       <pre>${esc(textoSiguientePaso(c))}</pre>
       <button type="button" class="boton secundario" data-copiar-paso="${esc(c.id)}">Copiar escrito para la Junta</button>
