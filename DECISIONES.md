@@ -278,3 +278,9 @@
 - **Cuentan todas menos las cobradas.** Las denegadas sí, porque aún pueden ir a la Junta Arbitral.
 - **Cambiar de estado no reactiva el aviso.** La copia ya tiene la reclamación; avisar de cada cambio haría que se ignore.
 - **Lo importado se da por copiado**, porque ya está en ese archivo.
+
+## 2026-12-10 — Fase 6, mejora 5: la carta de Ouigo pide el vale
+- **Cuando el tramo es solo vale (`soloVale`, Ouigo 30–60 min), la carta pide el vale y no dinero.** Antes decía «me corresponde… 20,00 €» y «Solicito el abono… por el mismo medio de pago», que contradice la regla que la propia carta cita: Ouigo da en ese tramo un vale del 50 % no canjeable por dinero ([Ouigo, compensación](https://www.ouigo.com/es/preguntas-frecuentes/compensacion-por-retraso), leída el 2026-12-05). Pedir dinero solo invita a una respuesta negativa o a un ida y vuelta. Cierra la duda abierta en las Tareas 4 y 6 y en la mejora 1.
+- **No se piden las dos cosas («dinero o, en su defecto, vale»).** Con 30–60 min no hay derecho a dinero ni por el Reglamento UE (empieza en 60 min) ni por Ouigo, así que no hay base para pedirlo.
+- **La carta de la Ley 9/2025 (en disputa) sigue pidiendo dinero**: esa regla no habla de vales.
+- **No he vuelto a abrir la página de Ouigo hoy**: la verificación es de hace 5 días. `sw.js` a `v5`.

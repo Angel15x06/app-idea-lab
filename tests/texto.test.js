@@ -38,6 +38,14 @@ test('nombra la norma europea cuando la regla es la de la UE', () => {
   assert.match(textoReclamacion(viaje, ue), /Reglamento \(UE\) 2021\/782/);
 });
 
+test('si el tramo es solo vale (Ouigo 30–60 min), pide el vale y no el abono en dinero', () => {
+  const ouigo = { regla: { id: 'ouigo', ambito: 'operador', operador: 'Ouigo', fuente: { url: 'https://www.ouigo.com/x' } }, porcentaje: 50, importe: 20, soloVale: true };
+  const t = textoReclamacion({ ...viaje, operador: 'Ouigo', producto: 'Ouigo', real: '10:45', precio: 40 }, ouigo);
+  assert.match(t, /vale de 20,00 €/);
+  assert.doesNotMatch(t, /mismo medio de pago|abono/);
+  assert.match(textoReclamacion(viaje, resultado), /abono de 12,50 € por el mismo medio de pago/);
+});
+
 import { textoSiguientePaso } from '../src/texto.js';
 
 const guardada = {

@@ -9,7 +9,7 @@ const nombreNorma = (regla) =>
   : regla.ambito === 'ley' ? 'la disposición adicional 31.ª de la Ley 9/2025'
   : `el compromiso de puntualidad de ${regla.operador}`;
 
-export function textoReclamacion(viaje, { regla, porcentaje, importe }) {
+export function textoReclamacion(viaje, { regla, porcentaje, importe, soloVale }) {
   const { operador, producto, numeroTren, fecha, origen, destino, prevista, real, precio, causaAdif } = viaje;
   const tren = numeroTren ? ` nº ${numeroTren}` : '';
   const trayecto = origen && destino ? ` de ${origen} a ${destino}` : '';
@@ -20,7 +20,7 @@ export function textoReclamacion(viaje, { regla, porcentaje, importe }) {
       `Llegó a las ${real}, con ${retrasoMinutos(prevista, real)} minutos de retraso.`,
     '',
     `Según ${nombreNorma(regla)} (${regla.fuente.url}), me corresponde una indemnización del ${porcentaje} % ` +
-      `del precio del billete (${euros(precio)}), es decir, ${euros(importe)}.`,
+      `del precio del billete (${euros(precio)}), es decir, ${euros(importe)}${soloVale ? ', en vale para otro viaje' : ''}.`,
   ];
   if (causaAdif) {
     lineas.push('',
@@ -28,7 +28,9 @@ export function textoReclamacion(viaje, { regla, porcentaje, importe }) {
       'artículo 19.10 del Reglamento (UE) 2021/782, los actos del administrador de infraestructuras no se consideran ' +
       'actos de terceros y no eximen a la empresa ferroviaria de pagar la indemnización.');
   }
-  lineas.push('', `Solicito el abono de ${euros(importe)} por el mismo medio de pago del billete.`, '', 'Un saludo.');
+  // Ouigo 30–60 min solo da vale: pedir dinero contradice la regla que se cita.
+  const pido = soloVale ? `el vale de ${euros(importe)} para un próximo viaje` : `el abono de ${euros(importe)} por el mismo medio de pago del billete`;
+  lineas.push('', `Solicito ${pido}.`, '', 'Un saludo.');
   return lineas.join('\n');
 }
 
