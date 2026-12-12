@@ -126,6 +126,15 @@ function pintar(viaje, retrasoMin) {
     ${resultados.map((r, i) => filaRegla(r, i, viaje, hoy)).join('')}
     ${mejor ? '' : `<ul class="umbrales">${resultados.map((r) =>
       `<li>${esc(nombreRegla(r.regla))}: desde ${r.regla.tramos[0].inclusivo ? '' : 'más de '}${r.regla.tramos[0].desdeMin} min</li>`).join('')}</ul>`}
+    ${mejor ? `<section class="pruebas" aria-labelledby="pruebas-titulo">
+      <h3 id="pruebas-titulo">Guarda las pruebas desde hoy</h3>
+      <p>Si no te pagan y acudes a la Junta Arbitral, tendrás que aportarlas:</p>
+      <ul>
+        <li>El billete o el justificante de compra, con el localizador.</li>
+        <li>Algo que muestre la hora real de llegada (${esc(viaje.real)}): una captura del panel de la estación o de la app del operador.</li>
+        <li>La reclamación que envíes y la respuesta o el acuse de recibo, con su número.</li>
+      </ul>
+    </section>` : ''}
     <p class="legal">Orientativo, no es asesoramiento legal. Las reglas pueden cambiar: revisa la fuente de cada una.</p>
     <p class="estado-copia" role="status"></p>`;
   salida.hidden = false;

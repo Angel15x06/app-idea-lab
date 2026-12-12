@@ -1,7 +1,7 @@
 # Estado
 
-**Fase actual:** 6. Mejora continua (Fase 5 terminada el 2026-12-06: app publicada; mejoras 1 a 6 hechas). **Idea elegida: «¿Cuánto me debe el tren?»**, para calcular y seguir indemnizaciones por retrasos de tren (ver DECISIONES.md, 2026-12-05). Especificación en [SPEC.md](SPEC.md) y tareas en [PLAN.md](PLAN.md).
-**Última ejecución:** 2026-12-10 (mejora 6)
+**Fase actual:** 6. Mejora continua (Fase 5 terminada el 2026-12-06: app publicada; mejoras 1 a 7 hechas). **Idea elegida: «¿Cuánto me debe el tren?»**, para calcular y seguir indemnizaciones por retrasos de tren (ver DECISIONES.md, 2026-12-05). Especificación en [SPEC.md](SPEC.md) y tareas en [PLAN.md](PLAN.md).
+**Última ejecución:** 2026-12-12 (mejora 7)
 
 ## Hecho
 - Estructura del repositorio: README, ESTADO, DECISIONES, investigacion/, devlog/, resumenes/.
@@ -51,8 +51,10 @@
 
 - **Fase 6, mejora 6 hecha (2026-12-10):** Junta Arbitral comprobada en el BOE (art. 38 LOTT y art. 9 ROTT): no exige reclamación previa. El escrito para la Junta lleva huecos para nombres y domicilios y «Propongo como prueba…»; el panel avisa de la vista (si no vas, desistes) y explica los 15.000 € como presunción. `sw.js` a `v6`. `npm test` 57/57; verificado a 375 px. [Devlog](devlog/2026-12-10-junta-arbitral-boe.md).
 
+- **Fase 6, mejora 7 hecha (2026-12-12):** recuadro «Guarda las pruebas desde hoy» en el resultado cuando hay indemnización (billete con localizador, captura de la hora real, reclamación con acuse). La lista es criterio propio; la norma (ROTT 9.2) solo exige proponer pruebas. `sw.js` a `v7`. `npm test` 57/57; verificado a 375 px. [Devlog](devlog/2026-12-12-guarda-pruebas.md).
+
 ## Siguiente ejecución
-**Fase 6, una mejora por ejecución.** Ideas para la siguiente: añadir al resultado un recordatorio de guardar el billete y la hora real de llegada (pruebas que pide la Junta), o comprobar si las Juntas autonómicas admiten el escrito por sede electrónica. Para verificar Alvia/MD hace falta el PDF de condiciones de Renfe o una respuesta real de Renfe. Sin verificar: canal en línea del Ministerio para viajeros (no encontrado).
+**Fase 6, una mejora por ejecución.** Idea para la siguiente: comprobar si las Juntas autonómicas admiten el escrito por sede electrónica. Para verificar Alvia/MD hace falta el PDF de condiciones de Renfe o una respuesta real de Renfe. Sin verificar: canal en línea del Ministerio para viajeros (no encontrado).
 - Scripts de verificación: en el scratchpad, con `playwright-core` de la caché de npx (`%LOCALAPPDATA%/npm-cache/_npx/9833c18b2d85bc59`) y `chromium.launch({ channel: 'chrome' })`. Servidor local: `.claude/launch.json` (puerto 8123).
 - Si se añade un archivo que use la app, meterlo en `ARCHIVOS` de `sw.js` y subir `VERSION`.
 - LSP operativo (typescript-lsp con TypeScript 5.9.3).

@@ -226,6 +226,11 @@ pre {
 
 .fuente { margin: 0.6rem 0 0; font-size: 0.85rem; color: var(--tinta-suave); }
 
+.pruebas { margin: 1.25rem 0 0; padding: 0.9rem 1rem; border: 1px solid var(--linea); border-radius: 8px; background: white; }
+.pruebas h3 { margin: 0 0 0.4rem; font-size: 1rem; }
+.pruebas p { margin: 0; }
+.pruebas ul { margin: 0.4rem 0 0; padding-left: 1.2rem; }
+
 .umbrales { margin: 1rem 0 0; padding-left: 1.2rem; color: var(--tinta-suave); font-size: 0.95rem; }
 
 .legal {
