@@ -291,3 +291,10 @@
 - **Aviso de la vista en negrita** (art. 9.5: si no vas, desistes). Hasta 100 € puede no haber vista (art. 9.3).
 - **Los 15.000 € se explican como presunción de sometimiento**, no como límite de lo que resuelve la Junta, que es lo que dice el art. 38.
 - `sw.js` a `v6`.
+
+## 2026-12-13 — Fase 6, mejora 8: dónde presentar el escrito a la Junta
+- **Lista de 19 comunidades con su trámite en línea** (`src/juntas.js`), plegada dentro de «Siguiente paso». Elijo una lista y no un selector: no hace falta JavaScript nuevo y el usuario ve todas las opciones, porque puede elegir entre varias Juntas.
+- **Solo se enlazan las 13 fichas que abrí yo** (respuesta 200 y título o texto que nombra la Junta Arbitral del Transporte o el arbitraje de transporte). Las otras 6 (Canarias, Castilla-La Mancha, Ceuta, La Rioja, Melilla y País Vasco) salen sin enlace y con el aviso «no hemos encontrado trámite en línea».
+- **Qué Junta toca: la que elija el demandante**, entre la del origen, la del destino y la del domicilio de la empresa ([art. 7.2 ROTT](https://www.boe.es/buscar/act.php?id=BOE-A-1990-24442#a7.), leído en el BOE el 2026-12-13). Corrige mi primera idea («donde empezó o acabó el viaje»), que se quedaba corta.
+- **El enlace del Ministerio se mantiene.** Da 404 a curl, pero carga en un navegador real, comprobado hoy. Es un bloqueo a clientes automáticos.
+- `sw.js` a `v8`.

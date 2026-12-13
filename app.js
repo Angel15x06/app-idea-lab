@@ -2,6 +2,7 @@
 import { retrasoMinutos, leerPrecio, calcular } from './src/calculo.js';
 import { fechaLimite, diasRestantes } from './src/plazos.js';
 import { textoReclamacion, textoSiguientePaso } from './src/texto.js';
+import { JUNTAS as SEDES } from './src/juntas.js';
 import { cargar, guardar, crear, cambiarEstado, borrar, exportar, importar, ESTADOS, CLAVE_COPIA, cargarCopiados, sinCopia } from './src/almacen.js';
 
 const $ = (id) => document.getElementById(id);
@@ -216,6 +217,8 @@ const REGLAMENTO = 'https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:32
 // Leídos en el BOE el 2026-12-10: art. 38 LOTT (presunción hasta 15.000 €) y art. 9 ROTT (escrito, vista, desistimiento).
 const LOTT = 'https://www.boe.es/buscar/act.php?id=BOE-A-1987-17803#a38';
 const ROTT = 'https://www.boe.es/buscar/act.php?id=BOE-A-1990-24442#a9.';
+// Leído en el BOE el 2026-12-13: art. 7.2 ROTT (Junta del origen, del destino o del domicilio de la empresa, a elección del demandante).
+const ROTT7 = 'https://www.boe.es/buscar/act.php?id=BOE-A-1990-24442#a7.';
 
 function siguientePaso(c) {
   const cuando = c.estado === 'denegada'
@@ -232,6 +235,14 @@ function siguientePaso(c) {
         ${cuando} <a href="${REGLAMENTO}" target="_blank" rel="noopener">Reglamento (UE) 2021/782</a>.</p>
       <pre>${esc(textoSiguientePaso(c))}</pre>
       <button type="button" class="boton secundario" data-copiar-paso="${esc(c.id)}">Copiar escrito para la Junta</button>
+      <details class="sedes">
+        <summary>¿Dónde lo presento? Trámite en línea de tu comunidad</summary>
+        <p>Tú eliges la Junta: la del origen o destino del viaje, o la del domicilio de la empresa
+          (<a href="${ROTT7}" target="_blank" rel="noopener">art. 7.2 ROTT</a>). Para presentarlo en línea casi todas piden Cl@ve, DNI electrónico o certificado.</p>
+        <ul>${SEDES.map((j) => j.url
+          ? `<li><a href="${esc(j.url)}" target="_blank" rel="noopener">${esc(j.comunidad)}</a> <span>(${esc(j.nota)})</span></li>`
+          : `<li>${esc(j.comunidad)} <span>(no hemos encontrado trámite en línea: mira la web de tu comunidad o ve en persona)</span></li>`).join('')}</ul>
+      </details>
     </details>`;
 }
 

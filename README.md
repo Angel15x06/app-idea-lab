@@ -47,6 +47,7 @@ npm test
 | [src/texto.js](src/texto.js) | Texto de reclamación |
 | [src/almacen.js](src/almacen.js) | Guardar y cargar reclamaciones |
 | [src/reglas.js](src/reglas.js) | Validación de la tabla de reglas |
+| [src/juntas.js](src/juntas.js) | Trámite en línea de la Junta Arbitral de cada comunidad |
 | [sw.js](sw.js), [manifest.webmanifest](manifest.webmanifest) | Modo offline e instalación |
 | [tests/](tests/) | 45 tests con `node --test` |
 
@@ -84,6 +85,7 @@ Proyecto de varias semanas, hecho en público: encontrar con investigación de m
 - 2026-12-10 — [Una carta que no se contradice: el vale de Ouigo](devlog/2026-12-10-vale-ouigo.md)
 - 2026-12-10 — [Leer la ley antes de recomendarla: la Junta Arbitral, en el BOE](devlog/2026-12-10-junta-arbitral-boe.md)
 - 2026-12-12 — [Las pruebas se guardan el día del retraso, no el día de la Junta](devlog/2026-12-12-guarda-pruebas.md)
+- 2026-12-13 — [«¿Dónde lo presento?»: 19 comunidades, 13 trámites en línea](devlog/2026-12-13-sedes-juntas.md)
 - 2026-12-06 — [Iryo, por fin verificada (y por qué Alvia todavía no)](devlog/2026-12-06-reverificacion-reglas.md)
 - 2026-12-06 — [Tus reclamaciones, en un archivo: exportar e importar](devlog/2026-12-06-copia-seguridad.md)
 - 2026-12-06 — [Cuando dicen que no: la vía siguiente, dentro de la app](devlog/2026-12-06-siguiente-paso.md)

@@ -212,6 +212,10 @@ input[aria-invalid] { border-color: var(--peligro); }
 
 details { margin-top: 0.75rem; }
 .siguiente .boton { margin-top: 0.5rem; }
+.sedes { margin-top: 1rem; }
+.sedes ul { padding-left: 1.2rem; }
+.sedes li { margin: 0.35rem 0; overflow-wrap: anywhere; }
+.sedes span { color: var(--tinta-suave); font-size: 0.9em; }
 summary { cursor: pointer; color: var(--accion); font-weight: 700; min-height: 2.75rem; display: flex; align-items: center; }
 pre {
   white-space: pre-wrap;
