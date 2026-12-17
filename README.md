@@ -39,6 +39,12 @@ y abre http://localhost:8123. Tests (usan el ejecutor integrado de Node; probado
 npm test
 ```
 
+Comprobar que siguen vivos los enlaces externos (reglas, Juntas, BOE). Los que fallan con `fetch` se reintentan en Chrome si defines `PLAYWRIGHT_CORE` con la ruta a una instalación de `playwright-core`:
+
+```powershell
+npm run enlaces
+```
+
 | Archivo | Qué hace |
 |---|---|
 | [index.html](index.html), [estilos.css](estilos.css), [app.js](app.js) | Interfaz |
@@ -49,7 +55,8 @@ npm test
 | [src/reglas.js](src/reglas.js) | Validación de la tabla de reglas |
 | [src/juntas.js](src/juntas.js) | Trámite en línea de la Junta Arbitral de cada comunidad |
 | [sw.js](sw.js), [manifest.webmanifest](manifest.webmanifest) | Modo offline e instalación |
-| [tests/](tests/) | 45 tests con `node --test` |
+| [tests/](tests/) | 62 tests con `node --test` |
+| [scripts/enlaces.mjs](scripts/enlaces.mjs) | Comprueba que siguen vivos los enlaces externos (`npm run enlaces`) |
 
 ---
 
@@ -86,6 +93,7 @@ Proyecto de varias semanas, hecho en público: encontrar con investigación de m
 - 2026-12-10 — [Leer la ley antes de recomendarla: la Junta Arbitral, en el BOE](devlog/2026-12-10-junta-arbitral-boe.md)
 - 2026-12-12 — [Las pruebas se guardan el día del retraso, no el día de la Junta](devlog/2026-12-12-guarda-pruebas.md)
 - 2026-12-13 — [«¿Dónde lo presento?»: 19 comunidades, 13 trámites en línea](devlog/2026-12-13-sedes-juntas.md)
+- 2026-12-17 — [23 enlaces oficiales, un script y tres falsos muertos](devlog/2026-12-17-comprobar-enlaces.md)
 - 2026-12-06 — [Iryo, por fin verificada (y por qué Alvia todavía no)](devlog/2026-12-06-reverificacion-reglas.md)
 - 2026-12-06 — [Tus reclamaciones, en un archivo: exportar e importar](devlog/2026-12-06-copia-seguridad.md)
 - 2026-12-06 — [Cuando dicen que no: la vía siguiente, dentro de la app](devlog/2026-12-06-siguiente-paso.md)

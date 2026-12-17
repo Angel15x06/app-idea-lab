@@ -1,7 +1,7 @@
 # Estado
 
-**Fase actual:** 6. Mejora continua (Fase 5 terminada el 2026-12-06: app publicada; mejoras 1 a 8 hechas). **Idea elegida: «¿Cuánto me debe el tren?»**, para calcular y seguir indemnizaciones por retrasos de tren (ver DECISIONES.md, 2026-12-05). Especificación en [SPEC.md](SPEC.md) y tareas en [PLAN.md](PLAN.md).
-**Última ejecución:** 2026-12-13 (mejora 8)
+**Fase actual:** 6. Mejora continua (Fase 5 terminada el 2026-12-06: app publicada; mejoras 1 a 9 hechas). **Idea elegida: «¿Cuánto me debe el tren?»**, para calcular y seguir indemnizaciones por retrasos de tren (ver DECISIONES.md, 2026-12-05). Especificación en [SPEC.md](SPEC.md) y tareas en [PLAN.md](PLAN.md).
+**Última ejecución:** 2026-12-17 (mejora 9)
 
 ## Hecho
 - Estructura del repositorio: README, ESTADO, DECISIONES, investigacion/, devlog/, resumenes/.
@@ -55,8 +55,11 @@
 
 - **Fase 6, mejora 8 hecha (2026-12-13):** «¿Dónde lo presento?» en el panel de siguiente paso. Lista de las 19 comunidades (`src/juntas.js`): 13 con enlace a su trámite oficial, abierto por mí, y 6 sin trámite en línea encontrado. Explica el art. 7.2 ROTT: tú eliges la Junta del origen, la del destino o la del domicilio de la empresa. `sw.js` a `v8`. `npm test` 60/60; verificado a 375 px. [Devlog](devlog/2026-12-13-sedes-juntas.md).
 
+- **Fase 6, mejora 9 hecha (2026-12-17):** `npm run enlaces` (`scripts/enlaces.mjs`): saca las 23 URLs externas de la app, las pide en serie con `fetch` y reintenta las dudosas en Chrome con ventana (`PLAYWRIGHT_CORE`). Hoy: 23/23 vivos. Tres falsos muertos explicados en el devlog (concurrencia, Chrome oculto detectado, captcha con 200). `npm test` 62/62. Sin cambios en la app, así que `sw.js` sigue en `v8`. [Devlog](devlog/2026-12-17-comprobar-enlaces.md).
+
 ## Siguiente ejecución
-**Fase 6, una mejora por ejecución.** Ideas para la siguiente: un script que compruebe que siguen vivos los enlaces externos (reglas, Juntas y BOE), usando un navegador real, porque curl recibe 404 falsos del Ministerio. También buscar el trámite de las 6 comunidades sin enlace. Para verificar Alvia/MD hace falta el PDF de condiciones de Renfe o una respuesta real de Renfe. Sin verificar: canal en línea del Ministerio para viajeros (no encontrado).
+**Fase 6, una mejora por ejecución.** Idea para la siguiente: buscar el trámite de las 6 comunidades sin enlace (Canarias, Castilla-La Mancha, Ceuta, La Rioja, Melilla, País Vasco) y comprobarlo con `npm run enlaces`. Antes de tocar reglas o Juntas, lanzar el comprobador:
+`PLAYWRIGHT_CORE="$LOCALAPPDATA/npm-cache/_npx/9833c18b2d85bc59/node_modules/playwright-core" npm run enlaces` (en Bash). Para verificar Alvia/MD hace falta el PDF de condiciones de Renfe o una respuesta real de Renfe. Sin verificar: canal en línea del Ministerio para viajeros (no encontrado).
 - Scripts de verificación: en el scratchpad, con `playwright-core` de la caché de npx (`%LOCALAPPDATA%/npm-cache/_npx/9833c18b2d85bc59`) y `chromium.launch({ channel: 'chrome' })`. Servidor local: `.claude/launch.json` (puerto 8123).
 - Si se añade un archivo que use la app, meterlo en `ARCHIVOS` de `sw.js` y subir `VERSION`.
 - LSP operativo (typescript-lsp con TypeScript 5.9.3).

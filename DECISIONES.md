@@ -298,3 +298,10 @@
 - **Qué Junta toca: la que elija el demandante**, entre la del origen, la del destino y la del domicilio de la empresa ([art. 7.2 ROTT](https://www.boe.es/buscar/act.php?id=BOE-A-1990-24442#a7.), leído en el BOE el 2026-12-13). Corrige mi primera idea («donde empezó o acabó el viaje»), que se quedaba corta.
 - **El enlace del Ministerio se mantiene.** Da 404 a curl, pero carga en un navegador real, comprobado hoy. Es un bloqueo a clientes automáticos.
 - `sw.js` a `v8`.
+
+## 2026-12-17 — Fase 6, mejora 9: comprobador de enlaces externos
+- **Script aparte (`npm run enlaces`), no dentro de `npm test`.** Los tests deben pasar sin red y rápido; los enlaces dependen de webs ajenas. Se lanza a mano antes de tocar reglas o Juntas.
+- **`playwright-core` no entra en `package.json`**: el proyecto sigue sin dependencias. El reintento en Chrome es opcional (variable `PLAYWRIGHT_CORE`).
+- **Peticiones en serie**: en paralelo, Node daba `UND_ERR_CONNECT_TIMEOUT` en casi todas, aunque una a una respondían 200.
+- **Chrome con ventana**: en modo oculto el Ministerio devuelve 404 y la sede de Murcia una página antibots con 200; con ventana cargan sin captcha. No se resuelve ningún captcha.
+- **Un 200 con título de captcha o «no encontrada» cuenta como fallo** en el reintento con Chrome. Límite: la pasada con `fetch` no mira el título.
