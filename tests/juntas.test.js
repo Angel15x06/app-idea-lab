@@ -8,11 +8,18 @@ test('hay una entrada por cada comunidad y ciudad autónoma (19), sin repetir', 
 });
 
 test('cada enlace es https y oficial; las que no tienen trámite en línea no llevan enlace', () => {
+  const oficial = /^https:\/\/[^/]*\.(es|cat|gal|madrid|eus|larioja\.org)\//;
   for (const j of JUNTAS) {
-    if (j.url === null) continue;
-    assert.match(j.url, /^https:\/\/[^/]*\.(es|cat|gal|madrid)\//, j.comunidad);
+    for (const t of j.territorios ?? []) assert.match(t.url, oficial, t.nombre);
+    if (j.url) assert.match(j.url, oficial, j.comunidad);
   }
-  assert.equal(JUNTAS.filter((j) => j.url).length, 13);
+  assert.equal(JUNTAS.filter((j) => j.url).length, 15);
+  assert.deepEqual(JUNTAS.filter((j) => !j.url && !j.territorios).map((j) => j.comunidad), ['Canarias', 'Ceuta', 'Melilla']);
+});
+
+test('País Vasco: una Junta por territorio histórico, cada una con su enlace', () => {
+  const pv = JUNTAS.find((j) => j.comunidad === 'País Vasco');
+  assert.deepEqual(pv.territorios.map((t) => t.nombre), ['Álava', 'Bizkaia', 'Gipuzkoa']);
 });
 
 test('ordenadas alfabéticamente para poder buscar a ojo', () => {

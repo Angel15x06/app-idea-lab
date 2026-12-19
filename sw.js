@@ -1,6 +1,6 @@
 // Service worker: precachea la app para que funcione sin conexión.
 // Sube VERSION cuando cambie la lista de ARCHIVOS; así se borra la caché vieja.
-const VERSION = 'v8';
+const VERSION = 'v9';
 const CACHE = `cmdt-${VERSION}`;
 const ARCHIVOS = [
   './',

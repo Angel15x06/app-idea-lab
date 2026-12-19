@@ -241,6 +241,8 @@ function siguientePaso(c) {
           (<a href="${ROTT7}" target="_blank" rel="noopener">art. 7.2 ROTT</a>). Para presentarlo en línea casi todas piden Cl@ve, DNI electrónico o certificado.</p>
         <ul>${SEDES.map((j) => j.url
           ? `<li><a href="${esc(j.url)}" target="_blank" rel="noopener">${esc(j.comunidad)}</a> <span>(${esc(j.nota)})</span></li>`
+          : j.territorios
+          ? `<li>${esc(j.comunidad)}: ${j.territorios.map((t) => `<a href="${esc(t.url)}" target="_blank" rel="noopener">${esc(t.nombre)}</a>`).join(', ')} <span>(${esc(j.nota)})</span></li>`
           : `<li>${esc(j.comunidad)} <span>(no hemos encontrado trámite en línea: mira la web de tu comunidad o ve en persona)</span></li>`).join('')}</ul>
       </details>
     </details>`;

@@ -94,6 +94,7 @@ Proyecto de varias semanas, hecho en público: encontrar con investigación de m
 - 2026-12-12 — [Las pruebas se guardan el día del retraso, no el día de la Junta](devlog/2026-12-12-guarda-pruebas.md)
 - 2026-12-13 — [«¿Dónde lo presento?»: 19 comunidades, 13 trámites en línea](devlog/2026-12-13-sedes-juntas.md)
 - 2026-12-17 — [23 enlaces oficiales, un script y tres falsos muertos](devlog/2026-12-17-comprobar-enlaces.md)
+- 2026-12-19 — [De 13 a 16 comunidades: las Juntas que faltaban](devlog/2026-12-19-juntas-que-faltaban.md)
 - 2026-12-06 — [Iryo, por fin verificada (y por qué Alvia todavía no)](devlog/2026-12-06-reverificacion-reglas.md)
 - 2026-12-06 — [Tus reclamaciones, en un archivo: exportar e importar](devlog/2026-12-06-copia-seguridad.md)
 - 2026-12-06 — [Cuando dicen que no: la vía siguiente, dentro de la app](devlog/2026-12-06-siguiente-paso.md)

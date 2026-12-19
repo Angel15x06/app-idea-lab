@@ -305,3 +305,10 @@
 - **Peticiones en serie**: en paralelo, Node daba `UND_ERR_CONNECT_TIMEOUT` en casi todas, aunque una a una respondían 200.
 - **Chrome con ventana**: en modo oculto el Ministerio devuelve 404 y la sede de Murcia una página antibots con 200; con ventana cargan sin captcha. No se resuelve ningún captcha.
 - **Un 200 con título de captcha o «no encontrada» cuenta como fallo** en el reintento con Chrome. Límite: la pasada con `fetch` no mira el título.
+
+## 2026-12-19 — Fase 6, mejora 10: Juntas de Castilla-La Mancha, La Rioja y País Vasco
+- **Tres comunidades más con enlace (16 de 19).** Las 5 fichas las encontró un subagente; las abrí yo con curl (200) y el título o el texto nombra la Junta o el arbitraje de transporte. `npm run enlaces`: 28/28.
+- **País Vasco: una Junta por diputación foral** (Álava, Bizkaia, Gipuzkoa). En vez de forzarlo a un solo enlace, la entrada lleva `territorios` con los tres enlaces en la misma línea. La lista sigue teniendo 19 filas.
+- **Castilla-La Mancha no tiene una Junta del Transporte propia.** Lo resuelve el Colegio Arbitral de Transporte, dentro de la Junta Arbitral de Consumo (ficha 1004844). Lo digo en la nota para que nadie piense que se ha equivocado de trámite.
+- **Canarias, Ceuta y Melilla siguen sin enlace.** El órgano existe (Canarias: Decreto 77/2003; Melilla: [BOME 5980](https://bomemelilla.es/bome/BOME-B-2022-5980/articulo/627)), pero no tiene ficha de trámite. Enlazar el registro electrónico general sería una suposición mía, así que no lo hago.
+- **El test admite dominios `.eus` y `larioja.org`** (oficiales). `sw.js` a `v9`, porque cambia `src/juntas.js`.

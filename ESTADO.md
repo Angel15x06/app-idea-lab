@@ -1,7 +1,7 @@
 # Estado
 
-**Fase actual:** 6. Mejora continua (Fase 5 terminada el 2026-12-06: app publicada; mejoras 1 a 9 hechas). **Idea elegida: «¿Cuánto me debe el tren?»**, para calcular y seguir indemnizaciones por retrasos de tren (ver DECISIONES.md, 2026-12-05). Especificación en [SPEC.md](SPEC.md) y tareas en [PLAN.md](PLAN.md).
-**Última ejecución:** 2026-12-17 (mejora 9)
+**Fase actual:** 6. Mejora continua (Fase 5 terminada el 2026-12-06: app publicada; mejoras 1 a 10 hechas). **Idea elegida: «¿Cuánto me debe el tren?»**, para calcular y seguir indemnizaciones por retrasos de tren (ver DECISIONES.md, 2026-12-05). Especificación en [SPEC.md](SPEC.md) y tareas en [PLAN.md](PLAN.md).
+**Última ejecución:** 2026-12-19 (mejora 10)
 
 ## Hecho
 - Estructura del repositorio: README, ESTADO, DECISIONES, investigacion/, devlog/, resumenes/.
@@ -57,8 +57,10 @@
 
 - **Fase 6, mejora 9 hecha (2026-12-17):** `npm run enlaces` (`scripts/enlaces.mjs`): saca las 23 URLs externas de la app, las pide en serie con `fetch` y reintenta las dudosas en Chrome con ventana (`PLAYWRIGHT_CORE`). Hoy: 23/23 vivos. Tres falsos muertos explicados en el devlog (concurrencia, Chrome oculto detectado, captcha con 200). `npm test` 62/62. Sin cambios en la app, así que `sw.js` sigue en `v8`. [Devlog](devlog/2026-12-17-comprobar-enlaces.md).
 
+- **Fase 6, mejora 10 hecha (2026-12-19):** trámite de la Junta en Castilla-La Mancha (Colegio Arbitral de Transporte, dentro de Consumo), La Rioja y País Vasco (campo `territorios`: Álava, Bizkaia y Gipuzkoa). Ya son 16 de 19 comunidades. Canarias, Ceuta y Melilla siguen sin ficha (el órgano existe). `sw.js` a `v9`. `npm test` 63/63, `npm run enlaces` 28/28; verificado a 375 px. [Devlog](devlog/2026-12-19-juntas-que-faltaban.md).
+
 ## Siguiente ejecución
-**Fase 6, una mejora por ejecución.** Idea para la siguiente: buscar el trámite de las 6 comunidades sin enlace (Canarias, Castilla-La Mancha, Ceuta, La Rioja, Melilla, País Vasco) y comprobarlo con `npm run enlaces`. Antes de tocar reglas o Juntas, lanzar el comprobador:
+**Fase 6, una mejora por ejecución.** Idea para la siguiente: verificar los tramos de Alvia y Media Distancia (PDF de condiciones generales de Renfe). Si no se puede, elegir otra mejora según la investigación. Canarias, Ceuta y Melilla solo se podrán completar si publican una ficha de trámite. Antes de tocar reglas o Juntas, lanzar el comprobador:
 `PLAYWRIGHT_CORE="$LOCALAPPDATA/npm-cache/_npx/9833c18b2d85bc59/node_modules/playwright-core" npm run enlaces` (en Bash). Para verificar Alvia/MD hace falta el PDF de condiciones de Renfe o una respuesta real de Renfe. Sin verificar: canal en línea del Ministerio para viajeros (no encontrado).
 - Scripts de verificación: en el scratchpad, con `playwright-core` de la caché de npx (`%LOCALAPPDATA%/npm-cache/_npx/9833c18b2d85bc59`) y `chromium.launch({ channel: 'chrome' })`. Servidor local: `.claude/launch.json` (puerto 8123).
 - Si se añade un archivo que use la app, meterlo en `ARCHIVOS` de `sw.js` y subir `VERSION`.
