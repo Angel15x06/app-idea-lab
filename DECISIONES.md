@@ -327,3 +327,4 @@
 - **Mis reclamaciones en filas plegables:** trayecto, estado y días que quedan (o «Siguiente paso: Junta»), e importe. Las denegadas ya no muestran el botón del operador y abren el siguiente paso directamente.
 - **Barlow Condensed autoalojada** (solo el subconjunto latino, unos 30 KB) para que las cifras funcionen sin conexión. Licencias en `fuentes/LICENCIAS.md`.
 - **Revisión final de Impeccable:** primero «fix» (7 arreglos) y, tras aplicarlos, «ship». Pendiente, no material: diseño a dos columnas en escritorio. `sw.js` a `v10`.
+- **Diseño aprobado por Ángel (2026-12-19):** vio la app publicada y los 4 bocetos y se queda con «Reloj de andén». Las mejoras siguientes respetan `DESIGN.md`; no se cambia de estilo sin que él lo pida.
