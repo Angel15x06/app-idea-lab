@@ -1,11 +1,11 @@
 ---
 version: 1
-slug: "index-html"
-primary_target: "index.html"
+slug: "calcular-html"
+primary_target: "calcular.html"
 related_targets: ["app.js","estilos.css"]
 ---
 
-# Calculadora y Mis reclamaciones (index.html)
+# Calculadora y Mis reclamaciones (calcular.html)
 
 Modo: Operate. Viajero de tren en el móvil, de día, en el andén o al llegar a casa; quiere la cifra en menos de un minuto y saber qué hacer después.
 

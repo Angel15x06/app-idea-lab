@@ -3,7 +3,7 @@
 import { readFile } from 'node:fs/promises';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
-export const ARCHIVOS = ['reglas.json', 'src/juntas.js', 'src/texto.js', 'app.js', 'index.html'];
+export const ARCHIVOS = ['reglas.json', 'src/juntas.js', 'src/texto.js', 'app.js', 'index.html', 'calcular.html'];
 
 // Devuelve las URLs https distintas del texto, en orden de aparición.
 export function extraerEnlaces(texto) {

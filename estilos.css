@@ -71,9 +71,10 @@ a:hover { text-decoration-thickness: 2.5px; }
   background: var(--tinta);
   color: white;
 }
-.barra h1 { margin: 0; white-space: nowrap; font-size: clamp(0.95rem, 4vw, 1.05rem); font-weight: 800; letter-spacing: -0.01em; line-height: 1.2; }
+.marca { margin: 0; white-space: nowrap; font-size: clamp(0.95rem, 4vw, 1.05rem); font-weight: 800; letter-spacing: -0.01em; line-height: 1.2; }
 .barra a { color: #c9ced4; font-size: 0.85rem; font-weight: 600; text-decoration: none; white-space: nowrap; padding: 0.5rem 0; }
 .barra a:hover { color: white; }
+.barra .marca a { color: inherit; font: inherit; }
 .contador { display: inline-block; min-width: 1.5rem; margin-left: 0.3rem; padding: 0.05rem 0.4rem; border-radius: 99px; background: #2c3035; color: white; font-weight: 800; text-align: center; }
 
 .hoja { max-width: 36rem; margin: 0 auto; padding: 1rem 1.25rem 3rem; }
@@ -307,6 +308,79 @@ pre {
 .copia-seguridad { margin-top: 1rem; }
 .aviso-copia { margin: 1rem 0 0; padding: 0.75rem 1rem; border-radius: 8px; background: var(--aviso-fondo); color: var(--aviso); font-size: 0.95rem; }
 .aviso-copia + .copia-seguridad { margin-top: 0.5rem; }
+
+/* Portada (index.html): la misma esfera, en grande y movible */
+.inicio .barra, .inicio .pie { padding-inline: max(1.25rem, (100% - 64rem) / 2); }
+.portada, .bloque { max-width: 66.5rem; margin: 0 auto; padding: 1.5rem 1.25rem; }
+.portada { display: grid; gap: 1rem; }
+.portada h1 { margin: 0; font-size: clamp(1.75rem, 8vw, 3.25rem); font-weight: 800; line-height: 1.08; letter-spacing: -0.025em; text-wrap: balance; }
+.portada-texto p { margin: 0.5rem 0 0; color: var(--tinta-suave); }
+.portada .reloj { width: min(17rem, 72vw); }
+.portada-reloj { display: grid; }
+.portada-reloj label { margin-top: 0.75rem; text-align: center; }
+
+input[type="range"] { appearance: none; width: 100%; height: 3rem; margin: 0; background: none; cursor: pointer; }
+input[type="range"]::-webkit-slider-runnable-track { height: 0.5rem; border-radius: 99px; background: linear-gradient(90deg, var(--arco) calc(var(--r, 0.6667) * 100%), var(--linea) 0); }
+input[type="range"]::-moz-range-track { height: 0.5rem; border-radius: 99px; background: linear-gradient(90deg, var(--arco) calc(var(--r, 0.6667) * 100%), var(--linea) 0); }
+input[type="range"]::-webkit-slider-thumb { appearance: none; width: 2rem; height: 2rem; margin-top: -0.75rem; border-radius: 50%; background: var(--arco); border: 4px solid var(--superficie); outline: 1.5px solid var(--tinta); }
+input[type="range"]::-moz-range-thumb { box-sizing: border-box; width: 2rem; height: 2rem; border-radius: 50%; background: var(--arco); border: 4px solid var(--superficie); outline: 1.5px solid var(--tinta); }
+
+.ejemplo { margin: 0; font-size: 0.95rem; color: var(--tinta-suave); }
+.te-deben { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 1rem; margin: 0 0 0.75rem; font-weight: 700; }
+.te-deben strong { font: 700 clamp(3.5rem, 19vw, 5rem)/0.95 var(--cifras); color: var(--dinero); letter-spacing: -0.01em; white-space: nowrap; }
+.te-deben .nada { color: var(--tinta-suave); }
+
+.bloque::before { content: ""; display: block; border-top: 1.5px solid var(--tinta); margin-bottom: 1.5rem; }
+.bloque h2 { margin: 0; font-size: clamp(1.4rem, 6vw, 2rem); line-height: 1.15; letter-spacing: -0.015em; text-wrap: balance; }
+.bloque > p { margin: 0.5rem 0; max-width: 60ch; }
+
+/* Tramos de cada tren sobre la misma escala de 0 a 120 min; la línea es el retraso de la portada */
+.escala { display: flex; justify-content: space-between; font-size: 0.8rem; font-weight: 700; color: var(--tinta-suave); }
+.tramos { margin-top: 1rem; }
+.tramos ul { list-style: none; margin: 0; padding: 0; }
+.tramos li { padding: 0.5rem 0; }
+.tramos li p { margin: 0 0 0.25rem; font-weight: 700; }
+.tramos small { font-weight: 400; color: var(--tinta-suave); }
+.pista { position: relative; height: 2rem; border-radius: 4px; background: var(--superficie); box-shadow: inset 0 0 0 1px var(--linea); }
+.pista::after { content: ""; position: absolute; inset-block: -0.2rem; left: calc(var(--r, 0.6667) * 100% - 1.5px); width: 3px; border-radius: 2px; background: var(--arco); }
+.tramo { position: absolute; inset-block: 0; display: grid; place-items: center start; padding-left: 0.4rem; font-size: 0.85rem; font-weight: 800; white-space: nowrap; overflow: hidden; border-left: 2px solid var(--superficie); }
+/* El verde depende del porcentaje, no del orden: así se comparan los trenes entre sí */
+.paga-25 { background: color-mix(in srgb, var(--banda-0) 55%, white); }
+.paga-50 { background: var(--banda-0); }
+.paga-100 { background: var(--banda-1); }
+.solo-lector { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.pasos { margin: 1rem 0 0; padding: 0; list-style: none; }
+.pasos li { padding: 0.9rem 0; border-top: 1px solid var(--linea); }
+.pasos h3 { margin: 0; font-size: 1.15rem; line-height: 1.3; }
+.pasos p { margin: 0.2rem 0 0; color: var(--tinta-suave); max-width: 55ch; }
+.dudas { margin: 1rem 0 1.5rem; }
+.dudas div { padding: 0.9rem 0; border-top: 1px solid var(--linea); }
+.dudas dt { font-weight: 700; }
+.dudas dd { margin: 0.2rem 0 0; color: var(--tinta-suave); max-width: 60ch; }
+@media (max-width: 22rem) { .marca { white-space: normal; } .tramo { padding-left: 0.15rem; font-size: 0.72rem; } }
+.pie { padding-block: 1.25rem; background: var(--tinta); color: #c9ced4; font-size: 0.85rem; }
+
+@media (min-width: 56rem) {
+  .portada { grid-template: "texto reloj" auto "cifra reloj" 1fr / 1fr 30rem; gap: 1.5rem 4rem; padding-block: 3rem; }
+  .portada-texto { grid-area: texto; align-self: end; }
+  .portada-cifra { grid-area: cifra; }
+  .portada-reloj { grid-area: reloj; }
+  .portada .reloj { width: 27rem; }
+  .portada .centro b { font-size: 5.25rem; }
+  .portada .centro span { font-size: 1.1rem; }
+  .te-deben strong { font-size: 7rem; }
+  .bloque { padding-block: 2rem 3rem; }
+  .bloque .boton-principal { width: auto; }
+  .tramos { display: grid; grid-template-columns: 17rem 1fr; }
+  .tramos .escala { grid-column: 2; }
+  .tramos ul { grid-column: 1 / -1; }
+  .tramos li { display: grid; grid-template-columns: 17rem 1fr; align-items: center; }
+  .tramos li p { margin: 0; padding-right: 1rem; line-height: 1.25; }
+  .tramos small { display: block; }
+  .pasos li, .dudas div { display: grid; grid-template-columns: 1fr 1.4fr; gap: 2rem; align-items: baseline; }
+  .pasos p, .dudas dd { margin: 0; }
+}
 
 @media (min-width: 40rem) {
   .hoja { padding: 1.75rem 1.25rem 4rem; }

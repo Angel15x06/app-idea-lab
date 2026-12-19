@@ -1,7 +1,7 @@
 # Estado
 
-**Fase actual:** 6. Mejora continua (Fase 5 terminada el 2026-12-06: app publicada; mejoras 1 a 11 hechas). **Idea elegida: «¿Cuánto me debe el tren?»**, para calcular y seguir indemnizaciones por retrasos de tren (ver DECISIONES.md, 2026-12-05). Especificación en [SPEC.md](SPEC.md) y tareas en [PLAN.md](PLAN.md).
-**Última ejecución:** 2026-12-19 (mejoras 10 y 11)
+**Fase actual:** 6. Mejora continua (Fase 5 terminada el 2026-12-06: app publicada; mejoras 1 a 12 hechas). **Idea elegida: «¿Cuánto me debe el tren?»**, para calcular y seguir indemnizaciones por retrasos de tren (ver DECISIONES.md, 2026-12-05). Especificación en [SPEC.md](SPEC.md) y tareas en [PLAN.md](PLAN.md).
+**Última ejecución:** 2026-12-19 (mejoras 10 a 12)
 
 ## Hecho
 - Estructura del repositorio: README, ESTADO, DECISIONES, investigacion/, devlog/, resumenes/.
@@ -60,6 +60,8 @@
 - **Fase 6, mejora 10 hecha (2026-12-19):** trámite de la Junta en Castilla-La Mancha (Colegio Arbitral de Transporte, dentro de Consumo), La Rioja y País Vasco (campo `territorios`: Álava, Bizkaia y Gipuzkoa). Ya son 16 de 19 comunidades. Canarias, Ceuta y Melilla siguen sin ficha (el órgano existe). `sw.js` a `v9`. `npm test` 63/63, `npm run enlaces` 28/28; verificado a 375 px. [Devlog](devlog/2026-12-19-juntas-que-faltaban.md).
 
 - **Fase 6, mejora 11 hecha (2026-12-19, a petición de Ángel):** rediseño «Reloj de andén» con Impeccable. El retraso se dibuja como un arco sobre una esfera, con los tramos del operador como bandas (`src/esfera.js`, en vivo mientras escribes). El resultado muestra cifra, plazo y acción en una vista; Mis reclamaciones va en filas plegables. 4 bocetos en `devlog/bocetos/`; Ángel delegó la elección. Revisión final: «ship». `DESIGN.md` nuevo. `sw.js` a `v10`. `npm test` 68/68. [Devlog](devlog/2026-12-19-reloj-de-anden.md).
+
+- **Fase 6, mejora 12 hecha (2026-12-19, a petición de Ángel):** portada en `index.html` + `inicio.js` (esfera con control deslizante y tramos de cada tren, sacados de `reglas.json`). La calculadora pasa a `calcular.html`, que es la que abre la app instalada. `sw.js` a `v11`. `npm test` 70/70; probada a 320, 390, 820 y 1440 px y sin conexión. [Devlog](devlog/2026-12-19-portada.md).
 
 ## Siguiente ejecución
 **Fase 6, una mejora por ejecución.** Antes de tocar la interfaz, leer `DESIGN.md` (sistema visual «Reloj de andén»). Pendiente de diseño, no grave: versión de escritorio a dos columnas. Idea para la siguiente: verificar los tramos de Alvia y Media Distancia (PDF de condiciones generales de Renfe). Si no se puede, elegir otra mejora según la investigación. Canarias, Ceuta y Melilla solo se podrán completar si publican una ficha de trámite. Antes de tocar reglas o Juntas, lanzar el comprobador:

@@ -1,12 +1,14 @@
 // Service worker: precachea la app para que funcione sin conexión.
 // Sube VERSION cuando cambie la lista de ARCHIVOS; así se borra la caché vieja.
-const VERSION = 'v10';
+const VERSION = 'v11';
 const CACHE = `cmdt-${VERSION}`;
 const ARCHIVOS = [
   './',
   'index.html',
+  'calcular.html',
   'estilos.css',
   'app.js',
+  'inicio.js',
   'reglas.json',
   'manifest.webmanifest',
   'src/calculo.js',

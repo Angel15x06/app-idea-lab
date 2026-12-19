@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>¿Cuánto me debe el tren?</title>
-  <meta name="description" content="Calcula cuánto te deben por un retraso de tren en España, hasta cuándo puedes reclamar y con qué texto.">
+  <title>¿Cuánto me debe el tren? Indemnización por retraso en AVE, Iryo y Ouigo</title>
+  <meta name="description" content="Tu tren llegó tarde: mira cuánto te deben, hasta cuándo puedes reclamar y copia la carta. Gratis y sin cuenta.">
   <meta name="theme-color" content="#131517">
   <link rel="icon" href="icons/icono.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="icons/icono-192.png">
@@ -12,87 +12,69 @@
   <link rel="preload" href="fuentes/atkinson-hyperlegible-next-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fuentes/barlow-condensed-700-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="estilos.css">
-  <script type="module" src="app.js"></script>
+  <script type="module" src="inicio.js"></script>
 </head>
-<body>
+<body class="inicio">
   <header class="barra">
-    <h1>¿Cuánto me debe el tren?</h1>
-    <a href="#mis" id="ir-mis">Mis reclamaciones</a>
+    <p class="marca">¿Cuánto me debe el tren?</p>
+    <a href="calcular.html#mis" id="ir-mis">Mis reclamaciones</a>
   </header>
-  <main class="hoja">
-    <p class="intro">Retrasos de larga y media distancia en España: cuánto te deben y hasta cuándo reclamar.</p>
 
-    <form id="formulario" novalidate>
-      <div class="fila tres">
-        <div class="campo">
-          <label for="operador">Operador</label>
-          <select id="operador" name="operador" required></select>
-        </div>
-        <div class="campo">
-          <label for="producto">Tren</label>
-          <select id="producto" name="producto" required></select>
-        </div>
-        <div class="campo">
-          <label for="fecha">Fecha del viaje</label>
-          <input id="fecha" name="fecha" type="date" required aria-describedby="error-fecha">
-          <p class="error" id="error-fecha" hidden></p>
-        </div>
+  <main>
+    <section class="portada">
+      <div class="portada-texto">
+        <h1>Tu tren llegó tarde. Mira cuánto te deben.</h1>
+        <p>Larga y media distancia en España. Gratis y sin cuenta.</p>
       </div>
 
-      <div class="fila">
-        <div class="campo">
-          <label for="precio">Precio del billete (€)</label>
-          <input id="precio" name="precio" type="text" inputmode="decimal" autocomplete="off" placeholder="45,90" required aria-describedby="ayuda-precio error-precio">
-          <p class="ayuda" id="ayuda-precio">Solo el trayecto que llegó tarde.</p>
-          <p class="error" id="error-precio" hidden></p>
-        </div>
-        <div class="campo">
-          <label for="numeroTren">Nº de tren <span class="opcional">(opcional)</span></label>
-          <input id="numeroTren" name="numeroTren" type="text" inputmode="numeric" autocomplete="off" placeholder="03063">
-        </div>
-      </div>
-
-      <label class="casilla">
-        <input type="checkbox" id="causaAdif" name="causaAdif">
-        <span>El operador dice que el retraso fue por limitaciones de velocidad o incidencias de Adif</span>
-      </label>
-
-      <div class="fila horas">
-        <div class="campo">
-          <label for="prevista">Llegada prevista</label>
-          <input id="prevista" name="prevista" type="time" required aria-describedby="error-horas">
-        </div>
-        <div class="campo real">
-          <label for="real">Llegada real</label>
-          <input id="real" name="real" type="time" required aria-describedby="error-horas">
-        </div>
-      </div>
-      <p class="error" id="error-horas" hidden></p>
-      <figure class="esfera" id="esfera">
+      <div class="portada-reloj">
         <div class="reloj"><div id="esfera-svg"></div>
-          <p class="centro" aria-hidden="true"><b id="esfera-min">—</b><span id="esfera-sub">escribe las horas</span></p>
+          <p class="centro" aria-hidden="true"><b id="min">80 min</b><span>de retraso</span></p>
         </div>
-        <figcaption><span id="esfera-regla"></span><ul id="esfera-leyenda" class="leyenda"></ul></figcaption>
-      </figure>
+        <label for="retraso">Mueve el retraso</label>
+        <input type="range" id="retraso" min="0" max="120" step="5" value="80" aria-valuetext="80 minutos: te deben 30,00 €">
+      </div>
 
-      <button type="submit" class="boton-principal">Calcular</button>
-    </form>
-
-    <section id="resultado" class="resultado" aria-live="polite" hidden></section>
-
-    <section id="mis" class="mis" aria-labelledby="mis-titulo">
-      <h2 id="mis-titulo">Mis reclamaciones</h2>
-      <p class="ayuda orden">Ordenadas por plazo: lo que vence antes, arriba.</p>
-      <p id="vacia" class="ayuda">Aún no has guardado ninguna. Se guardan solo en este navegador.</p>
-      <ul id="lista" class="lista"></ul>
-      <p class="estado-copia" id="estado-lista" role="status"></p>
-      <p class="aviso-copia" id="aviso-copia" hidden></p>
-      <div class="acciones copia-seguridad">
-        <button type="button" class="boton secundario" id="exportar">Descargar copia (JSON)</button>
-        <button type="button" class="boton secundario" id="importar">Importar copia</button>
-        <input type="file" id="archivo" accept="application/json,.json" hidden>
+      <div class="portada-cifra">
+        <p class="ejemplo">Ejemplo estimado: un AVE de 60 €</p>
+        <p class="te-deben"><span id="frase">Te deben</span> <strong id="euros">30,00 €</strong></p>
+        <a class="boton-principal" href="calcular.html">Calcular mi retraso</a>
       </div>
     </section>
+
+    <section class="bloque">
+      <h2>Desde cuándo paga cada tren</h2>
+      <p>Cada operador promete compensarte con una parte del billete según los minutos. La línea roja es el retraso que has puesto arriba.</p>
+      <div class="tramos" id="tramos">
+        <div class="escala" aria-hidden="true"><span>0′</span><span>30′</span><span>60′</span><span>90′</span><span>120′</span></div>
+        <ul id="trenes"></ul>
+      </div>
+      <p class="ayuda">Además, la ley europea fija un mínimo del 25 % desde 60 minutos y del 50 % desde 120. La calculadora compara todas las reglas y te dice cuál te conviene.</p>
+      <p class="ayuda">«Sin confirmar»: la página de Renfe no nombra ese tren y usamos la regla que creemos que le toca.</p>
+    </section>
+
+    <section class="bloque">
+      <h2>Del andén al dinero</h2>
+      <ol class="pasos">
+        <li><h3>Pones las dos horas y el precio</h3><p>Sale lo que te deben y la fecha límite para pedirlo.</p></li>
+        <li><h3>Copias la carta y reclamas</h3><p>El texto ya cita la norma. El botón te lleva a la web oficial del operador.</p></li>
+        <li><h3>Guardas la reclamación</h3><p>Ves cuántos días quedan y en qué punto está cada una.</p></li>
+        <li><h3>¿Te dicen que no? Hay siguiente paso</h3><p>Tienes listo el escrito para la Junta Arbitral del Transporte. Es gratuita y no necesitas abogado.</p></li>
+      </ol>
+    </section>
+
+    <section class="bloque">
+      <h2>Antes de que preguntes</h2>
+      <dl class="dudas">
+        <div><dt>¿Qué hacéis con mis datos?</dt><dd>Nada: se quedan en tu navegador y no se envían a ningún sitio.</dd></div>
+        <div><dt>¿Vale para Cercanías?</dt><dd>No. Solo larga y media distancia.</dd></div>
+        <div><dt>¿La cifra es segura?</dt><dd>Es una estimación hecha con las reglas publicadas, y cada una enlaza a su fuente. No es asesoramiento legal.</dd></div>
+        <div><dt>¿Funciona sin conexión?</dt><dd>Sí, después de abrirla una vez.</dd></div>
+      </dl>
+      <a class="boton-principal" href="calcular.html">Calcular mi retraso</a>
+    </section>
   </main>
+
+  <footer class="pie">Proyecto independiente, sin relación con Renfe, Iryo ni Ouigo.</footer>
 </body>
 </html>

@@ -9,7 +9,7 @@ Si tu tren de larga o media distancia llegó tarde en España, esta web te dice 
   <img src="capturas/3-mis-reclamaciones.png" alt="Mis reclamaciones: tres reclamaciones en filas (denegada con siguiente paso, enviada y pendiente con 81 días de plazo)" width="260">
 </p>
 
-[Ver el formulario](capturas/1-formulario.png). El ejemplo es un AVE de 60 € con 75 minutos de retraso: 30 € por la regla de Renfe, frente a 15 € del mínimo europeo. La esfera dibuja el retraso sobre los tramos del operador para que se vea por qué te toca ese porcentaje.
+[Ver la portada](capturas/0-inicio.png) · [Ver el formulario](capturas/1-formulario.png). El ejemplo es un AVE de 60 € con 75 minutos de retraso: 30 € por la regla de Renfe, frente a 15 € del mínimo europeo. La esfera dibuja el retraso sobre los tramos del operador para que se vea por qué te toca ese porcentaje.
 
 ### Para quién
 Viajeros de AVE, Avlo, Alvia, Intercity, Euromed, Avant, Media Distancia, Iryo y Ouigo. No cubre Cercanías/Rodalies. Detalle en [SPEC.md](SPEC.md).
@@ -47,7 +47,9 @@ npm run enlaces
 
 | Archivo | Qué hace |
 |---|---|
-| [index.html](index.html), [estilos.css](estilos.css), [app.js](app.js) | Interfaz |
+| [index.html](index.html), [inicio.js](inicio.js) | Portada: ejemplo movible y tramos de cada tren |
+| [calcular.html](calcular.html), [app.js](app.js) | Calculadora y Mis reclamaciones |
+| [estilos.css](estilos.css) | Estilos de las dos páginas |
 | [src/calculo.js](src/calculo.js) | Minutos de retraso, precio y cálculo por regla (en céntimos) |
 | [src/plazos.js](src/plazos.js) | Fecha límite y días restantes |
 | [src/texto.js](src/texto.js) | Texto de reclamación |
@@ -98,6 +100,7 @@ Proyecto de varias semanas, hecho en público: encontrar con investigación de m
 - 2026-12-17 — [23 enlaces oficiales, un script y tres falsos muertos](devlog/2026-12-17-comprobar-enlaces.md)
 - 2026-12-19 — [De 13 a 16 comunidades: las Juntas que faltaban](devlog/2026-12-19-juntas-que-faltaban.md)
 - 2026-12-19 — [El retraso, dibujado: rediseño «Reloj de andén»](devlog/2026-12-19-reloj-de-anden.md)
+- 2026-12-19 — [Una portada que ya es la app](devlog/2026-12-19-portada.md)
 - 2026-12-06 — [Iryo, por fin verificada (y por qué Alvia todavía no)](devlog/2026-12-06-reverificacion-reglas.md)
 - 2026-12-06 — [Tus reclamaciones, en un archivo: exportar e importar](devlog/2026-12-06-copia-seguridad.md)
 - 2026-12-06 — [Cuando dicen que no: la vía siguiente, dentro de la app](devlog/2026-12-06-siguiente-paso.md)

@@ -328,3 +328,10 @@
 - **Barlow Condensed autoalojada** (solo el subconjunto latino, unos 30 KB) para que las cifras funcionen sin conexión. Licencias en `fuentes/LICENCIAS.md`.
 - **Revisión final de Impeccable:** primero «fix» (7 arreglos) y, tras aplicarlos, «ship». Pendiente, no material: diseño a dos columnas en escritorio. `sw.js` a `v10`.
 - **Diseño aprobado por Ángel (2026-12-19):** vio la app publicada y los 4 bocetos y se queda con «Reloj de andén». Las mejoras siguientes respetan `DESIGN.md`; no se cambia de estilo sin que él lo pida.
+
+## 2026-12-19 — Fase 6, mejora 12: página de inicio
+- **Petición de Ángel:** añadir una página de inicio.
+- **Dos páginas, no un bloque más encima del formulario.** `index.html` es la portada y `calcular.html`, la calculadora. Así el enlace público explica qué es esto y la herramienta sigue limpia.
+- **La app instalada abre `calcular.html`** (`start_url`), para no añadir un paso a quien ya la usa. El `id` del manifest se fija en `/app-idea-lab/`, el valor que tenía por defecto: sin él, el navegador la trataría como otra app.
+- **La portada demuestra en vez de prometer:** el ejemplo usa la misma esfera y las mismas reglas que la calculadora. Sin testimonios ni cifras de uso, porque no las hay.
+- **Alvia y Media Distancia salen como «sin confirmar»**, igual que en la calculadora.

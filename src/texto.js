@@ -1,7 +1,7 @@
 // Texto de reclamación listo para copiar (sin DOM).
 import { retrasoMinutos } from './calculo.js';
 
-const euros = (n) => `${n.toFixed(2).replace('.', ',')} €`;
+export const euros = (n) => `${n.toFixed(2).replace('.', ',')} €`;
 const fechaES = (iso) => iso.split('-').reverse().join('-');
 
 const nombreNorma = (regla) =>

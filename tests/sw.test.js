@@ -23,3 +23,17 @@ test('los iconos del manifest están precacheados', () => {
   const manifest = JSON.parse(readFileSync(new URL('manifest.webmanifest', raiz), 'utf8'));
   for (const i of manifest.icons) assert.ok(archivos.includes(i.src), `${i.src} no está en ARCHIVOS`);
 });
+
+test('las dos páginas y sus scripts están precacheados', () => {
+  for (const pagina of ['index.html', 'calcular.html']) {
+    assert.ok(archivos.includes(pagina), `${pagina} no está en ARCHIVOS`);
+    const html = readFileSync(new URL(pagina, raiz), 'utf8');
+    for (const [, script] of html.matchAll(/<script[^>]+src="([^"]+)"/g)) assert.ok(archivos.includes(script), `${script} no está en ARCHIVOS`);
+  }
+});
+
+test('la app instalada abre la calculadora y conserva su identidad', () => {
+  const manifest = JSON.parse(readFileSync(new URL('manifest.webmanifest', raiz), 'utf8'));
+  assert.equal(manifest.start_url, 'calcular.html');
+  assert.equal(manifest.id, '/app-idea-lab/'); // sin id, cambiar start_url la convertiría en otra app
+});

@@ -225,6 +225,8 @@ Esmalte frío y tinta, con tres colores semánticos que nunca cambian de signifi
 
 Una columna centrada de 36rem como máximo con 1.25rem de margen lateral; la barra superior alinea su contenido con esa misma columna. El formulario es una rejilla con 1rem de separación; las filas de dos campos van a 1fr 1fr con 0.75rem, y la fila de operador, tren y fecha a 0.85fr 0.85fr 1.55fr con 0.5rem, que por debajo de 22rem baja la fecha a su propia línea. La esfera ocupa min(15rem, 68vw) centrada. Las secciones de resultado y Mis reclamaciones se abren con un filete de tinta de 1,5 px y 2–2.5rem de aire; dentro, las reglas y fichas se separan con filetes de línea de 1 px. Desde 40rem solo crece el relleno superior e inferior de la hoja; el diseño no cambia de columna en escritorio.
 
+La portada (`index.html`) es la excepción: usa hasta 64rem. En móvil va en una columna (titular, esfera, control, cifra y acción) y desde 56rem la esfera crece a 27rem a la derecha. Sus secciones se abren con el mismo filete de tinta; pasos y dudas son filas con filete, nunca tarjetas.
+
 ## Elevation & Depth
 
 Sistema plano sin sombras. La profundidad se expresa con contraste de fondo (blanco sobre esmalte), bordes de 1,5 px y filetes. La única capa que se distingue es la regla destacada: blanca con borde de tinta.
@@ -265,10 +267,16 @@ Negra de tinta, al menos 3.5rem de alto, con el nombre en blanco (800) a la izqu
 - **Casilla:** 1.35rem con acento de tinta.
 
 ### Navigation
-La única navegación es la barra superior y el ancla a Mis reclamaciones; los enlaces del cuerpo van en tinta con subrayado de 1,5px que engorda a 2,5px al pasar.
+La navegación es la barra superior: el nombre lleva a la portada y, a la derecha, el enlace a Mis reclamaciones; los enlaces del cuerpo van en tinta con subrayado de 1,5px que engorda a 2,5px al pasar.
 
 ### Esfera del retraso (signatura)
 Esfera blanca de 2 h con 12 marcas de bastón de tinta, bandas de tramo de 14px en los verdes de banda, los minutos de cada borde de tramo escritos en gris (800, 11px) y el arco bermellón de 9px con su punta redonda. En el centro, los minutos en cifra de esfera y «de retraso» en gris. Debajo, el nombre de la regla en negrita y la leyenda con muestras de 0.75rem. Movimiento firma: el arco se dibuja de 0 al retraso en 800ms cubic-bezier(0.16, 1, 0.3, 1), una vez al calcular, y la punta aparece a los 650ms; con reducción de movimiento, sin animación.
+
+### Control del retraso (portada)
+Control deslizante de 0 a 120 minutos con carril de 0.5rem, recorrido en bermellón y tirador de 2rem bermellón con borde blanco y contorno de tinta. Es bermellón porque representa el retraso, no porque sea una acción.
+
+### Tramos de cada tren (portada)
+Una barra de 2rem por tren, todas en la misma escala de 0 a 120 minutos. El verde depende del porcentaje (25, 50 o 100 %), no del orden, para poder comparar trenes. Cada tramo lleva su porcentaje escrito, y una línea bermellón marca el retraso elegido en el control.
 
 ### Fichas de Mis reclamaciones
 Lista sin caja con filetes de línea. Cada ficha es un desplegable: título en 1rem negrita, línea de estado en 0.85rem gris con los días restantes en bermellón para texto, importe en cifra a 1.6rem a la derecha y chevrón que gira 180° en 160ms. La ficha vencida se encierra en borde rojo de 1,5px sobre fondo de peligro, radio 10px, y su paso siguiente va en rojo.
