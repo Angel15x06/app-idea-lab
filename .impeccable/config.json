@@ -11,6 +11,12 @@
         ],
         "createdAt": "2026-12-06T00:52:55.532Z",
         "reason": "Claude (ejecución automática): fondo de papel de billete elegido a propósito; ver PRODUCT.md y DECISIONES.md 2026-12-06"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "hyperlegible next\",system-ui,sans-serif",
+        "createdAt": "2026-12-19T15:05:34.349Z",
+        "reason": "Claude: falso positivo; es Atkinson Hyperlegible Next, declarada en DESIGN.md, y el detector corta mal el nombre en la forma abreviada de font"
       }
     ]
   }
