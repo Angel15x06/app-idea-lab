@@ -3,6 +3,7 @@ import { retrasoMinutos, leerPrecio, calcular } from './src/calculo.js';
 import { fechaLimite, diasRestantes } from './src/plazos.js';
 import { textoReclamacion, textoSiguientePaso } from './src/texto.js';
 import { JUNTAS as SEDES } from './src/juntas.js';
+import { esferaSVG, leyenda } from './src/esfera.js';
 import { cargar, guardar, crear, cambiarEstado, borrar, exportar, importar, ESTADOS, CLAVE_COPIA, cargarCopiados, sinCopia } from './src/almacen.js';
 
 const $ = (id) => document.getElementById(id);
@@ -91,20 +92,19 @@ function filaRegla(r, i, viaje, hoy) {
   const cobra = r.importe > 0;
   return `
   <article class="regla${r.mejor ? ' mejor' : ''}${cobra ? '' : ' sin-importe'}">
-    ${r.mejor ? '<p class="sello">La que te conviene</p>' : ''}
     <div class="regla-cabeza">
-      <h3>${esc(nombreRegla(r.regla))}</h3>
+      <h3>${esc(nombreRegla(r.regla))}${r.mejor ? ' <span class="etiqueta">La que te conviene</span>' : ''}</h3>
       <p class="importe"><span>${importeTexto(r)}</span><small>${r.porcentaje} % del billete</small></p>
     </div>
     ${lista.length ? `<ul class="avisos">${lista.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}
     ${cobra ? `
-    <p class="plazo">${plazo}</p>
+    ${r.mejor ? '' : `<p class="plazo">${plazo}</p>
     <div class="acciones">
       <a class="boton" href="${esc(r.regla.canal.url)}" target="_blank" rel="noopener">${esc(r.regla.canal.nombre)}</a>
       <button type="button" class="boton secundario" data-copiar="${i}">Copiar texto de reclamación</button>
       <button type="button" class="boton secundario" data-guardar="${i}">Guardar reclamación</button>
-    </div>
-    <details><summary>Ver el texto</summary><pre>${esc(textoReclamacion(viaje, r))}</pre></details>` : ''}
+    </div>`}
+    <details data-texto="${i}"><summary>Ver el texto</summary><pre>${esc(textoReclamacion(viaje, r))}</pre></details>` : ''}
     <p class="fuente">Fuente: <a href="${esc(r.regla.fuente.url)}" target="_blank" rel="noopener">${esc(new URL(r.regla.fuente.url).hostname)}</a>, revisada el ${fechaES(r.regla.fuente.fecha)}</p>
   </article>`;
 }
@@ -115,12 +115,22 @@ function pintar(viaje, retrasoMin) {
   ultimo = { viaje, resultados };
   const mejor = resultados.find((r) => r.mejor);
   const titular = mejor
-    ? `Te corresponden <strong>${importeTexto(mejor)}</strong>`
+    ? `<span>Te deben (estimado)</span> <strong>${importeTexto(mejor)}</strong>`
     : 'Con este retraso, ninguna regla en vigor te da indemnización';
   const hoy = hoyISO();
   const vencida = mejor && diasRestantes(fechaLimite(viaje.fecha, mejor.regla.plazo), hoy) < 0;
+  const im = resultados.indexOf(mejor);
+  const limite = mejor && fechaLimite(viaje.fecha, mejor.regla.plazo);
+  const quedan = mejor && diasRestantes(limite, hoy);
   salida.innerHTML = `
     <h2 tabindex="-1">${titular}</h2>
+    ${mejor ? `<p class="plazo-grande">${vencida ? `<span class="caducada">Plazo vencido el ${fechaES(limite)}</span>`
+      : `Reclama antes del ${fechaES(limite)} · <b>${quedan === 1 ? 'queda 1 día' : `quedan ${quedan} días`}</b>`}</p>
+    <div class="acciones principales">
+      <a class="boton" href="${esc(mejor.regla.canal.url)}" target="_blank" rel="noopener">${esc(mejor.regla.canal.nombre)}</a>
+      <button type="button" class="boton secundario" data-copiar="${im}">Copiar texto de reclamación</button>
+      <button type="button" class="boton secundario" data-guardar="${im}">Guardar reclamación</button>
+    </div>` : ''}
     <p class="resumen">${retrasoMin} minutos de retraso en un ${esc(viaje.producto)} de ${euros(viaje.precio)}.${
       mejor ? '' : ' Abajo tienes desde cuántos minutos paga cada regla.'}${
       vencida ? ' <strong class="caducada">Pero el plazo para reclamar ya ha vencido.</strong>' : ''}</p>
@@ -139,7 +149,31 @@ function pintar(viaje, retrasoMin) {
     <p class="legal">Orientativo, no es asesoramiento legal. Las reglas pueden cambiar: revisa la fuente de cada una.</p>
     <p class="estado-copia" role="status"></p>`;
   salida.hidden = false;
-  salida.querySelector('h2').focus();
+  const regla = (mejor ?? resultados.find((r) => r.regla.ambito === 'operador') ?? resultados[0]).regla;
+  pintarEsfera(retrasoMin, regla, true);
+  // El foco va al titular (lectores de pantalla), pero la vista se queda en la esfera para ver el arco y la cifra juntos.
+  salida.querySelector('h2').focus({ preventScroll: true });
+  const suave = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  $('esfera').scrollIntoView({ block: 'start', behavior: suave ? 'smooth' : 'auto' });
+}
+
+// Esfera: los tramos de la regla como bandas y el retraso como arco. «dibujar» anima el arco una vez, al calcular.
+function pintarEsfera(retrasoMin, regla, dibujar = false) {
+  $('esfera-svg').innerHTML = esferaSVG({ retrasoMin: retrasoMin ?? 0, tramos: regla.tramos });
+  $('esfera-svg').classList.toggle('dibuja', dibujar);
+  $('esfera-min').textContent = retrasoMin === null ? '—' : `${retrasoMin} min`;
+  $('esfera-sub').textContent = retrasoMin === null ? 'escribe las horas' : 'de retraso';
+  $('esfera-regla').textContent = nombreRegla(regla);
+  $('esfera-leyenda').innerHTML = leyenda(regla.tramos).map((t, i) => `<li><i class="muestra-${i}"></i>${esc(t)}</li>`).join('');
+}
+
+// Mientras escribes: la regla del operador elegido y el retraso, sin mostrar errores todavía.
+function esferaEnVivo() {
+  const regla = reglas.find((r) => r.ambito === 'operador' && r.operador === $('operador').value && r.productos.includes($('producto').value));
+  if (!regla) return;
+  let min = null;
+  try { min = retrasoMinutos($('prevista').value, $('real').value); } catch { /* horas incompletas */ }
+  pintarEsfera(min, regla);
 }
 
 async function copiar(i, boton) {
@@ -151,7 +185,7 @@ async function copiar(i, boton) {
     estado.textContent = 'Texto copiado al portapapeles.';
   } catch {
     estado.textContent = 'No se pudo copiar. Abre «Ver el texto» y cópialo a mano.';
-    boton.closest('article').querySelector('details').open = true;
+    salida.querySelector(`[data-texto="${i}"]`).open = true;
   }
 }
 
@@ -184,30 +218,37 @@ function guardarReclamacion(i, boton) {
   $('estado-lista').textContent = 'Reclamación guardada en «Mis reclamaciones».';
 }
 
+let abierta = null; // la ficha que el usuario acaba de tocar sigue abierta al repintar
+
 function itemLista(c, hoy) {
   const quedan = diasRestantes(c.limite, hoy);
-  // El plazo solo urge mientras no se haya enviado; una cobrada o denegada ya no caduca.
-  const plazo = c.estado !== 'pendiente' ? `Plazo hasta el ${fechaES(c.limite)}`
-    : quedan < 0 ? `<span class="caducada">Plazo vencido el ${fechaES(c.limite)}</span>`
-    : `Hasta el ${fechaES(c.limite)} · ${quedan === 1 ? 'queda 1 día' : `quedan ${quedan} días`}`;
+  const vencida = c.estado === 'pendiente' && quedan < 0;
+  // El plazo solo urge mientras no se haya enviado; una enviada, cobrada o denegada ya no caduca.
+  const linea = c.estado === 'denegada' ? '<span class="paso-junta">Siguiente paso: Junta</span>'
+    : c.estado !== 'pendiente' ? ''
+    : vencida ? `<span class="caducada">Plazo vencido el ${fechaES(c.limite)}</span>`
+    : `<span class="dias">${quedan === 1 ? 'Queda 1 día' : `Quedan ${quedan} días`}</span>`;
   const titulo = `${c.producto} del ${fechaES(c.fecha)}${c.numeroTren ? ` (tren ${c.numeroTren})` : ''}`;
+  const nombreEstado = c.estado[0].toUpperCase() + c.estado.slice(1);
   return `
-  <li class="guardada${c.estado === 'pendiente' && quedan < 0 ? ' vencida' : ''}">
-    <div class="regla-cabeza">
-      <h3>${esc(titulo)}</h3>
-      <p class="importe"><span>${esc(importeTexto(c))}</span><small>${esc(c.operador)}</small></p>
-    </div>
-    <p class="fuente">${esc(c.norma)}</p>
-    <p class="plazo">${plazo}</p>
-    <div class="acciones">
-      <label class="estado-campo">Estado
-        <select data-estado="${esc(c.id)}">${ESTADOS.map((e) =>
-          `<option value="${e}"${e === c.estado ? ' selected' : ''}>${e[0].toUpperCase() + e.slice(1)}</option>`).join('')}</select>
-      </label>
-      <a class="boton secundario" href="${esc(c.canal.url)}" target="_blank" rel="noopener">${esc(c.canal.nombre)}</a>
-      <button type="button" class="boton secundario" data-borrar="${esc(c.id)}">Borrar</button>
-    </div>
-    ${c.estado === 'denegada' || c.estado === 'enviada' ? siguientePaso(c) : ''}
+  <li class="guardada${vencida ? ' vencida' : ''}">
+    <details class="ficha" data-ficha="${esc(c.id)}"${c.id === abierta ? ' open' : ''}>
+      <summary>
+        <span class="ficha-texto"><b>${esc(titulo)}</b>
+          <span class="ficha-linea"><span class="estado estado-${esc(c.estado)}">${esc(nombreEstado)}</span> ${linea}</span></span>
+        <span class="ficha-importe">${esc(importeTexto(c))}<small>${esc(c.operador)}</small></span>
+      </summary>
+      ${c.estado === 'denegada' || c.estado === 'enviada' ? siguientePaso(c) : ''}
+      <p class="fuente">${esc(c.norma)}${c.estado === 'pendiente' ? ` · plazo hasta el ${fechaES(c.limite)}` : ''}</p>
+      <div class="acciones">
+        <label class="estado-campo">Estado
+          <select data-estado="${esc(c.id)}">${ESTADOS.map((e) =>
+            `<option value="${e}"${e === c.estado ? ' selected' : ''}>${e[0].toUpperCase() + e.slice(1)}</option>`).join('')}</select>
+        </label>
+        ${c.estado === 'denegada' ? '' : `<a class="boton secundario" href="${esc(c.canal.url)}" target="_blank" rel="noopener">${esc(c.canal.nombre)}</a>`}
+        <button type="button" class="boton secundario" data-borrar="${esc(c.id)}">Borrar</button>
+      </div>
+    </details>
   </li>`;
 }
 
@@ -225,7 +266,7 @@ function siguientePaso(c) {
     ? 'Si la han denegado, tienes 3 meses desde la denegación para acudir al Ministerio de Transportes (organismo nacional).'
     : 'Deben contestarte en un mes (art. 28.2). Si pasan 3 meses sin respuesta, puedes acudir al Ministerio de Transportes (art. 33).';
   return `
-    <details class="siguiente">
+    <details class="siguiente"${c.estado === 'denegada' ? ' open' : ''}>
       <summary>¿No te pagan? Siguiente paso</summary>
       <p>Lleva la reclamación a la <a href="${JUNTAS}" target="_blank" rel="noopener">Junta Arbitral del Transporte</a> de tu comunidad:
         es gratuita, no necesitas abogado y su laudo obliga como una sentencia. Hasta 15.000 € se entiende que la empresa acepta
@@ -262,6 +303,8 @@ function pintarLista() {
   $('aviso-copia').textContent = `${n === 1 ? 'Tienes 1 reclamación' : `Tienes ${n} reclamaciones`} sin copia de seguridad. `
     + 'Si pasas semanas sin abrir la app, el navegador puede borrar sus datos (pasa en iPhone). Descarga una copia y guárdala en tus archivos.';
   $('vacia').hidden = guardadas.length > 0;
+  $('ir-mis').innerHTML = guardadas.length ? `Reclamaciones<span class="contador">${guardadas.length}</span>` : 'Mis reclamaciones';
+  $('ir-mis').setAttribute('aria-label', guardadas.length ? `Mis reclamaciones (${guardadas.length})` : 'Mis reclamaciones');
   $('exportar').disabled = guardadas.length === 0;
   $('lista').innerHTML = [...guardadas]
     .sort((a, b) => a.limite.localeCompare(b.limite)) // lo que vence antes, arriba
@@ -273,6 +316,7 @@ async function iniciar() {
   pintarLista();
   $('lista').addEventListener('change', (e) => {
     const id = e.target.dataset.estado;
+    abierta = id ?? abierta;
     if (id && persistir(cambiarEstado(guardadas, id, e.target.value))) {
       pintarLista();
       $('estado-lista').textContent = 'Estado actualizado.';
@@ -333,6 +377,9 @@ async function iniciar() {
   rellenar($('operador'), operadores);
   rellenar($('producto'), productosDe(operadores[0]));
   $('operador').addEventListener('change', (e) => rellenar($('producto'), productosDe(e.target.value)));
+  for (const id of ['operador', 'producto', 'prevista', 'real']) $(id).addEventListener('input', esferaEnVivo);
+  $('operador').addEventListener('change', esferaEnVivo); // tras rellenar los productos
+  esferaEnVivo();
   $('fecha').value = hoyISO();
   $('fecha').max = hoyISO();
 

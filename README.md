@@ -5,11 +5,11 @@
 Si tu tren de larga o media distancia llegó tarde en España, esta web te dice en menos de un minuto cuánto te deben, según qué regla, hasta cuándo puedes reclamar y dónde. Te deja el texto de la reclamación listo para copiar y te recuerda el plazo.
 
 <p>
-  <img src="capturas/1-formulario.png" alt="Formulario: operador, producto, fecha, horas y precio" width="260">
-  <img src="capturas/3-mis-reclamaciones.png" alt="Mis reclamaciones: una reclamación de 30 € con 90 días de plazo" width="260">
+  <img src="capturas/2-resultado.png" alt="Resultado: la esfera dibuja 75 minutos de retraso que cruzan la banda de 60 minutos, y debajo «Te deben 30,00 €», el plazo y el botón para reclamar en renfe.com" width="260">
+  <img src="capturas/3-mis-reclamaciones.png" alt="Mis reclamaciones: tres reclamaciones en filas (denegada con siguiente paso, enviada y pendiente con 81 días de plazo)" width="260">
 </p>
 
-[Ver el resultado completo de un cálculo](capturas/2-resultado.png) (AVE de 60 € con 70 minutos de retraso: 30 € por la regla de Renfe, frente a 15 € del mínimo europeo).
+[Ver el formulario](capturas/1-formulario.png). El ejemplo es un AVE de 60 € con 75 minutos de retraso: 30 € por la regla de Renfe, frente a 15 € del mínimo europeo. La esfera dibuja el retraso sobre los tramos del operador para que se vea por qué te toca ese porcentaje.
 
 ### Para quién
 Viajeros de AVE, Avlo, Alvia, Intercity, Euromed, Avant, Media Distancia, Iryo y Ouigo. No cubre Cercanías/Rodalies. Detalle en [SPEC.md](SPEC.md).
@@ -54,6 +54,8 @@ npm run enlaces
 | [src/almacen.js](src/almacen.js) | Guardar y cargar reclamaciones |
 | [src/reglas.js](src/reglas.js) | Validación de la tabla de reglas |
 | [src/juntas.js](src/juntas.js) | Trámite en línea de la Junta Arbitral de cada comunidad |
+| [src/esfera.js](src/esfera.js) | Dibuja la esfera del retraso (SVG) con los tramos de la regla |
+| [DESIGN.md](DESIGN.md) | Sistema visual «Reloj de andén»: colores, tipografías y componentes |
 | [sw.js](sw.js), [manifest.webmanifest](manifest.webmanifest) | Modo offline e instalación |
 | [tests/](tests/) | 62 tests con `node --test` |
 | [scripts/enlaces.mjs](scripts/enlaces.mjs) | Comprueba que siguen vivos los enlaces externos (`npm run enlaces`) |
@@ -95,6 +97,7 @@ Proyecto de varias semanas, hecho en público: encontrar con investigación de m
 - 2026-12-13 — [«¿Dónde lo presento?»: 19 comunidades, 13 trámites en línea](devlog/2026-12-13-sedes-juntas.md)
 - 2026-12-17 — [23 enlaces oficiales, un script y tres falsos muertos](devlog/2026-12-17-comprobar-enlaces.md)
 - 2026-12-19 — [De 13 a 16 comunidades: las Juntas que faltaban](devlog/2026-12-19-juntas-que-faltaban.md)
+- 2026-12-19 — [El retraso, dibujado: rediseño «Reloj de andén»](devlog/2026-12-19-reloj-de-anden.md)
 - 2026-12-06 — [Iryo, por fin verificada (y por qué Alvia todavía no)](devlog/2026-12-06-reverificacion-reglas.md)
 - 2026-12-06 — [Tus reclamaciones, en un archivo: exportar e importar](devlog/2026-12-06-copia-seguridad.md)
 - 2026-12-06 — [Cuando dicen que no: la vía siguiente, dentro de la app](devlog/2026-12-06-siguiente-paso.md)

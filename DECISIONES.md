@@ -312,3 +312,18 @@
 - **Castilla-La Mancha no tiene una Junta del Transporte propia.** Lo resuelve el Colegio Arbitral de Transporte, dentro de la Junta Arbitral de Consumo (ficha 1004844). Lo digo en la nota para que nadie piense que se ha equivocado de trámite.
 - **Canarias, Ceuta y Melilla siguen sin enlace.** El órgano existe (Canarias: Decreto 77/2003; Melilla: [BOME 5980](https://bomemelilla.es/bome/BOME-B-2022-5980/articulo/627)), pero no tiene ficha de trámite. Enlazar el registro electrónico general sería una suposición mía, así que no lo hago.
 - **El test admite dominios `.eus` y `larioja.org`** (oficiales). `sw.js` a `v9`, porque cambia `src/juntas.js`.
+
+## 2026-12-19 — Fase 6, mejora 11: rediseño «Reloj de andén»
+- **Petición de Ángel:** mejorar el diseño buscando inspiración en apps parecidas y proponer bocetos para elegir. Se hizo con la skill Impeccable: investigación de apps (AirHelp, Railiable, Delay Repay, Trainline, Citymapper, Transit, SNCF Connect, DB Navigator, Apple Wallet, Monzo) y una tirada de direcciones (`seed:2d34c416fd196896`).
+- **Cuatro bocetos:** Reloj de andén (asignado por el sorteo), Hoja de reclamaciones, Pase y panel de llegadas, y el estándar del sector. Las imágenes están en `devlog/bocetos/`. Ángel no pudo ver la página de decisión y **delegó la elección** («elige el que para ti sea el mejor»).
+- **Elegido: Reloj de andén.** Es el único que explica el cálculo con un dibujo (el arco del retraso cruza las bandas de cada tramo) y no se parece a ningún competidor. Del boceto del pase se toma la experiencia, no el aspecto: la lista ordenada por plazo y que «Denegada» lleve al siguiente paso.
+- **Principios de la investigación aplicados:**
+  - La cifra manda y dice «estimado». Trainline llama así a sus cantidades; lo comprobé en su web.
+  - Un solo color de acción (la tinta negra), en vez del azul de siempre.
+  - Copiar y abrir el canal oficial, sin cuenta.
+  - Cada estado dice qué hacer.
+  - Tema claro: la escena de uso es el andén de día.
+- **Orden del formulario cambiado:** precio y casilla de Adif van antes de las horas; la esfera va justo encima de «Calcular». Al calcular, la vista se coloca en la esfera, así se ven a la vez el arco, la cifra, el plazo y el botón de reclamar (comprobado a 390×844).
+- **Mis reclamaciones en filas plegables:** trayecto, estado y días que quedan (o «Siguiente paso: Junta»), e importe. Las denegadas ya no muestran el botón del operador y abren el siguiente paso directamente.
+- **Barlow Condensed autoalojada** (solo el subconjunto latino, unos 30 KB) para que las cifras funcionen sin conexión. Licencias en `fuentes/LICENCIAS.md`.
+- **Revisión final de Impeccable:** primero «fix» (7 arreglos) y, tras aplicarlos, «ship». Pendiente, no material: diseño a dos columnas en escritorio. `sw.js` a `v10`.

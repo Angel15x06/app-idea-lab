@@ -1,0 +1,524 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-19T14:42:18.407Z",
+  "title": "Design System: ¿Cuánto me debe el tren?",
+  "extensions": {
+    "colorMeta": {
+      "esmalte": {
+        "role": "neutral",
+        "displayName": "Esmalte frío",
+        "canonical": "oklch(96.3% 0.004 122)",
+        "tonalRamp": [
+          "oklch(15% 0.002 122)",
+          "oklch(25% 0.003 122)",
+          "oklch(35% 0.004 122)",
+          "oklch(45% 0.004 122)",
+          "oklch(55% 0.004 122)",
+          "oklch(65% 0.004 122)",
+          "oklch(80% 0.003 122)",
+          "oklch(95% 0.001 122)"
+        ]
+      },
+      "superficie": {
+        "role": "neutral",
+        "displayName": "Blanco de esfera",
+        "canonical": "oklch(100.0% 0.000 90)",
+        "tonalRamp": [
+          "oklch(15% 0.000 90)",
+          "oklch(25% 0.000 90)",
+          "oklch(35% 0.000 90)",
+          "oklch(45% 0.000 90)",
+          "oklch(55% 0.000 90)",
+          "oklch(65% 0.000 90)",
+          "oklch(80% 0.000 90)",
+          "oklch(95% 0.000 90)"
+        ]
+      },
+      "tinta": {
+        "role": "primary",
+        "displayName": "Tinta de andén",
+        "canonical": "oklch(19.4% 0.005 248)",
+        "tonalRamp": [
+          "oklch(15% 0.003 248)",
+          "oklch(25% 0.004 248)",
+          "oklch(35% 0.005 248)",
+          "oklch(45% 0.005 248)",
+          "oklch(55% 0.005 248)",
+          "oklch(65% 0.005 248)",
+          "oklch(80% 0.003 248)",
+          "oklch(95% 0.001 248)"
+        ]
+      },
+      "tinta-hover": {
+        "role": "primary",
+        "displayName": "Tinta pulsada",
+        "canonical": "oklch(30.7% 0.011 254)",
+        "tonalRamp": [
+          "oklch(15% 0.005 254)",
+          "oklch(25% 0.009 254)",
+          "oklch(35% 0.011 254)",
+          "oklch(45% 0.011 254)",
+          "oklch(55% 0.011 254)",
+          "oklch(65% 0.011 254)",
+          "oklch(80% 0.007 254)",
+          "oklch(95% 0.002 254)"
+        ]
+      },
+      "tinta-suave": {
+        "role": "neutral",
+        "displayName": "Gris de rótulo",
+        "canonical": "oklch(46.8% 0.014 252)",
+        "tonalRamp": [
+          "oklch(15% 0.007 252)",
+          "oklch(25% 0.011 252)",
+          "oklch(35% 0.014 252)",
+          "oklch(45% 0.014 252)",
+          "oklch(55% 0.014 252)",
+          "oklch(65% 0.014 252)",
+          "oklch(80% 0.009 252)",
+          "oklch(95% 0.002 252)"
+        ]
+      },
+      "barra-texto": {
+        "role": "neutral",
+        "displayName": "Gris de barra",
+        "canonical": "oklch(84.9% 0.010 253)",
+        "tonalRamp": [
+          "oklch(15% 0.005 253)",
+          "oklch(25% 0.008 253)",
+          "oklch(35% 0.010 253)",
+          "oklch(45% 0.010 253)",
+          "oklch(55% 0.010 253)",
+          "oklch(65% 0.010 253)",
+          "oklch(80% 0.007 253)",
+          "oklch(95% 0.002 253)"
+        ]
+      },
+      "linea": {
+        "role": "neutral",
+        "displayName": "Línea",
+        "canonical": "oklch(87.4% 0.009 135)",
+        "tonalRamp": [
+          "oklch(15% 0.005 135)",
+          "oklch(25% 0.008 135)",
+          "oklch(35% 0.009 135)",
+          "oklch(45% 0.009 135)",
+          "oklch(55% 0.009 135)",
+          "oklch(65% 0.009 135)",
+          "oklch(80% 0.006 135)",
+          "oklch(95% 0.002 135)"
+        ]
+      },
+      "bermellon": {
+        "role": "secondary",
+        "displayName": "Bermellón del retraso",
+        "canonical": "oklch(63.7% 0.184 36)",
+        "tonalRamp": [
+          "oklch(15% 0.092 36)",
+          "oklch(25% 0.153 36)",
+          "oklch(35% 0.184 36)",
+          "oklch(45% 0.184 36)",
+          "oklch(55% 0.184 36)",
+          "oklch(65% 0.184 36)",
+          "oklch(80% 0.123 36)",
+          "oklch(95% 0.031 36)"
+        ]
+      },
+      "bermellon-texto": {
+        "role": "secondary",
+        "displayName": "Bermellón para texto",
+        "canonical": "oklch(51.9% 0.162 36)",
+        "tonalRamp": [
+          "oklch(15% 0.081 36)",
+          "oklch(25% 0.135 36)",
+          "oklch(35% 0.162 36)",
+          "oklch(45% 0.162 36)",
+          "oklch(55% 0.162 36)",
+          "oklch(65% 0.162 36)",
+          "oklch(80% 0.108 36)",
+          "oklch(95% 0.027 36)"
+        ]
+      },
+      "dinero": {
+        "role": "tertiary",
+        "displayName": "Verde dinero",
+        "canonical": "oklch(51.5% 0.112 156)",
+        "tonalRamp": [
+          "oklch(15% 0.056 156)",
+          "oklch(25% 0.093 156)",
+          "oklch(35% 0.112 156)",
+          "oklch(45% 0.112 156)",
+          "oklch(55% 0.112 156)",
+          "oklch(65% 0.112 156)",
+          "oklch(80% 0.074 156)",
+          "oklch(95% 0.019 156)"
+        ]
+      },
+      "dinero-fondo": {
+        "role": "tertiary",
+        "displayName": "Fondo dinero",
+        "canonical": "oklch(93.5% 0.026 158)",
+        "tonalRamp": [
+          "oklch(15% 0.013 158)",
+          "oklch(25% 0.021 158)",
+          "oklch(35% 0.026 158)",
+          "oklch(45% 0.026 158)",
+          "oklch(55% 0.026 158)",
+          "oklch(65% 0.026 158)",
+          "oklch(80% 0.017 158)",
+          "oklch(95% 0.004 158)"
+        ]
+      },
+      "banda-0": {
+        "role": "tertiary",
+        "displayName": "Banda de tramo 1",
+        "canonical": "oklch(90.2% 0.029 160)",
+        "tonalRamp": [
+          "oklch(15% 0.015 160)",
+          "oklch(25% 0.024 160)",
+          "oklch(35% 0.029 160)",
+          "oklch(45% 0.029 160)",
+          "oklch(55% 0.029 160)",
+          "oklch(65% 0.029 160)",
+          "oklch(80% 0.019 160)",
+          "oklch(95% 0.005 160)"
+        ]
+      },
+      "banda-1": {
+        "role": "tertiary",
+        "displayName": "Banda de tramo 2",
+        "canonical": "oklch(80.4% 0.058 160)",
+        "tonalRamp": [
+          "oklch(15% 0.029 160)",
+          "oklch(25% 0.049 160)",
+          "oklch(35% 0.058 160)",
+          "oklch(45% 0.058 160)",
+          "oklch(55% 0.058 160)",
+          "oklch(65% 0.058 160)",
+          "oklch(80% 0.039 160)",
+          "oklch(95% 0.010 160)"
+        ]
+      },
+      "banda-2": {
+        "role": "tertiary",
+        "displayName": "Banda de tramo 3",
+        "canonical": "oklch(70.1% 0.085 159)",
+        "tonalRamp": [
+          "oklch(15% 0.042 159)",
+          "oklch(25% 0.071 159)",
+          "oklch(35% 0.085 159)",
+          "oklch(45% 0.085 159)",
+          "oklch(55% 0.085 159)",
+          "oklch(65% 0.085 159)",
+          "oklch(80% 0.057 159)",
+          "oklch(95% 0.014 159)"
+        ]
+      },
+      "aviso": {
+        "role": "neutral",
+        "displayName": "Ámbar de aviso",
+        "canonical": "oklch(44.3% 0.091 84)",
+        "tonalRamp": [
+          "oklch(15% 0.045 84)",
+          "oklch(25% 0.076 84)",
+          "oklch(35% 0.091 84)",
+          "oklch(45% 0.091 84)",
+          "oklch(55% 0.091 84)",
+          "oklch(65% 0.091 84)",
+          "oklch(80% 0.061 84)",
+          "oklch(95% 0.015 84)"
+        ]
+      },
+      "aviso-fondo": {
+        "role": "neutral",
+        "displayName": "Fondo de aviso",
+        "canonical": "oklch(95.8% 0.039 91)",
+        "tonalRamp": [
+          "oklch(15% 0.020 91)",
+          "oklch(25% 0.033 91)",
+          "oklch(35% 0.039 91)",
+          "oklch(45% 0.039 91)",
+          "oklch(55% 0.039 91)",
+          "oklch(65% 0.039 91)",
+          "oklch(80% 0.026 91)",
+          "oklch(95% 0.007 91)"
+        ]
+      },
+      "peligro": {
+        "role": "neutral",
+        "displayName": "Rojo de peligro",
+        "canonical": "oklch(50.1% 0.178 29)",
+        "tonalRamp": [
+          "oklch(15% 0.089 29)",
+          "oklch(25% 0.149 29)",
+          "oklch(35% 0.178 29)",
+          "oklch(45% 0.178 29)",
+          "oklch(55% 0.178 29)",
+          "oklch(65% 0.178 29)",
+          "oklch(80% 0.119 29)",
+          "oklch(95% 0.030 29)"
+        ]
+      },
+      "peligro-fondo": {
+        "role": "neutral",
+        "displayName": "Fondo de peligro",
+        "canonical": "oklch(95.3% 0.019 30)",
+        "tonalRamp": [
+          "oklch(15% 0.009 30)",
+          "oklch(25% 0.016 30)",
+          "oklch(35% 0.019 30)",
+          "oklch(45% 0.019 30)",
+          "oklch(55% 0.019 30)",
+          "oklch(65% 0.019 30)",
+          "oklch(80% 0.013 30)",
+          "oklch(95% 0.003 30)"
+        ]
+      },
+      "estado-pendiente-fondo": {
+        "role": "neutral",
+        "displayName": "Estado pendiente",
+        "canonical": "oklch(93.0% 0.005 248)",
+        "tonalRamp": [
+          "oklch(15% 0.003 248)",
+          "oklch(25% 0.004 248)",
+          "oklch(35% 0.005 248)",
+          "oklch(45% 0.005 248)",
+          "oklch(55% 0.005 248)",
+          "oklch(65% 0.005 248)",
+          "oklch(80% 0.003 248)",
+          "oklch(95% 0.001 248)"
+        ]
+      },
+      "estado-enviada": {
+        "role": "neutral",
+        "displayName": "Violeta enviada",
+        "canonical": "oklch(38.8% 0.139 282)",
+        "tonalRamp": [
+          "oklch(15% 0.070 282)",
+          "oklch(25% 0.116 282)",
+          "oklch(35% 0.139 282)",
+          "oklch(45% 0.139 282)",
+          "oklch(55% 0.139 282)",
+          "oklch(65% 0.139 282)",
+          "oklch(80% 0.093 282)",
+          "oklch(95% 0.023 282)"
+        ]
+      },
+      "estado-enviada-fondo": {
+        "role": "neutral",
+        "displayName": "Fondo enviada",
+        "canonical": "oklch(91.8% 0.028 292)",
+        "tonalRamp": [
+          "oklch(15% 0.014 292)",
+          "oklch(25% 0.024 292)",
+          "oklch(35% 0.028 292)",
+          "oklch(45% 0.028 292)",
+          "oklch(55% 0.028 292)",
+          "oklch(65% 0.028 292)",
+          "oklch(80% 0.019 292)",
+          "oklch(95% 0.005 292)"
+        ]
+      },
+      "estado-denegada-fondo": {
+        "role": "neutral",
+        "displayName": "Fondo denegada",
+        "canonical": "oklch(92.7% 0.031 30)",
+        "tonalRamp": [
+          "oklch(15% 0.015 30)",
+          "oklch(25% 0.026 30)",
+          "oklch(35% 0.031 30)",
+          "oklch(45% 0.031 30)",
+          "oklch(55% 0.031 30)",
+          "oklch(65% 0.031 30)",
+          "oklch(80% 0.020 30)",
+          "oklch(95% 0.005 30)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "cifra-resultado": {
+        "displayName": "Cifra de resultado",
+        "purpose": "«Te deben» en verde dinero; una por pantalla."
+      },
+      "cifra-esfera": {
+        "displayName": "Cifra de esfera",
+        "purpose": "Minutos de retraso en el centro de la esfera."
+      },
+      "cifra-campo": {
+        "displayName": "Cifra de campo",
+        "purpose": "Horas prevista y real en el formulario."
+      },
+      "cifra-importe": {
+        "displayName": "Cifra de importe",
+        "purpose": "Importe por regla y por reclamación guardada."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Títulos de sección y titular de resultado."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Nombre de regla y de ficha."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Texto corrido, números tabulares."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Etiquetas de campo, siempre encima."
+      },
+      "pastilla": {
+        "displayName": "Pastilla",
+        "purpose": "Etiquetas y estados en píldora."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "dibujar-arco",
+        "value": "800ms cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "El arco del retraso se dibuja una vez al calcular (stroke-dashoffset 1→0)."
+      },
+      {
+        "name": "aparecer-punta",
+        "value": "200ms 650ms",
+        "purpose": "La punta del arco aparece al final del dibujo."
+      },
+      {
+        "name": "estado",
+        "value": "160ms ease-out",
+        "purpose": "Fondo de botón y giro del chevrón de ficha."
+      },
+      {
+        "name": "reduce",
+        "value": "prefers-reduced-motion: reduce",
+        "purpose": "Sin transiciones ni dibujo del arco."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "muy-estrecho",
+        "value": "22rem (max-width)"
+      },
+      {
+        "name": "hoja-amplia",
+        "value": "40rem (min-width)"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Botón principal",
+      "kind": "button",
+      "refersTo": "boton-principal",
+      "description": "Única acción en tinta; ocupa todo el ancho en «Calcular» y en la acción principal del resultado.",
+      "html": "<button class=\"ds-btn\">Calcular</button>",
+      "css": ":host{--fondo:#f2f3f0;--superficie:#fff;--tinta:#131517;--tinta-suave:#555b62;--linea:#d3d7d1;--arco:#e4572e;--arco-texto:#b23a17;--dinero:#1e7a4c;--dinero-fondo:#dcefe3;--peligro:#b3261e;--cifras:\"Barlow Condensed\",\"Atkinson Hyperlegible Next\",system-ui,sans-serif;font-family:\"Atkinson Hyperlegible Next\",system-ui,sans-serif;font-variant-numeric:tabular-nums;} .ds-btn{font:inherit;font-weight:800;min-height:3.25rem;padding:0.7rem 1.2rem;border-radius:10px;border:1.5px solid var(--tinta);cursor:pointer;transition:background-color 160ms ease-out;background:var(--tinta);color:#fff;width:100%;font-size:1.1rem;} .ds-btn:hover{background:#2c3035;} .ds-btn:focus-visible{outline:3px solid var(--arco);outline-offset:2px;}"
+    },
+    {
+      "name": "Botón secundario",
+      "kind": "button",
+      "refersTo": "boton-secundario",
+      "description": "Copiar, guardar y acciones de ficha: borde y texto de tinta.",
+      "html": "<button class=\"ds-btn-sec\">Copiar texto de reclamación</button>",
+      "css": ":host{--fondo:#f2f3f0;--superficie:#fff;--tinta:#131517;--tinta-suave:#555b62;--linea:#d3d7d1;--arco:#e4572e;--arco-texto:#b23a17;--dinero:#1e7a4c;--dinero-fondo:#dcefe3;--peligro:#b3261e;--cifras:\"Barlow Condensed\",\"Atkinson Hyperlegible Next\",system-ui,sans-serif;font-family:\"Atkinson Hyperlegible Next\",system-ui,sans-serif;font-variant-numeric:tabular-nums;} .ds-btn-sec{font:inherit;font-weight:800;min-height:3.25rem;padding:0.7rem 1.2rem;border-radius:10px;border:1.5px solid var(--tinta);cursor:pointer;transition:background-color 160ms ease-out;background:transparent;color:var(--tinta);} .ds-btn-sec:hover{background:var(--superficie);} .ds-btn-sec:focus-visible{outline:3px solid var(--arco);outline-offset:2px;}"
+    },
+    {
+      "name": "Campo de hora real",
+      "kind": "input",
+      "refersTo": "campo-hora-real",
+      "description": "Campo con etiqueta encima; la hora real en bermellón y cifra condensada.",
+      "html": "<label class=\"ds-campo\"><span>Llegada real</span><input type=\"time\" value=\"11:15\"></label>",
+      "css": ":host{--fondo:#f2f3f0;--superficie:#fff;--tinta:#131517;--tinta-suave:#555b62;--linea:#d3d7d1;--arco:#e4572e;--arco-texto:#b23a17;--dinero:#1e7a4c;--dinero-fondo:#dcefe3;--peligro:#b3261e;--cifras:\"Barlow Condensed\",\"Atkinson Hyperlegible Next\",system-ui,sans-serif;font-family:\"Atkinson Hyperlegible Next\",system-ui,sans-serif;font-variant-numeric:tabular-nums;} .ds-campo{display:grid;gap:0.3rem;font-weight:700;font-size:0.9rem;color:var(--arco-texto);} .ds-campo input{min-height:3rem;padding:0.25rem 0.75rem;font-family:var(--cifras);font-size:1.75rem;font-weight:600;color:var(--arco-texto);background:var(--superficie);border:1.5px solid var(--arco);border-radius:10px;caret-color:var(--arco);} .ds-campo input:focus-visible{outline:3px solid var(--arco);outline-offset:2px;}"
+    },
+    {
+      "name": "Barra superior",
+      "kind": "nav",
+      "refersTo": "barra",
+      "description": "Barra negra con nombre y enlace a Mis reclamaciones con contador.",
+      "html": "<header class=\"ds-barra\"><b>¿Cuánto me debe el tren?</b><a href=\"#\">Mis reclamaciones <span>2</span></a></header>",
+      "css": ":host{--fondo:#f2f3f0;--superficie:#fff;--tinta:#131517;--tinta-suave:#555b62;--linea:#d3d7d1;--arco:#e4572e;--arco-texto:#b23a17;--dinero:#1e7a4c;--dinero-fondo:#dcefe3;--peligro:#b3261e;--cifras:\"Barlow Condensed\",\"Atkinson Hyperlegible Next\",system-ui,sans-serif;font-family:\"Atkinson Hyperlegible Next\",system-ui,sans-serif;font-variant-numeric:tabular-nums;} .ds-barra{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:3.5rem;padding:0.6rem 1.25rem;background:var(--tinta);color:#fff;} .ds-barra b{font-weight:800;font-size:1.05rem;} .ds-barra a{color:#c9ced4;font-size:0.85rem;font-weight:600;text-decoration:none;} .ds-barra a:hover{color:#fff;} .ds-barra a:focus-visible{outline:3px solid var(--arco);outline-offset:2px;} .ds-barra span{display:inline-block;min-width:1.5rem;margin-left:0.3rem;padding:0.05rem 0.4rem;border-radius:99px;background:#2c3035;color:#fff;font-weight:800;text-align:center;}"
+    },
+    {
+      "name": "Pastillas de estado",
+      "kind": "chip",
+      "refersTo": "estado-pendiente",
+      "description": "Un estado, una marca: Pendiente, Enviada, Cobrada, Denegada.",
+      "html": "<span class=\"ds-e ds-p\">Pendiente</span> <span class=\"ds-e ds-en\">Enviada</span> <span class=\"ds-e ds-c\">Cobrada</span> <span class=\"ds-e ds-d\">Denegada</span>",
+      "css": ":host{--fondo:#f2f3f0;--superficie:#fff;--tinta:#131517;--tinta-suave:#555b62;--linea:#d3d7d1;--arco:#e4572e;--arco-texto:#b23a17;--dinero:#1e7a4c;--dinero-fondo:#dcefe3;--peligro:#b3261e;--cifras:\"Barlow Condensed\",\"Atkinson Hyperlegible Next\",system-ui,sans-serif;font-family:\"Atkinson Hyperlegible Next\",system-ui,sans-serif;font-variant-numeric:tabular-nums;} .ds-e{display:inline-block;padding:0.05rem 0.5rem;border-radius:99px;font-size:0.75rem;font-weight:800;color:var(--tinta);} .ds-p{background:#e5e8eb;} .ds-en{background:#e4e1f6;color:#3d348b;} .ds-c{background:var(--dinero-fondo);color:var(--dinero);} .ds-d{background:#fbe0db;color:var(--peligro);}"
+    },
+    {
+      "name": "Regla destacada",
+      "kind": "card",
+      "refersTo": "regla-mejor",
+      "description": "La única caja: la mejor regla, blanca con borde de tinta e importe en verde.",
+      "html": "<div class=\"ds-regla\"><h3>Compromiso de puntualidad <span>Mejor</span></h3><p><b>30,00 €</b><small>50 % del billete</small></p></div>",
+      "css": ":host{--fondo:#f2f3f0;--superficie:#fff;--tinta:#131517;--tinta-suave:#555b62;--linea:#d3d7d1;--arco:#e4572e;--arco-texto:#b23a17;--dinero:#1e7a4c;--dinero-fondo:#dcefe3;--peligro:#b3261e;--cifras:\"Barlow Condensed\",\"Atkinson Hyperlegible Next\",system-ui,sans-serif;font-family:\"Atkinson Hyperlegible Next\",system-ui,sans-serif;font-variant-numeric:tabular-nums;} .ds-regla{display:flex;justify-content:space-between;gap:1rem;align-items:baseline;padding:1.1rem 1rem;border:1.5px solid var(--tinta);border-radius:12px;background:var(--superficie);} .ds-regla h3{margin:0;font-size:1.05rem;line-height:1.3;} .ds-regla h3 span{display:inline-block;margin-left:0.25rem;padding:0.1rem 0.5rem;border-radius:99px;background:var(--dinero-fondo);color:var(--dinero);font-size:0.75rem;font-weight:800;vertical-align:0.15em;} .ds-regla p{margin:0;text-align:right;} .ds-regla b{display:block;font:700 1.75rem/1.1 var(--cifras);color:var(--dinero);} .ds-regla small{color:var(--tinta-suave);font-size:0.85rem;}"
+    },
+    {
+      "name": "Titular de resultado",
+      "kind": "custom",
+      "refersTo": "",
+      "description": "«Te deben (estimado)» y la cifra en verde, con el plazo en bermellón para texto.",
+      "html": "<div class=\"ds-res\"><h2><span>Te deben (estimado)</span><strong>30,00 €</strong></h2><p>Reclama antes del 10-03-2027 · <b>quedan 81 días</b></p></div>",
+      "css": ":host{--fondo:#f2f3f0;--superficie:#fff;--tinta:#131517;--tinta-suave:#555b62;--linea:#d3d7d1;--arco:#e4572e;--arco-texto:#b23a17;--dinero:#1e7a4c;--dinero-fondo:#dcefe3;--peligro:#b3261e;--cifras:\"Barlow Condensed\",\"Atkinson Hyperlegible Next\",system-ui,sans-serif;font-family:\"Atkinson Hyperlegible Next\",system-ui,sans-serif;font-variant-numeric:tabular-nums;} .ds-res{padding-top:1.5rem;border-top:1.5px solid var(--tinta);} .ds-res h2{margin:0 0 0.35rem;} .ds-res h2 span{display:block;font-size:1rem;font-weight:700;color:var(--tinta-suave);} .ds-res strong{display:block;font:700 clamp(3.5rem,19vw,5rem)/0.95 var(--cifras);color:var(--dinero);letter-spacing:-0.01em;white-space:nowrap;} .ds-res p{margin:0.5rem 0 0;font-size:1.05rem;font-weight:600;} .ds-res b{color:var(--arco-texto);}"
+    },
+    {
+      "name": "Esfera del retraso",
+      "kind": "custom",
+      "refersTo": "",
+      "description": "Signatura: esfera de 2 h con bandas de tramo verdes y arco bermellón que se dibuja una vez.",
+      "html": "<div class=\"ds-reloj\"><svg viewBox=\"0 0 200 200\"><circle class=\"c\" cx=\"100\" cy=\"100\" r=\"94\"/><circle class=\"b0\" cx=\"100\" cy=\"100\" r=\"80\" stroke-dasharray=\"251 503\" transform=\"rotate(90 100 100)\"/><circle class=\"b1\" cx=\"100\" cy=\"100\" r=\"80\" stroke-dasharray=\"126 503\" transform=\"rotate(180 100 100)\"/><circle class=\"a\" cx=\"100\" cy=\"100\" r=\"80\" pathLength=\"1\" stroke-dasharray=\"0.625 1\" transform=\"rotate(-90 100 100)\"/></svg><p><b>75 min</b><span>de retraso</span></p></div>",
+      "css": ":host{--fondo:#f2f3f0;--superficie:#fff;--tinta:#131517;--tinta-suave:#555b62;--linea:#d3d7d1;--arco:#e4572e;--arco-texto:#b23a17;--dinero:#1e7a4c;--dinero-fondo:#dcefe3;--peligro:#b3261e;--cifras:\"Barlow Condensed\",\"Atkinson Hyperlegible Next\",system-ui,sans-serif;font-family:\"Atkinson Hyperlegible Next\",system-ui,sans-serif;font-variant-numeric:tabular-nums;} .ds-reloj{position:relative;width:15rem;} .ds-reloj svg{display:block;width:100%;} .ds-reloj .c{fill:var(--superficie);stroke:var(--tinta);stroke-width:3;} .ds-reloj .b0,.ds-reloj .b1,.ds-reloj .a{fill:none;} .ds-reloj .b0{stroke:#cfe5d8;stroke-width:14;} .ds-reloj .b1{stroke:#9fcbb2;stroke-width:14;} .ds-reloj .a{stroke:var(--arco);stroke-width:9;stroke-linecap:round;animation:ds-dib 800ms cubic-bezier(0.16,1,0.3,1) both;} @keyframes ds-dib{from{stroke-dashoffset:0.625}to{stroke-dashoffset:0}} .ds-reloj p{position:absolute;inset:0;margin:0;display:grid;place-content:center;text-align:center;} .ds-reloj b{font:700 3.25rem/0.95 var(--cifras);} .ds-reloj span{font-size:0.85rem;color:var(--tinta-suave);} @media (prefers-reduced-motion:reduce){.ds-reloj .a{animation:none;}}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Reloj de andén",
+    "overview": "El retraso es una magnitud de tiempo y se dibuja como tal. La pieza central es una esfera de reloj blanca de dos horas, con marcas de bastón y borde de tinta, sobre la que un arco bermellón recorre los minutos de retraso cruzando los tramos de indemnización del operador, pintados como bandas verdes. Todo lo demás es señalética de estación: fondo de esmalte frío, tinta casi negra, una barra superior negra y cifras condensadas que se leen como un panel de horarios.\n\nLa densidad es la de una herramienta de una sola columna (36rem como máximo), pensada para el móvil en el andén: controles de 48 px o más, etiquetas en negrita encima de cada campo, y una jerarquía que lleva la vista a dos cifras, los minutos en la esfera y los euros en verde. El color tiene significado fijo: el bermellón es el retraso, el verde es el dinero, el rojo de peligro es el plazo vencido. No hay decoración que no diga algo.\n\nRechaza el formulario en tarjetas blancas con un número verde suelto, habitual en el sector, y también el aspecto anterior de billete crema con tinta azul.",
+    "keyCharacteristics": [
+      "Esfera de 2 h como signatura: arco bermellón, bandas de tramo verdes, minutos en el centro.",
+      "Cifras (horas, minutos, euros) en Barlow Condensed; interfaz en Atkinson Hyperlegible Next; números tabulares en todo.",
+      "Un solo color de acción: la tinta. El bermellón y el verde nunca son botones.",
+      "Bordes de 1,5 px en tinta o línea; radios de 10–12 px; sin sombras.",
+      "Separación por filetes horizontales, no por tarjetas apiladas."
+    ],
+    "rules": [
+      {
+        "name": "The Un Color, Un Significado Rule",
+        "body": "Bermellón es retraso, verde es dinero, rojo de peligro es plazo vencido o error. Ningún color semántico se usa como adorno ni como color de botón.",
+        "section": "colors"
+      },
+      {
+        "name": "The Esmalte No Es Crema Rule",
+        "body": "El fondo es #F2F3F0, frío. Volver a un fondo cálido de papel recupera el mundo descartado.",
+        "section": "colors"
+      },
+      {
+        "name": "The Cifra Condensada Rule",
+        "body": "Barlow Condensed solo para horas, minutos y euros. Nunca para palabras, títulos ni botones.",
+        "section": "typography"
+      },
+      {
+        "name": "The Andén Plano Rule",
+        "body": "Ninguna sombra. Si algo necesita destacar, gana borde de tinta y fondo blanco, no elevación.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do usar la tinta (#131517) como único color de botón y de acción.",
+      "Do escribir horas, minutos y euros en Barlow Condensed y todo número con cifras tabulares.",
+      "Do reservar el bermellón para el retraso y el foco, y el verde para el dinero.",
+      "Do separar bloques con filetes (1,5px tinta entre secciones, 1px línea dentro) antes que con tarjetas.",
+      "Do mantener controles de al menos 3rem de alto con etiqueta visible encima.",
+      "Do dibujar el arco una sola vez y desactivarlo con prefers-reduced-motion."
+    ],
+    "donts": [
+      "Don't usar fondos crema o de papel ni tinta azul: es el mundo descartado.",
+      "Don't añadir sombras; la profundidad es borde y blanco sobre esmalte.",
+      "Don't pintar botones en bermellón o verde.",
+      "Don't usar Barlow Condensed para palabras, títulos o botones.",
+      "Don't meter cada bloque en una tarjeta blanca; solo la regla destacada lleva caja."
+    ]
+  }
+}

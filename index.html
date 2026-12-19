@@ -5,23 +5,25 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>¿Cuánto me debe el tren?</title>
   <meta name="description" content="Calcula cuánto te deben por un retraso de tren en España, hasta cuándo puedes reclamar y con qué texto.">
-  <meta name="theme-color" content="#f6f2e9">
+  <meta name="theme-color" content="#131517">
   <link rel="icon" href="icons/icono.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="icons/icono-192.png">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="preload" href="fuentes/atkinson-hyperlegible-next-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fuentes/barlow-condensed-700-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="estilos.css">
   <script type="module" src="app.js"></script>
 </head>
 <body>
-  <main class="billete">
-    <header class="cabecera">
-      <h1>¿Cuánto me debe el tren?</h1>
-      <p>Retrasos de larga y media distancia en España. Compara lo que paga el operador con el mínimo europeo y te dice hasta cuándo reclamar.</p>
-    </header>
+  <header class="barra">
+    <h1>¿Cuánto me debe el tren?</h1>
+    <a href="#mis" id="ir-mis">Mis reclamaciones</a>
+  </header>
+  <main class="hoja">
+    <p class="intro">Retrasos de larga y media distancia en España: cuánto te deben y hasta cuándo reclamar.</p>
 
     <form id="formulario" novalidate>
-      <div class="fila">
+      <div class="fila tres">
         <div class="campo">
           <label for="operador">Operador</label>
           <select id="operador" name="operador" required></select>
@@ -30,25 +32,12 @@
           <label for="producto">Tren</label>
           <select id="producto" name="producto" required></select>
         </div>
-      </div>
-
-      <div class="campo">
-        <label for="fecha">Fecha del viaje</label>
-        <input id="fecha" name="fecha" type="date" required aria-describedby="error-fecha">
-        <p class="error" id="error-fecha" hidden></p>
-      </div>
-
-      <div class="fila">
         <div class="campo">
-          <label for="prevista">Llegada prevista</label>
-          <input id="prevista" name="prevista" type="time" required aria-describedby="error-horas">
-        </div>
-        <div class="campo">
-          <label for="real">Llegada real</label>
-          <input id="real" name="real" type="time" required aria-describedby="error-horas">
+          <label for="fecha">Fecha del viaje</label>
+          <input id="fecha" name="fecha" type="date" required aria-describedby="error-fecha">
+          <p class="error" id="error-fecha" hidden></p>
         </div>
       </div>
-      <p class="error" id="error-horas" hidden></p>
 
       <div class="fila">
         <div class="campo">
@@ -68,6 +57,24 @@
         <span>El operador dice que el retraso fue por limitaciones de velocidad o incidencias de Adif</span>
       </label>
 
+      <div class="fila horas">
+        <div class="campo">
+          <label for="prevista">Llegada prevista</label>
+          <input id="prevista" name="prevista" type="time" required aria-describedby="error-horas">
+        </div>
+        <div class="campo real">
+          <label for="real">Llegada real</label>
+          <input id="real" name="real" type="time" required aria-describedby="error-horas">
+        </div>
+      </div>
+      <p class="error" id="error-horas" hidden></p>
+      <figure class="esfera" id="esfera">
+        <div class="reloj"><div id="esfera-svg"></div>
+          <p class="centro" aria-hidden="true"><b id="esfera-min">—</b><span id="esfera-sub">escribe las horas</span></p>
+        </div>
+        <figcaption><span id="esfera-regla"></span><ul id="esfera-leyenda" class="leyenda"></ul></figcaption>
+      </figure>
+
       <button type="submit" class="boton-principal">Calcular</button>
     </form>
 
@@ -75,6 +82,7 @@
 
     <section id="mis" class="mis" aria-labelledby="mis-titulo">
       <h2 id="mis-titulo">Mis reclamaciones</h2>
+      <p class="ayuda orden">Ordenadas por plazo: lo que vence antes, arriba.</p>
       <p id="vacia" class="ayuda">Aún no has guardado ninguna. Se guardan solo en este navegador.</p>
       <ul id="lista" class="lista"></ul>
       <p class="estado-copia" id="estado-lista" role="status"></p>
