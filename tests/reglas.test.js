@@ -42,9 +42,18 @@ test('Iryo coincide con su formulario oficial (revisado el 2026-12-06)', () => {
   assert.equal(r.canal.url, r.fuente.url);
 });
 
-test('Alvia y Media Distancia siguen sin verificar: Renfe no las nombra', () => {
-  for (const id of ['renfe-alvia', 'renfe-media-distancia'])
-    assert.equal(reglas.find((x) => x.id === id).verificada, false, id);
+test('Alvia coincide con las Condiciones Generales de Renfe (sept. 2026, art. 2.3)', () => {
+  const r = reglas.find((x) => x.id === 'renfe-alvia');
+  assert.equal(r.verificada, true);
+  assert.deepEqual(r.tramos, [
+    { desdeMin: 60, inclusivo: true, porcentaje: 50 },
+    { desdeMin: 90, inclusivo: false, porcentaje: 100 },
+  ]);
+  assert.match(r.fuente.url, /^https:\/\/www\.renfe\.com\/.*ccgt-2026-sep\.pdf$/);
+});
+
+test('Media Distancia sigue sin verificar: Renfe no la nombra en sus tramos', () => {
+  assert.equal(reglas.find((x) => x.id === 'renfe-media-distancia').verificada, false);
 });
 
 test('la regla base de prueba es válida', () => {

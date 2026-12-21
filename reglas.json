@@ -135,15 +135,15 @@
     "operador": "Renfe",
     "productos": ["Alvia"],
     "tramos": [
-      { "desdeMin": 60, "inclusivo": false, "porcentaje": 50 },
+      { "desdeMin": 60, "inclusivo": true, "porcentaje": 50 },
       { "desdeMin": 90, "inclusivo": false, "porcentaje": 100 }
     ],
     "minimoPagoEur": null,
     "plazo": { "meses": 3 },
     "canal": { "nombre": "Solicita indemnización en renfe.com", "url": "https://www.renfe.com/es/es/ayuda/compromiso-puntualidad.html" },
     "estado": "vigente",
-    "verificada": false,
-    "fuente": { "url": "https://www.renfe.com/es/es/ayuda/compromiso-puntualidad.html", "fecha": "2026-12-06" }
+    "verificada": true,
+    "fuente": { "url": "https://www.renfe.com/content/dam/renfe-viajeros/ayuda/condiciones-generales/ccgt-2026-sep.pdf", "fecha": "2026-12-21" }
   },
   {
     "id": "iryo",

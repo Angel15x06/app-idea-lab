@@ -24,7 +24,7 @@ Viajeros de AVE, Avlo, Alvia, Intercity, Euromed, Avant, Media Distancia, Iryo y
 - **Offline e instalable** (PWA): tras la primera visita funciona en el andén sin cobertura. En el móvil, «Añadir a pantalla de inicio».
 - **Privada**: todo se guarda en tu navegador (localStorage). No hay servidor ni cuentas.
 
-Cada regla enseña su fuente y la fecha en que se revisó. Es orientativo, no asesoramiento legal. Las reglas viven en [reglas.json](reglas.json); Alvia y Media Distancia están marcadas como no verificadas, porque Renfe no las nombra (ver [DECISIONES.md](DECISIONES.md)).
+Cada regla enseña su fuente y la fecha en que se revisó. Es orientativo, no asesoramiento legal. Las reglas viven en [reglas.json](reglas.json); Media Distancia está marcada como no verificada, porque Renfe no la nombra en sus tramos; Alvia se verificó el 2026-12-21 con las Condiciones Generales de Renfe (ver [DECISIONES.md](DECISIONES.md)).
 
 ### Ejecutarla en local
 Es una web estática sin dependencias ni compilación. Hace falta servirla por HTTP (el service worker no funciona abriendo el archivo con doble clic):
@@ -101,6 +101,7 @@ Proyecto de varias semanas, hecho en público: encontrar con investigación de m
 - 2026-12-19 — [De 13 a 16 comunidades: las Juntas que faltaban](devlog/2026-12-19-juntas-que-faltaban.md)
 - 2026-12-19 — [El retraso, dibujado: rediseño «Reloj de andén»](devlog/2026-12-19-reloj-de-anden.md)
 - 2026-12-19 — [Una portada que ya es la app](devlog/2026-12-19-portada.md)
+- 2026-12-21 — [Alvia, verificada (por fin) con la letra pequeña de Renfe](devlog/2026-12-21-alvia-verificada.md)
 - 2026-12-06 — [Iryo, por fin verificada (y por qué Alvia todavía no)](devlog/2026-12-06-reverificacion-reglas.md)
 - 2026-12-06 — [Tus reclamaciones, en un archivo: exportar e importar](devlog/2026-12-06-copia-seguridad.md)
 - 2026-12-06 — [Cuando dicen que no: la vía siguiente, dentro de la app](devlog/2026-12-06-siguiente-paso.md)
