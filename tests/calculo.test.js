@@ -96,3 +96,17 @@ test('Ouigo: 30–60 min solo vale; más de 60, dinero', () => {
 test('importe redondeado a céntimos', () => {
   assert.equal(porId(renfe('AVE', 45.9, 70), 'ue-2021-782').importe, 11.48);
 });
+
+test('retraso por Adif: el compromiso de Renfe se excluye y la recomendada pasa al mínimo UE', () => {
+  const res = calcular({ operador: 'Renfe', producto: 'AVE', precio: 60, retrasoMin: 70, causaAdif: true }, reglas);
+  const r = porId(res, 'renfe-alta-velocidad');
+  assert.deepEqual([r.importe, r.excluidaAdif, r.mejor], [30, true, false]);
+  const ue = porId(res, 'ue-2021-782');
+  assert.deepEqual([ue.importe, ue.excluidaAdif, ue.mejor], [15, false, true]);
+});
+
+test('sin la casilla de Adif, nada cambia; Ouigo no tiene esa exclusión', () => {
+  assert.equal(porId(renfe('AVE', 60, 70), 'renfe-alta-velocidad').mejor, true);
+  const o = porId(calcular({ operador: 'Ouigo', producto: 'Ouigo', precio: 40, retrasoMin: 61, causaAdif: true }, reglas), 'ouigo');
+  assert.deepEqual([o.excluidaAdif, o.mejor], [false, true]);
+});

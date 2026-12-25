@@ -26,7 +26,7 @@ const aplica = (r, operador, producto) =>
 const tramoAplicado = (tramos, min) =>
   tramos.filter((t) => (t.inclusivo ? min >= t.desdeMin : min > t.desdeMin)).at(-1);
 
-export function calcular({ operador, producto, precio, retrasoMin }, reglas) {
+export function calcular({ operador, producto, precio, retrasoMin, causaAdif = false }, reglas) {
   const centimos = Math.round(precio * 100); // en céntimos para evitar errores de coma flotante
   const res = reglas
     .filter((r) => aplica(r, operador, producto))
@@ -36,10 +36,12 @@ export function calcular({ operador, producto, precio, retrasoMin }, reglas) {
       const importe = Math.round((centimos * porcentaje) / 100) / 100;
       // Art. 19.8 del Reglamento (UE) 2021/782: no se paga si son «4 € o menos».
       const bajoMinimo = regla.minimoPagoEur !== null && importe > 0 && importe <= regla.minimoPagoEur;
-      return { regla, porcentaje, importe, bajoMinimo, soloVale: tramo?.soloVale === true, mejor: false };
+      // El operador no paga su compromiso si el retraso viene de las limitaciones de Adif (billetes desde 31-01-2026).
+      const excluidaAdif = causaAdif && regla.excluyeAdif === true;
+      return { regla, porcentaje, importe, bajoMinimo, soloVale: tramo?.soloVale === true, excluidaAdif, mejor: false };
     });
   // «mejor» = mayor importe cobrable de una regla vigente (la Ley 9/2025 en disputa nunca lo es).
-  const candidatas = res.filter((r) => r.regla.estado === 'vigente' && r.importe > 0 && !r.bajoMinimo);
+  const candidatas = res.filter((r) => r.regla.estado === 'vigente' && r.importe > 0 && !r.bajoMinimo && !r.excluidaAdif);
   const mejor = candidatas.reduce((a, b) => (b.importe > a.importe ? b : a), candidatas[0]);
   if (mejor) mejor.mejor = true;
   return res;

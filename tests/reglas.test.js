@@ -111,3 +111,12 @@ test('regla de operador sin operador es inválida', () => {
 test('no revienta con null', () => {
   assert.ok(validarRegla(null).length > 0);
 });
+
+test('Renfe e Iryo excluyen los retrasos por limitaciones de Adif (renfe.com, revisado el 2026-12-25); Ouigo no', () => {
+  for (const r of reglas.filter((x) => x.ambito === 'operador'))
+    assert.equal(r.excluyeAdif === true, r.operador !== 'Ouigo', r.id);
+});
+
+test('detecta excluyeAdif que no es booleano', () => {
+  assert.deepEqual(validarRegla({ ...base(), excluyeAdif: 'sí' }), ['excluyeAdif no es booleano']);
+});

@@ -28,6 +28,7 @@ export function validarRegla(r) {
   if (!r.canal?.nombre || !esUrl(r.canal?.url)) e.push('canal sin nombre o url');
   if (!ESTADOS.includes(r.estado)) e.push(`estado desconocido: ${r.estado}`);
   if (typeof r.verificada !== 'boolean') e.push('verificada no es booleano');
+  if ('excluyeAdif' in r && typeof r.excluyeAdif !== 'boolean') e.push('excluyeAdif no es booleano');
   if (!esUrl(r.fuente?.url) || !esFecha(r.fuente?.fecha)) e.push('fuente sin url o fecha AAAA-MM-DD');
   return e;
 }

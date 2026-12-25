@@ -71,8 +71,14 @@ function importeTexto(r) {
   return r.soloVale ? `${euros(r.importe)} en vale` : euros(r.importe);
 }
 
-function avisos(r) {
+function avisos(r, viaje) {
   const a = [];
+  if (r.excluidaAdif)
+    a.push(r.regla.operador === 'Renfe'
+      ? 'Renfe no paga su compromiso si el retraso se debe a las limitaciones de velocidad de Adif y compraste el billete desde el 31-01-2026. Si lo compraste antes, sí puedes pedirlo.'
+      : `${r.regla.operador} no paga su compromiso si el retraso se debe a limitaciones de velocidad de Adif anunciadas antes de tu compra.`);
+  if (viaje.causaAdif && r.regla.ambito === 'ue' && reglas.some((x) => x.operador === viaje.operador && x.excluyeAdif))
+    a.push(`${viaje.operador} puede negarse también a este mínimo. El texto de reclamación le recuerda el art. 19.10 del Reglamento UE: los fallos de Adif no le eximen. Si te lo deniega, mira «¿No te pagan?» en Mis reclamaciones.`);
   if (r.regla.estado === 'en_disputa')
     a.push('En la ley, pero Renfe y otros operadores no la aplican: falta su desarrollo reglamentario. Puedes citarla, sin garantía de cobro.');
   if (r.soloVale) a.push('Se paga como vale para otro viaje, no en dinero.');
@@ -88,7 +94,7 @@ function filaRegla(r, i, viaje, hoy) {
   const plazo = quedan < 0
     ? `<span class="caducada">Plazo vencido el ${fechaES(limite)}</span>`
     : `Hasta el ${fechaES(limite)} · ${quedan === 1 ? 'queda 1 día' : `quedan ${quedan} días`}`;
-  const lista = avisos(r);
+  const lista = avisos(r, viaje);
   const cobra = r.importe > 0;
   return `
   <article class="regla${r.mejor ? ' mejor' : ''}${cobra ? '' : ' sin-importe'}">

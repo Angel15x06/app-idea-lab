@@ -1,7 +1,7 @@
 # Estado
 
-**Fase actual:** 6. Mejora continua (Fase 5 terminada el 2026-12-06: app publicada; mejoras 1 a 13 hechas). **Idea elegida: «¿Cuánto me debe el tren?»**, para calcular y seguir indemnizaciones por retrasos de tren (ver DECISIONES.md, 2026-12-05). Especificación en [SPEC.md](SPEC.md) y tareas en [PLAN.md](PLAN.md).
-**Última ejecución:** 2026-12-21 (mejora 13)
+**Fase actual:** 6. Mejora continua (Fase 5 terminada el 2026-12-06: app publicada; mejoras 1 a 14 hechas). **Idea elegida: «¿Cuánto me debe el tren?»**, para calcular y seguir indemnizaciones por retrasos de tren (ver DECISIONES.md, 2026-12-05). Especificación en [SPEC.md](SPEC.md) y tareas en [PLAN.md](PLAN.md).
+**Última ejecución:** 2026-12-25 (mejora 14)
 
 ## Hecho
 - Estructura del repositorio: README, ESTADO, DECISIONES, investigacion/, devlog/, resumenes/.
@@ -64,9 +64,10 @@
 - **Fase 6, mejora 12 hecha (2026-12-19, a petición de Ángel):** portada en `index.html` + `inicio.js` (esfera con control deslizante y tramos de cada tren, sacados de `reglas.json`). La calculadora pasa a `calcular.html`, que es la que abre la app instalada. `sw.js` a `v11`. `npm test` 70/70; probada a 320, 390, 820 y 1440 px y sin conexión. [Devlog](devlog/2026-12-19-portada.md).
 
 - **Fase 6, mejora 13 hecha (2026-12-21):** Alvia verificada con las [Condiciones Generales de Renfe](https://www.renfe.com/content/dam/renfe-viajeros/ayuda/condiciones-generales/ccgt-2026-sep.pdf) (art. 2.3: 50 % desde 60 min incluido, 100 % con más de 90) y la página en inglés («Long Distance trains»). El minuto 60 ahora cuenta. Media Distancia sigue sin verificar (ningún texto oficial la iguala a «Regional»). `sw.js` a `v12`. `npm test` 71/71, `npm run enlaces` 29/29; verificado en navegador. [Devlog](devlog/2026-12-21-alvia-verificada.md).
+- **Fase 6, mejora 14 hecha (2026-12-25):** la casilla «retraso por Adif» ya cambia el cálculo. Campo `excluyeAdif` en las reglas de Renfe e Iryo. Con la casilla marcada, su compromiso se muestra pero deja de ser «la que te conviene», y pasa a serlo el mínimo UE, con aviso. Fuente: [renfe.com](https://www.renfe.com/es/es/ayuda/compromiso-puntualidad) (billetes desde el 31-01-2026), abierta con Playwright. Riesgo de la OCU aclarado en parte: no es una suspensión general. `sw.js` a `v13`. `npm test` 75/75; verificado en navegador. [Devlog](devlog/2026-12-25-casilla-adif.md).
 
 ## Siguiente ejecución
-**Fase 6, una mejora por ejecución.** Antes de tocar la interfaz, leer `DESIGN.md` (sistema visual «Reloj de andén»). Idea para la siguiente: versión de escritorio a dos columnas (pendiente de la revisión de diseño). Media Distancia solo se cerrará con una respuesta real de Renfe o una ficha oficial. Riesgo sin confirmar: la OCU habla de una suspensión temporal de compromisos voluntarios de Renfe (ver DECISIONES 2026-12-21). Canarias, Ceuta y Melilla solo se podrán completar si publican una ficha de trámite. Antes de tocar reglas o Juntas, lanzar el comprobador:
+**Fase 6, una mejora por ejecución.** Antes de tocar la interfaz, leer `DESIGN.md` (sistema visual «Reloj de andén»). Idea para la siguiente: versión de escritorio a dos columnas (pendiente de la revisión de diseño). Media Distancia solo se cerrará con una respuesta real de Renfe o una ficha oficial. La exclusión por Adif ya está en el cálculo (ver DECISIONES 2026-12-25). Ojo: `DESIGN.md` prohíbe hoy la calculadora a dos columnas, así que hay que revisar esa regla antes de hacer la versión de escritorio. Canarias, Ceuta y Melilla solo se podrán completar si publican una ficha de trámite. Antes de tocar reglas o Juntas, lanzar el comprobador:
 `PLAYWRIGHT_CORE="$LOCALAPPDATA/npm-cache/_npx/9833c18b2d85bc59/node_modules/playwright-core" npm run enlaces` (en Bash). Para verificar Alvia/MD hace falta el PDF de condiciones de Renfe o una respuesta real de Renfe. Sin verificar: canal en línea del Ministerio para viajeros (no encontrado).
 - Scripts de verificación: en el scratchpad, con `playwright-core` de la caché de npx (`%LOCALAPPDATA%/npm-cache/_npx/9833c18b2d85bc59`) y `chromium.launch({ channel: 'chrome' })`. Servidor local: `.claude/launch.json` (puerto 8123).
 - Si se añade un archivo que use la app, meterlo en `ARCHIVOS` de `sw.js` y subir `VERSION`.

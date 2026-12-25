@@ -35,6 +35,7 @@
     "id": "renfe-alta-velocidad",
     "ambito": "operador",
     "operador": "Renfe",
+    "excluyeAdif": true,
     "productos": ["AVE", "Avlo", "AVE Euromed", "AVE España-Francia", "Intercity"],
     "tramos": [
       { "desdeMin": 60, "inclusivo": true, "porcentaje": 50 },
@@ -51,6 +52,7 @@
     "id": "renfe-avant",
     "ambito": "operador",
     "operador": "Renfe",
+    "excluyeAdif": true,
     "productos": ["Avant"],
     "tramos": [
       { "desdeMin": 15, "inclusivo": false, "porcentaje": 50 },
@@ -67,6 +69,7 @@
     "id": "renfe-regional",
     "ambito": "operador",
     "operador": "Renfe",
+    "excluyeAdif": true,
     "productos": ["Regional"],
     "tramos": [
       { "desdeMin": 30, "inclusivo": false, "porcentaje": 25 },
@@ -84,6 +87,7 @@
     "id": "renfe-media-distancia",
     "ambito": "operador",
     "operador": "Renfe",
+    "excluyeAdif": true,
     "productos": ["Media Distancia"],
     "tramos": [
       { "desdeMin": 30, "inclusivo": false, "porcentaje": 25 },
@@ -101,6 +105,7 @@
     "id": "renfe-combinaciones",
     "ambito": "operador",
     "operador": "Renfe",
+    "excluyeAdif": true,
     "productos": ["Avant + Avant", "Avant + Regional", "Regional + Regional"],
     "tramos": [
       { "desdeMin": 30, "inclusivo": false, "porcentaje": 50 },
@@ -117,6 +122,7 @@
     "id": "renfe-resto",
     "ambito": "operador",
     "operador": "Renfe",
+    "excluyeAdif": true,
     "productos": ["Resto de enlaces"],
     "tramos": [
       { "desdeMin": 60, "inclusivo": false, "porcentaje": 50 },
@@ -133,6 +139,7 @@
     "id": "renfe-alvia",
     "ambito": "operador",
     "operador": "Renfe",
+    "excluyeAdif": true,
     "productos": ["Alvia"],
     "tramos": [
       { "desdeMin": 60, "inclusivo": true, "porcentaje": 50 },
@@ -149,6 +156,7 @@
     "id": "iryo",
     "ambito": "operador",
     "operador": "Iryo",
+    "excluyeAdif": true,
     "productos": ["Iryo"],
     "tramos": [
       { "desdeMin": 60, "inclusivo": false, "porcentaje": 50 },

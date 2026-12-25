@@ -17,7 +17,7 @@ Viajeros de AVE, Avlo, Alvia, Intercity, Euromed, Avant, Media Distancia, Iryo y
 ### Qué hace
 - **Calcula** la indemnización de cada regla aplicable a la vez: la del operador, el mínimo europeo (Reglamento (UE) 2021/782) y la Ley 9/2025 (avisando de que los operadores aún no la aplican). Destaca la que más te conviene.
 - **Plazo y canal**: fecha límite para reclamar, días que quedan y botón a la web oficial.
-- **Texto de reclamación** para copiar, con la norma citada. Si marcas que el retraso fue por limitaciones de velocidad de Adif, añade el argumento del art. 19.10 del Reglamento UE.
+- **Texto de reclamación** para copiar, con la norma citada. Si marcas que el retraso fue por limitaciones de velocidad de Adif, añade el argumento del art. 19.10 del Reglamento UE y deja de recomendar el compromiso de Renfe o Iryo, que no lo pagan en ese caso (la recomendada pasa a ser el mínimo europeo).
 - **Mis reclamaciones**: guárdalas, márcalas como enviada, cobrada o denegada; las vencidas pendientes salen en rojo.
 - **¿No te pagan?** Si una reclamación está enviada o denegada, la app explica la vía siguiente (Junta Arbitral del Transporte, gratuita, y organismo nacional con los plazos del Reglamento UE) y te da el escrito para copiar.
 - **Copia de seguridad**: descarga tus reclamaciones en un archivo JSON e impórtalas en otro móvil o navegador (sin duplicar las que ya tengas).
@@ -102,6 +102,7 @@ Proyecto de varias semanas, hecho en público: encontrar con investigación de m
 - 2026-12-19 — [El retraso, dibujado: rediseño «Reloj de andén»](devlog/2026-12-19-reloj-de-anden.md)
 - 2026-12-19 — [Una portada que ya es la app](devlog/2026-12-19-portada.md)
 - 2026-12-21 — [Alvia, verificada (por fin) con la letra pequeña de Renfe](devlog/2026-12-21-alvia-verificada.md)
+- 2026-12-25 — [La casilla de Adif por fin cambia la cifra](devlog/2026-12-25-casilla-adif.md)
 - 2026-12-06 — [Iryo, por fin verificada (y por qué Alvia todavía no)](devlog/2026-12-06-reverificacion-reglas.md)
 - 2026-12-06 — [Tus reclamaciones, en un archivo: exportar e importar](devlog/2026-12-06-copia-seguridad.md)
 - 2026-12-06 — [Cuando dicen que no: la vía siguiente, dentro de la app](devlog/2026-12-06-siguiente-paso.md)
