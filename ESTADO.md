@@ -1,7 +1,7 @@
 # Estado
 
-**Fase actual:** 6. Mejora continua (Fase 5 terminada el 2026-12-06: app publicada; mejoras 1 a 14 hechas). **Idea elegida: «¿Cuánto me debe el tren?»**, para calcular y seguir indemnizaciones por retrasos de tren (ver DECISIONES.md, 2026-12-05). Especificación en [SPEC.md](SPEC.md) y tareas en [PLAN.md](PLAN.md).
-**Última ejecución:** 2026-12-25 (mejora 14)
+**Fase actual:** 6. Mejora continua (Fase 5 terminada el 2026-12-06: app publicada; mejoras 1 a 15 hechas). **Idea elegida: «¿Cuánto me debe el tren?»**, para calcular y seguir indemnizaciones por retrasos de tren (ver DECISIONES.md, 2026-12-05). Especificación en [SPEC.md](SPEC.md) y tareas en [PLAN.md](PLAN.md).
+**Última ejecución:** 2026-12-30 (mejora 15)
 
 ## Hecho
 - Estructura del repositorio: README, ESTADO, DECISIONES, investigacion/, devlog/, resumenes/.
@@ -65,6 +65,7 @@
 
 - **Fase 6, mejora 13 hecha (2026-12-21):** Alvia verificada con las [Condiciones Generales de Renfe](https://www.renfe.com/content/dam/renfe-viajeros/ayuda/condiciones-generales/ccgt-2026-sep.pdf) (art. 2.3: 50 % desde 60 min incluido, 100 % con más de 90) y la página en inglés («Long Distance trains»). El minuto 60 ahora cuenta. Media Distancia sigue sin verificar (ningún texto oficial la iguala a «Regional»). `sw.js` a `v12`. `npm test` 71/71, `npm run enlaces` 29/29; verificado en navegador. [Devlog](devlog/2026-12-21-alvia-verificada.md).
 - **Fase 6, mejora 14 hecha (2026-12-25):** la casilla «retraso por Adif» ya cambia el cálculo. Campo `excluyeAdif` en las reglas de Renfe e Iryo. Con la casilla marcada, su compromiso se muestra pero deja de ser «la que te conviene», y pasa a serlo el mínimo UE, con aviso. Fuente: [renfe.com](https://www.renfe.com/es/es/ayuda/compromiso-puntualidad) (billetes desde el 31-01-2026), abierta con Playwright. Riesgo de la OCU aclarado en parte: no es una suspensión general. `sw.js` a `v13`. `npm test` 75/75; verificado en navegador. [Devlog](devlog/2026-12-25-casilla-adif.md).
+- **Fase 6, mejora 15 hecha (2026-12-30):** «Añadir plazo al calendario» en reclamaciones pendientes no vencidas: descarga un `.ics` (RFC 5545) con avisos 3 días antes y el último día a las 9:00 (`src/calendario.js`, `tests/calendario.test.js`). Cierra los tres P1 de SPEC.md. `sw.js` a `v14`. `npm test` 80/80; verificado en Chrome a 375 px; no probado en móvil real. [Devlog](devlog/2026-12-30-recordatorio-calendario.md).
 
 ## Siguiente ejecución
 **Fase 6, una mejora por ejecución.** Antes de tocar la interfaz, leer `DESIGN.md` (sistema visual «Reloj de andén»). Idea para la siguiente: versión de escritorio a dos columnas (pendiente de la revisión de diseño). Media Distancia solo se cerrará con una respuesta real de Renfe o una ficha oficial. La exclusión por Adif ya está en el cálculo (ver DECISIONES 2026-12-25). Ojo: `DESIGN.md` prohíbe hoy la calculadora a dos columnas, así que hay que revisar esa regla antes de hacer la versión de escritorio. Canarias, Ceuta y Melilla solo se podrán completar si publican una ficha de trámite. Antes de tocar reglas o Juntas, lanzar el comprobador:

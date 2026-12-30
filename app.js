@@ -1,6 +1,7 @@
 // Capa de interfaz: conecta el formulario con la lógica pura de src/ (aquí no se calcula nada nuevo).
 import { retrasoMinutos, leerPrecio, calcular } from './src/calculo.js';
 import { fechaLimite, diasRestantes } from './src/plazos.js';
+import { eventoICS } from './src/calendario.js';
 import { textoReclamacion, textoSiguientePaso } from './src/texto.js';
 import { JUNTAS as SEDES } from './src/juntas.js';
 import { esferaSVG, leyenda } from './src/esfera.js';
@@ -252,6 +253,7 @@ function itemLista(c, hoy) {
             `<option value="${e}"${e === c.estado ? ' selected' : ''}>${e[0].toUpperCase() + e.slice(1)}</option>`).join('')}</select>
         </label>
         ${c.estado === 'denegada' ? '' : `<a class="boton secundario" href="${esc(c.canal.url)}" target="_blank" rel="noopener">${esc(c.canal.nombre)}</a>`}
+        ${c.estado === 'pendiente' && !vencida ? `<button type="button" class="boton secundario" data-calendario="${esc(c.id)}">Añadir plazo al calendario</button>` : ''}
         <button type="button" class="boton secundario" data-borrar="${esc(c.id)}">Borrar</button>
       </div>
     </details>
@@ -293,6 +295,12 @@ function siguientePaso(c) {
           : `<li>${esc(j.comunidad)} <span>(no hemos encontrado trámite en línea: mira la web de tu comunidad o ve en persona)</span></li>`).join('')}</ul>
       </details>
     </details>`;
+}
+
+function descargar(texto, type, download) {
+  const url = URL.createObjectURL(new Blob([texto], { type }));
+  Object.assign(document.createElement('a'), { href: url, download }).click();
+  setTimeout(() => URL.revokeObjectURL(url)); // tras el click, o algunos navegadores cancelan la descarga
 }
 
 let copiados = [];
@@ -337,6 +345,13 @@ async function iniciar() {
         () => { $('estado-lista').textContent = 'No se pudo copiar. Selecciona el texto y cópialo a mano.'; });
       return;
     }
+    const cal = e.target.closest('[data-calendario]')?.dataset.calendario;
+    if (cal) {
+      const c = guardadas.find((g) => g.id === cal);
+      descargar(eventoICS(c, new Date()), 'text/calendar', `plazo-${c.limite}.ics`);
+      $('estado-lista').textContent = 'Recordatorio descargado. Ábrelo para añadirlo a tu calendario.';
+      return;
+    }
     const id = e.target.closest('[data-borrar]')?.dataset.borrar;
     if (!id || !confirm('¿Borrar esta reclamación? No se puede deshacer.')) return;
     if (persistir(borrar(guardadas, id))) {
@@ -346,10 +361,7 @@ async function iniciar() {
   });
 
   $('exportar').addEventListener('click', () => {
-    const url = URL.createObjectURL(new Blob([exportar(guardadas)], { type: 'application/json' }));
-    const a = Object.assign(document.createElement('a'), { href: url, download: `mis-reclamaciones-${hoyISO()}.json` });
-    a.click();
-    setTimeout(() => URL.revokeObjectURL(url)); // tras el click, o algunos navegadores cancelan la descarga
+    descargar(exportar(guardadas), 'application/json', `mis-reclamaciones-${hoyISO()}.json`);
     marcarCopiados(guardadas.map((c) => c.id));
     pintarLista();
     $('estado-lista').textContent = 'Copia descargada. Ábrela con «Importar copia» en el otro móvil o navegador.';

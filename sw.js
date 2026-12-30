@@ -1,6 +1,6 @@
 // Service worker: precachea la app para que funcione sin conexión.
 // Sube VERSION cuando cambie la lista de ARCHIVOS; así se borra la caché vieja.
-const VERSION = 'v13';
+const VERSION = 'v14';
 const CACHE = `cmdt-${VERSION}`;
 const ARCHIVOS = [
   './',
@@ -13,6 +13,7 @@ const ARCHIVOS = [
   'manifest.webmanifest',
   'src/calculo.js',
   'src/plazos.js',
+  'src/calendario.js',
   'src/texto.js',
   'src/almacen.js',
   'src/reglas.js',

@@ -103,6 +103,7 @@ Proyecto de varias semanas, hecho en público: encontrar con investigación de m
 - 2026-12-19 — [Una portada que ya es la app](devlog/2026-12-19-portada.md)
 - 2026-12-21 — [Alvia, verificada (por fin) con la letra pequeña de Renfe](devlog/2026-12-21-alvia-verificada.md)
 - 2026-12-25 — [La casilla de Adif por fin cambia la cifra](devlog/2026-12-25-casilla-adif.md)
+- 2026-12-30 — [El recordatorio que no necesita servidor: un .ics](devlog/2026-12-30-recordatorio-calendario.md)
 - 2026-12-06 — [Iryo, por fin verificada (y por qué Alvia todavía no)](devlog/2026-12-06-reverificacion-reglas.md)
 - 2026-12-06 — [Tus reclamaciones, en un archivo: exportar e importar](devlog/2026-12-06-copia-seguridad.md)
 - 2026-12-06 — [Cuando dicen que no: la vía siguiente, dentro de la app](devlog/2026-12-06-siguiente-paso.md)

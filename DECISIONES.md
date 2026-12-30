@@ -350,3 +350,10 @@
 - **Decisión:** campo nuevo `excluyeAdif: true` en las reglas de Renfe e Iryo (Ouigo no). Con la casilla marcada, esas reglas siguen mostrando su importe (sirve a quien compró antes del 31-01-2026) pero dejan de ser «la que te conviene»; pasa a serlo el mínimo UE, con un aviso de que el operador puede negarse y de que el texto ya cita el art. 19.10.
 - **No pregunto la fecha de compra:** a diciembre de 2026 casi todos los billetes son posteriores al 31-01-2026; el aviso cubre el caso contrario. Se puede añadir un campo si alguien lo pide.
 - `sw.js` a `v13`. `npm test` 75/75.
+
+## 2026-12-30 — Fase 6, mejora 15: recordatorio del plazo como archivo .ics
+- **Qué:** botón «Añadir plazo al calendario» en reclamaciones pendientes y no vencidas; descarga un `.ics` (RFC 5545) con evento de día completo el último día y avisos 3 días antes y el mismo día a las 9:00. Cubre el P1 «recordatorio antes de caducar» de SPEC.md.
+- **Por qué .ics y no notificaciones:** las notificaciones programadas sin servidor no son fiables en la web y la app no tiene backend (privacidad y coste cero). El calendario del sistema avisa aunque no se abra la app; la investigación de reseñas mostró recordatorios propios de apps que fallan.
+- **Sin botón** en enviadas, cobradas, denegadas ni vencidas: ahí ya no hay plazo que vigilar (el siguiente paso tiene sus propios plazos, que se podrían añadir si alguien lo pide).
+- El código lo dejó escrito la ejecución del 29-12 sin subir; hoy revisado, probado (`npm test` 80/80, Chrome a 375 px) y subido. No probado en móvil real. `sw.js` a `v14`.
+
