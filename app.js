@@ -161,7 +161,9 @@ function pintar(viaje, retrasoMin) {
   // El foco va al titular (lectores de pantalla), pero la vista se queda en la esfera para ver el arco y la cifra juntos.
   salida.querySelector('h2').focus({ preventScroll: true });
   const suave = !matchMedia('(prefers-reduced-motion: reduce)').matches;
-  $('esfera').scrollIntoView({ block: 'start', behavior: suave ? 'smooth' : 'auto' });
+  // En escritorio (dos columnas) el resultado está al lado de la esfera: se lleva a la vista su principio.
+  const ancho = matchMedia('(min-width: 64rem)').matches;
+  (ancho ? salida : $('esfera')).scrollIntoView({ block: ancho ? 'nearest' : 'start', behavior: suave ? 'smooth' : 'auto' });
 }
 
 // Esfera: los tramos de la regla como bandas y el retraso como arco. «dibujar» anima el arco una vez, al calcular.

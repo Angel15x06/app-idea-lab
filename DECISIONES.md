@@ -357,3 +357,10 @@
 - **Sin botón** en enviadas, cobradas, denegadas ni vencidas: ahí ya no hay plazo que vigilar (el siguiente paso tiene sus propios plazos, que se podrían añadir si alguien lo pide).
 - El código lo dejó escrito la ejecución del 29-12 sin subir; hoy revisado, probado (`npm test` 80/80, Chrome a 375 px) y subido. No probado en móvil real. `sw.js` a `v14`.
 
+
+## 2027-01-01 — Fase 6, mejora 16: calculadora a dos columnas en escritorio
+- **Qué:** desde 64rem, formulario y esfera a la izquierda (34rem, como en el móvil), resultado y Mis reclamaciones a la derecha (`.lateral`). Por debajo de 64rem no cambia nada.
+- **Regla de DESIGN.md cambiada:** decía que el diseño no cambiaba de columna en escritorio. Decido cambiarla (sin nadie a quien preguntar) porque la revisión del 19-12 lo dejó como pendiente y porque en escritorio el resultado quedaba debajo de la esfera, fuera de la vista. El móvil sigue siendo el diseño base.
+- **Corte en 64rem y no en 56rem:** 34 + 3.5 + ~24rem de resultado no caben en 56rem (estimación propia con las medidas del CSS).
+- **Desplazamiento al calcular:** en escritorio va al principio del resultado (`block: 'nearest'`); en el móvil sigue yendo a la esfera.
+- Verificado en Chrome a 1440, 1024 y 375 px; `npm test` 80/80. `sw.js` a `v15`.

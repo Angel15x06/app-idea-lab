@@ -386,6 +386,14 @@ input[type="range"]::-moz-range-thumb { box-sizing: border-box; width: 2rem; hei
   .hoja { padding: 1.75rem 1.25rem 4rem; }
 }
 
+/* Escritorio: el formulario y la esfera a la izquierda (misma anchura que en el móvil); resultado y Mis reclamaciones a la derecha. */
+@media (min-width: 64rem) {
+  body:not(.inicio) .barra { padding-inline: max(1.25rem, (100% - 64rem) / 2); }
+  .hoja { max-width: 64rem; display: grid; grid-template-columns: minmax(0, 34rem) minmax(0, 1fr); column-gap: 3.5rem; align-items: start; }
+  .intro { grid-column: 1 / -1; }
+  .lateral > .resultado, .lateral > .resultado[hidden] + .mis { margin-top: 0; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; }
   .dibuja .arco, .dibuja .punta { animation: none; }
